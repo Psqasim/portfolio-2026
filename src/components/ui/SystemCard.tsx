@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Github, ExternalLink } from "lucide-react";
+import { Github, Instagram, ExternalLink } from "lucide-react";
 import type { System } from "@/types";
 import { Badge } from "@/components/ui/Badge";
 import { GlowCard } from "@/components/ui/GlowCard";
@@ -78,6 +78,18 @@ export function SystemCard({ system }: { system: System }) {
           >
             <Github className="h-3.5 w-3.5" aria-hidden />
             GitHub
+          </a>
+        ) : null}
+        {system.instagramUrl ? (
+          <a
+            href={system.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="system-instagram"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[var(--color-border)] px-3 py-1.5 text-xs font-medium text-[var(--color-text)] hover:border-[var(--color-accent-pink)]"
+          >
+            <Instagram className="h-3.5 w-3.5" aria-hidden />
+            Instagram
           </a>
         ) : null}
         {system.liveUrl ? (

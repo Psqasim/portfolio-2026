@@ -25,6 +25,7 @@ export const systems: System[] = [
       "ChromaDB",
     ],
     githubUrl: "https://github.com/TayyabAziz11/Xyron",
+    instagramUrl: "https://www.instagram.com/xyron_ai",
     image: "/projects/xyronAi.jpg",
   },
   {
