@@ -2,14 +2,14 @@ import { test, expect } from "@playwright/test";
 
 test.use({ viewport: { width: 375, height: 812 } });
 
-test("hamburger opens drawer with 5 links; tapping Systems closes and scrolls", async ({ page }) => {
+test("hamburger opens drawer with 7 links; tapping Systems closes and scrolls", async ({ page }) => {
   await page.goto("/");
   const hamburger = page.getByRole("button", { name: /open menu/i });
   await hamburger.click();
 
   const drawer = page.getByRole("dialog", { name: /menu|navigation/i });
   await expect(drawer).toBeVisible();
-  await expect(drawer.getByRole("link")).toHaveCount(5);
+  await expect(drawer.getByRole("link")).toHaveCount(7);
 
   await drawer.getByRole("link", { name: /systems/i }).click();
   await expect(drawer).toBeHidden();
