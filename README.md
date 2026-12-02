@@ -19,8 +19,8 @@ elements, and AI circuit-board motifs.
 
 ## Features
 
-- 6 shipped AI system showcases with real metrics and live links
-- Embedded AI chatbot powered by **OpenAI Agents SDK** (`gpt-4o-mini`) with
+- 7 shipped AI system showcases with real metrics and live links
+- Embedded AI chatbot powered by **Google Gemini** (`gemini-3.5-flash-lite`) with
   tool-calling for grounded answers
 - "Earlier Work" expandable section for older projects
 - Dark / Light theme with polished design for both modes
@@ -35,7 +35,7 @@ elements, and AI circuit-board motifs.
 - **Framework:** Next.js 15 + App Router + TypeScript (strict)
 - **Styling:** Tailwind CSS 4 + CSS custom properties
 - **Animation:** Framer Motion (LazyMotion / `domAnimation`)
-- **AI Chatbot:** OpenAI Agents SDK + `gpt-4o-mini`
+- **AI Chatbot:** Google Gemini (`gemini-3.5-flash-lite`) via `@google/generative-ai`
 - **Theme:** `next-themes` (dark / light)
 - **Icons:** Lucide React
 - **Contact:** Web3Forms
@@ -78,7 +78,7 @@ Requires `.env.local`:
 
 ```env
 NEXT_PUBLIC_WEB3FORMS_KEY=your-key
-OPENAI_API_KEY=your-key
+GOOGLE_GEMINI_API_KEY=your-key
 ```
 
 ## License

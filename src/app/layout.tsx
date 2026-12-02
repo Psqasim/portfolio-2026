@@ -12,7 +12,7 @@ import { personal } from "@/data/personal";
 import { faqs } from "@/data/faq";
 import "./globals.css";
 
-const SITE_URL = "https://psqasim-portfolio-2026.vercel.app";
+const SITE_URL = "https://psqasim-dev.vercel.app";
 
 const inter = localFont({
   src: "../fonts/InterVariable.woff2",

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const SITE_URL = "https://psqasim-portfolio-2026.vercel.app";
+const SITE_URL = "https://psqasim-dev.vercel.app";
 
 export default function robots(): MetadataRoute.Robots {
   return {

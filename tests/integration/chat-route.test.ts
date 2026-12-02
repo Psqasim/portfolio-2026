@@ -2,41 +2,21 @@ import { describe, it, expect, beforeAll, beforeEach, vi } from "vitest";
 import { systems } from "@/data/systems";
 
 beforeAll(() => {
-  process.env.OPENAI_API_KEY = "test-key-for-integration";
+  process.env.GOOGLE_GEMINI_API_KEY = "test-key-for-integration";
 });
 
-// Mock @openai/agents so we can drive the streaming events deterministically.
-// Preserve `Agent` + `tool` so the agent module still constructs at import time.
-vi.mock("@openai/agents", async () => {
-  const actual =
-    await vi.importActual<typeof import("@openai/agents")>("@openai/agents");
-  return {
-    ...actual,
-    run: vi.fn(),
-  };
-});
+// Mock the Gemini-backed runChat generator so we can drive events deterministically.
+vi.mock("@/lib/chat/agent", () => ({
+  runChat: vi.fn(),
+}));
 
-interface FakeStreamEvent {
-  type: string;
-  name?: string;
-  item?: unknown;
-  data?: unknown;
-}
+type FakeEvent =
+  | { type: "tool_call"; name: string }
+  | { type: "delta"; text: string };
 
-function fakeStreamedRunResult(events: FakeStreamEvent[]) {
-  return {
-    [Symbol.asyncIterator]() {
-      let i = 0;
-      return {
-        async next() {
-          if (i < events.length) {
-            const value = events[i++];
-            return { value, done: false };
-          }
-          return { value: undefined, done: true };
-        },
-      };
-    },
+function fakeChat(events: FakeEvent[]) {
+  return async function* () {
+    for (const e of events) yield e;
   };
 }
 
@@ -78,28 +58,15 @@ describe("POST /api/chat — happy path streaming", () => {
   });
 
   it("streams tool_call → multiple deltas → done in order; final text contains a real system name", async () => {
-    const { run } = await import("@openai/agents");
-    const runMock = run as unknown as ReturnType<typeof vi.fn>;
+    const { runChat } = await import("@/lib/chat/agent");
+    const runMock = runChat as unknown as ReturnType<typeof vi.fn>;
 
     const realSystemName = systems[0]!.name;
-    runMock.mockResolvedValue(
-      fakeStreamedRunResult([
-        {
-          type: "run_item_stream_event",
-          name: "tool_called",
-          item: {
-            type: "tool_call_item",
-            rawItem: { name: "getSystems" },
-          },
-        },
-        {
-          type: "raw_model_stream_event",
-          data: { type: "output_text_delta", delta: "Qasim has shipped " },
-        },
-        {
-          type: "raw_model_stream_event",
-          data: { type: "output_text_delta", delta: `${realSystemName}.` },
-        },
+    runMock.mockImplementation(
+      fakeChat([
+        { type: "tool_call", name: "getSystems" },
+        { type: "delta", text: "Qasim has shipped " },
+        { type: "delta", text: `${realSystemName}.` },
       ]),
     );
 
@@ -142,17 +109,10 @@ describe("POST /api/chat — happy path streaming", () => {
     expect(last.data).toMatchObject({ finishReason: expect.any(String) });
   });
 
-  it("invokes run() with the user message appended after history", async () => {
-    const { run } = await import("@openai/agents");
-    const runMock = run as unknown as ReturnType<typeof vi.fn>;
-    runMock.mockResolvedValue(
-      fakeStreamedRunResult([
-        {
-          type: "raw_model_stream_event",
-          data: { type: "output_text_delta", delta: "ok" },
-        },
-      ]),
-    );
+  it("invokes runChat() with the history and the new user message", async () => {
+    const { runChat } = await import("@/lib/chat/agent");
+    const runMock = runChat as unknown as ReturnType<typeof vi.fn>;
+    runMock.mockImplementation(fakeChat([{ type: "delta", text: "ok" }]));
 
     const { POST } = await import("@/app/api/chat/route");
     const req = new Request("http://localhost/api/chat", {
@@ -170,25 +130,11 @@ describe("POST /api/chat — happy path streaming", () => {
     await readSseEvents(res); // drain stream so the async loop runs
 
     expect(runMock).toHaveBeenCalledTimes(1);
-    const [, input, options] = runMock.mock.calls[0] as [
-      unknown,
+    const [history, message] = runMock.mock.calls[0] as [
       Array<{ role: string; content: string }>,
-      { stream?: boolean; maxTurns?: number },
+      string,
     ];
-    // History + new turn are wrapped via the SDK's `user()` / `assistant()`
-    // helpers so the OpenAI Agents SDK schema is satisfied (assistant items
-    // need status + content arrays). Assert on shape, not on the helper's
-    // exact returned object identity.
-    expect(input).toHaveLength(2);
-    expect(input[0]).toMatchObject({
-      role: "user",
-      content: [{ type: "input_text", text: "Salaam!" }],
-    });
-    expect(input[1]).toMatchObject({
-      role: "user",
-      content: [{ type: "input_text", text: "Hello" }],
-    });
-    expect(options.stream).toBe(true);
-    expect(options.maxTurns).toBe(2);
+    expect(history).toEqual([{ role: "user", content: "Salaam!" }]);
+    expect(message).toBe("Hello");
   });
 });

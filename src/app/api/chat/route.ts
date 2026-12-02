@@ -2,8 +2,7 @@
 // Contract: specs/002-chatbot-widget/contracts/chat-api.md
 
 import { z } from "zod";
-import { run, user, assistant } from "@openai/agents";
-import { chatAgent } from "@/lib/chat/agent";
+import { runChat, type ChatEvent } from "@/lib/chat/agent";
 import { sanitize } from "@/lib/chat/sanitizer";
 import { check as checkRateLimit } from "@/lib/chat/rate-limiter";
 import {
@@ -92,23 +91,15 @@ export async function POST(request: Request): Promise<Response> {
     );
   }
 
-  // Build the SDK-shaped input. Assistant entries MUST be re-wrapped via the
-  // `assistant()` helper so the SDK schema (status: "completed", content as
-  // an `[{type: "output_text"}]` array) is satisfied — passing a plain string
-  // there is what was breaking the second message.
-  const input = [
-    ...parsed.data.history.map((m) =>
-      m.role === "assistant" ? assistant(m.content) : user(m.content),
-    ),
-    user(sanitized.text),
-  ];
-
-  let streamed: AsyncIterable<unknown>;
+  // Pull the first event before committing to a 200 SSE response, so provider
+  // failures that happen before any token (bad key, quota, outage) still map
+  // to a proper HTTP error status.
+  const iterator = runChat(parsed.data.history, sanitized.text)[
+    Symbol.asyncIterator
+  ]();
+  let first: IteratorResult<ChatEvent>;
   try {
-    streamed = (await run(chatAgent, input, {
-      stream: true,
-      maxTurns: 2,
-    })) as unknown as AsyncIterable<unknown>;
+    first = await iterator.next();
   } catch (err) {
     const code = classifyProviderError(err);
     logProviderError(code, err);
@@ -117,34 +108,17 @@ export async function POST(request: Request): Promise<Response> {
 
   const { stream, emit, close } = makeSseStream();
 
+  function forward(ev: ChatEvent): void {
+    if (ev.type === "tool_call") emit("tool_call", { name: ev.name });
+    else emit("delta", { text: ev.text });
+  }
+
   void (async () => {
     try {
-      for await (const ev of streamed) {
-        const evt = ev as {
-          type?: string;
-          name?: string;
-          item?: { rawItem?: { name?: string }; toolName?: string };
-          data?: { type?: string; delta?: string };
-        };
-        if (
-          evt.type === "run_item_stream_event" &&
-          evt.name === "tool_called"
-        ) {
-          const toolName =
-            evt.item?.rawItem?.name ?? evt.item?.toolName ?? "unknown";
-          emit("tool_call", { name: toolName });
-          continue;
-        }
-        if (evt.type === "raw_model_stream_event") {
-          const data = evt.data;
-          if (
-            data?.type === "output_text_delta" &&
-            typeof data.delta === "string" &&
-            data.delta.length > 0
-          ) {
-            emit("delta", { text: data.delta });
-          }
-        }
+      let current = first;
+      while (!current.done) {
+        forward(current.value);
+        current = await iterator.next();
       }
       emit("done", { finishReason: "stop" });
     } catch (err) {

@@ -67,7 +67,7 @@ export function errorResponseBody(error: ChatError): { error: ChatError } {
   return { error };
 }
 
-// Map an unknown upstream error (OpenAI SDK / Agents SDK) onto our error code.
+// Map an unknown upstream error (Google Generative AI SDK) onto our error code.
 // We inspect status + code defensively — the SDK shape can vary.
 export function classifyProviderError(error: unknown): ChatErrorCode {
   if (!error || typeof error !== "object") return "provider_error";
@@ -86,7 +86,11 @@ export function classifyProviderError(error: unknown): ChatErrorCode {
   if (code === "invalid_api_key" || type === "invalid_request_error" && status === 401) {
     return "invalid_api_key";
   }
-  if (status === 401) return "invalid_api_key";
+  if (status === 401 || status === 403) return "invalid_api_key";
+  // Gemini reports a bad key as HTTP 400 "API key not valid".
+  if (status === 400 && /api key not valid/i.test(e.message ?? "")) {
+    return "invalid_api_key";
+  }
   if (code === "insufficient_quota" || code === "billing_hard_limit_reached") {
     return "insufficient_quota";
   }

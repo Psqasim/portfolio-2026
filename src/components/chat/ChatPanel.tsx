@@ -80,7 +80,7 @@ export default function ChatPanel({
               Ask Qasim&rsquo;s AI <span aria-hidden="true">🤖</span>
             </p>
             <p className="text-[10px] uppercase tracking-wider text-[var(--color-text-muted)]">
-              Online · gpt-4o-mini
+              Online
             </p>
           </div>
         </div>
@@ -124,7 +124,7 @@ export default function ChatPanel({
       <ChatInput disabled={isStreaming} onSend={send} />
 
       <footer className="border-t border-[var(--color-border)] bg-[var(--color-card)] px-3 py-1.5 text-center text-[10px] text-[var(--color-text-muted)]">
-        Powered by OpenAI · session-only memory
+        AI assistant · session-only memory
       </footer>
     </div>
   );

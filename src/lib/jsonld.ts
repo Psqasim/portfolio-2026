@@ -1,7 +1,7 @@
 import type { PersonalProfile } from "@/types";
 import type { FAQ } from "@/data/faq";
 
-const SITE_URL = "https://psqasim-portfolio-2026.vercel.app";
+const SITE_URL = "https://psqasim-dev.vercel.app";
 
 export function personSchema(profile: PersonalProfile): Record<string, unknown> {
   const github = profile.socials.find((s) => s.platform === "github")?.href;

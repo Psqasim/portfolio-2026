@@ -1,5 +1,4 @@
-import { tool } from "@openai/agents";
-import { z } from "zod";
+import type { FunctionDeclaration } from "@google/generative-ai";
 import { systems } from "@/data/systems";
 import { skillCategories } from "@/data/skills";
 import type { System, SkillCategory } from "@/types";
@@ -53,18 +52,20 @@ export function projectSkills(
   }));
 }
 
-export const getSystemsTool = tool({
-  name: "getSystems",
-  description:
-    "Returns the full list of systems Qasim has shipped or is actively building, with status, tagline, tech stack, and links. Call this whenever the user asks about Qasim's projects, work, or what he has built.",
-  parameters: z.object({}),
-  execute: async () => projectSystems(systems),
-});
+export const functionDeclarations: FunctionDeclaration[] = [
+  {
+    name: "getSystems",
+    description:
+      "Returns the full list of systems Qasim has shipped or is actively building, with status, tagline, tech stack, and links. Call this whenever the user asks about Qasim's projects, work, or what he has built.",
+  },
+  {
+    name: "getSkills",
+    description:
+      "Returns the full list of Qasim's technical skills grouped by category (AI & Agents, Languages & Frameworks, Infrastructure & DevOps, Data & Storage, Frontend). Call this whenever the user asks about Qasim's tech stack or skills.",
+  },
+];
 
-export const getSkillsTool = tool({
-  name: "getSkills",
-  description:
-    "Returns the full list of Qasim's technical skills grouped by category (AI & Agents, Languages & Frameworks, Infrastructure & DevOps, Data & Storage, Frontend). Call this whenever the user asks about Qasim's tech stack or skills.",
-  parameters: z.object({}),
-  execute: async () => projectSkills(skillCategories),
-});
+export const toolExecutors: Record<string, () => unknown> = {
+  getSystems: () => projectSystems(systems),
+  getSkills: () => projectSkills(skillCategories),
+};

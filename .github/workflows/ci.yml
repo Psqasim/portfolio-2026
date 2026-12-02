@@ -88,7 +88,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
         env:
-          OPENAI_API_KEY: build-time-placeholder
+          GOOGLE_GEMINI_API_KEY: build-time-placeholder
       - run: pnpm check:forbidden
       - run: pnpm check:bundle
 
@@ -108,8 +108,8 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm build
         env:
-          OPENAI_API_KEY: build-time-placeholder
+          GOOGLE_GEMINI_API_KEY: build-time-placeholder
       - run: pnpm test:e2e
         env:
           NEXT_PUBLIC_WEB3FORMS_KEY: ${{ secrets.NEXT_PUBLIC_WEB3FORMS_KEY }}
-          OPENAI_API_KEY: build-time-placeholder
+          GOOGLE_GEMINI_API_KEY: build-time-placeholder

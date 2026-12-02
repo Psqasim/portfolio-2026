@@ -1,17 +1,17 @@
 import { describe, it, expect, beforeAll, beforeEach, vi } from "vitest";
 
 beforeAll(() => {
-  process.env.OPENAI_API_KEY = "test-key-for-integration-errors";
+  process.env.GOOGLE_GEMINI_API_KEY = "test-key-for-integration-errors";
 });
 
-vi.mock("@openai/agents", async () => {
-  const actual =
-    await vi.importActual<typeof import("@openai/agents")>("@openai/agents");
-  return {
-    ...actual,
-    run: vi.fn(),
-  };
-});
+vi.mock("@/lib/chat/agent", () => ({
+  runChat: vi.fn(),
+}));
+
+// An async generator that yields nothing.
+async function* emptyChat() {
+  return;
+}
 
 function makeReq(
   body: string | object,
@@ -72,19 +72,9 @@ describe("POST /api/chat — error responses", () => {
   });
 
   it("returns 429 rate_limited on the 11th call from the same IP", async () => {
-    const { run } = await import("@openai/agents");
-    const runMock = run as unknown as ReturnType<typeof vi.fn>;
-    runMock.mockImplementation(() =>
-      Promise.resolve({
-        [Symbol.asyncIterator]() {
-          return {
-            async next() {
-              return { value: undefined, done: true };
-            },
-          };
-        },
-      }),
-    );
+    const { runChat } = await import("@/lib/chat/agent");
+    const runMock = runChat as unknown as ReturnType<typeof vi.fn>;
+    runMock.mockImplementation(() => emptyChat());
     const { POST } = await import("@/app/api/chat/route");
 
     // First 10 should pass through to streaming (200).
@@ -112,10 +102,12 @@ describe("POST /api/chat — error responses", () => {
     expect(typeof body.error.resetAt).toBe("string");
   });
 
-  it("returns 502 provider_error when run() throws before any token", async () => {
-    const { run } = await import("@openai/agents");
-    const runMock = run as unknown as ReturnType<typeof vi.fn>;
-    runMock.mockRejectedValue(new Error("upstream 500 from openai"));
+  it("returns 502 provider_error when runChat() throws before any token", async () => {
+    const { runChat } = await import("@/lib/chat/agent");
+    const runMock = runChat as unknown as ReturnType<typeof vi.fn>;
+    runMock.mockImplementation(async function* () {
+      throw new Error("upstream failure from provider");
+    });
 
     const { POST } = await import("@/app/api/chat/route");
     const res = await POST(makeReq({ message: "hello", history: [] }));
@@ -128,17 +120,9 @@ describe("POST /api/chat — error responses", () => {
   });
 
   it("uses x-real-ip when x-forwarded-for is absent", async () => {
-    const { run } = await import("@openai/agents");
-    const runMock = run as unknown as ReturnType<typeof vi.fn>;
-    runMock.mockResolvedValue({
-      [Symbol.asyncIterator]() {
-        return {
-          async next() {
-            return { value: undefined, done: true };
-          },
-        };
-      },
-    });
+    const { runChat } = await import("@/lib/chat/agent");
+    const runMock = runChat as unknown as ReturnType<typeof vi.fn>;
+    runMock.mockImplementation(() => emptyChat());
     const { POST } = await import("@/app/api/chat/route");
 
     const req = new Request("http://localhost/api/chat", {
