@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import { Menu } from "lucide-react";
 import { smoothScrollTo } from "@/lib/scroll";
 import { useScrollSpy } from "@/lib/useScrollSpy";
@@ -60,9 +61,18 @@ export function Navbar() {
           <a
             href="#home"
             onClick={(e) => onNavClick(e, "home")}
-            className="font-[var(--font-mono)] text-sm text-[var(--color-text)] hover:text-[var(--color-accent-pink)]"
+            aria-label="Muhammad Qasim — home"
+            className="flex items-center gap-2.5 font-[var(--font-mono)] text-sm text-[var(--color-text)] hover:text-[var(--color-accent-pink)]"
           >
-            &lt;Muhammad Qasim /&gt;
+            <Image
+              src="/icon-192.png"
+              alt=""
+              width={32}
+              height={32}
+              priority
+              className="h-8 w-8 rounded-md ring-1 ring-[var(--color-border)]"
+            />
+            <span>&lt;Muhammad Qasim /&gt;</span>
           </a>
 
           <ul className="hidden items-center gap-6 md:flex">

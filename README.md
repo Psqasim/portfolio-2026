@@ -23,11 +23,13 @@ elements, and AI circuit-board motifs.
 - Embedded AI chatbot powered by **Google Gemini** (`gemini-3.5-flash-lite`) with
   tool-calling for grounded answers
 - "Earlier Work" expandable section for older projects
+- Achievements & Certifications section with a click-to-zoom certificate lightbox
+- FAQ accordion (one answer open at a time) with `FAQPage` JSON-LD
 - Dark / Light theme with polished design for both modes
 - Mobile-first responsive design
 - Japanese kanji section accents and anime-inspired aesthetics
 - Contact form via Web3Forms
-- JSON-LD structured data + `llms.txt` for AI-friendly SEO (LLMO)
+- JSON-LD structured data (Person + FAQPage), `sitemap.xml` and a generated `llms.txt` for AI-friendly SEO (LLMO)
 - Session-scoped preloader with kanji animation
 
 ## Tech Stack
@@ -51,21 +53,22 @@ src/
 ├── components/
 │   ├── chat/        # AI chatbot widget
 │   ├── layout/      # Navbar, Footer, Preloader
-│   ├── sections/    # Hero, Systems, TechStack, About, Contact
+│   ├── sections/    # Hero, Systems, TechStack, About, Achievements, FAQ, Contact
 │   └── ui/          # Reusable components
-├── data/            # TypeScript data files (systems, skills, personal)
+├── data/            # TypeScript data files (systems, skills, personal, achievements, faq)
 ├── lib/             # Utilities, chat agent, rate limiter
 └── types/           # TypeScript interfaces
 ```
 
 ## Systems Showcased
 
-1. **CRM Digital FTE** — 24/7 AI customer success agent (101 tests, 7 MCP tools)
-2. **Personal AI Employee** — Autonomous task execution, Platinum tier (122 commits, 97% coverage)
-3. **Physical AI Humanoid Textbook** — Open source AI education platform
-4. **TaskFlow** — Cloud-native AI task manager on Kubernetes
-5. **Factory-de-Odoo** — Architecture advisor for ERP generation framework (33,200+ lines)
-6. **MCP-Native Developer Tool** — Multi-MCP orchestration (Cerebral Valley hackathon)
+1. **Xyron** — Voice-first, offline-capable AI PC assistant (100+ system tools, 9 agents, Alibaba Cloud Hackathon National Finalist, co-built)
+2. **CRM Digital FTE** — 24/7 AI customer success agent (101 tests, 7 MCP tools)
+3. **Personal AI Employee** — Autonomous task execution, Platinum tier (122 commits, 97% coverage)
+4. **Physical AI Humanoid Textbook** — Open source AI education platform
+5. **TaskFlow** — Cloud-native AI task manager on Kubernetes
+6. **Factory-de-Odoo** — Architecture advisor for ERP generation framework (33,200+ lines)
+7. **MCP-Native Developer Tool** — Multi-MCP orchestration (Cerebral Valley hackathon)
 
 ## Development
 
@@ -74,7 +77,25 @@ pnpm install
 pnpm dev
 ```
 
-Requires `.env.local`:
+### Scripts
+
+| Script | What it does |
+| --- | --- |
+| `pnpm dev` | Start the Next.js dev server on `localhost:3000` |
+| `pnpm build` | Regenerate `public/llms.txt` (prebuild) and create a production build |
+| `pnpm typecheck` | Run `tsc --noEmit` (TypeScript strict) |
+| `pnpm lint` | Run ESLint (zero warnings expected) |
+| `pnpm check:forbidden` | Fail if any forbidden identity term appears in source or build output |
+| `pnpm check:bundle` | Verify client JS stays within the bundle budget (run after `build`) |
+
+### Environment variables
+
+Create `.env.local` (never commit it). A template lives in `.env.local.example`.
+
+| Variable | Scope | Purpose |
+| --- | --- | --- |
+| `GOOGLE_GEMINI_API_KEY` | Server-only | Powers the AI chatbot (`/api/chat`). Never prefix with `NEXT_PUBLIC_`. |
+| `NEXT_PUBLIC_WEB3FORMS_KEY` | Public | Web3Forms access key for the contact form (designed to be public). |
 
 ```env
 NEXT_PUBLIC_WEB3FORMS_KEY=your-key
