@@ -23,7 +23,7 @@ export const achievements: Achievement[] = [
   },
   {
     title: "Prompt & Context Engineering: Level 1 Developer",
-    issuer: "GIAIC — Presidential Initiative for AI & Computing",
+    issuer: "The Presidential Initiative for Artificial Intelligence & Computing",
     date: "January 2026",
     image: "/certificates/prompt-certificate.jpg",
   },
