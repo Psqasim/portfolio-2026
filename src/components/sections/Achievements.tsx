@@ -1,0 +1,154 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { AnimatePresence, m } from "framer-motion";
+import { X } from "lucide-react";
+import { achievements, type Achievement } from "@/data/achievements";
+import { FadeInSection } from "@/components/motion/FadeInSection";
+import { SectionHeader } from "@/components/ui/SectionHeader";
+import { GlowCard } from "@/components/ui/GlowCard";
+
+function Lightbox({
+  item,
+  onClose,
+}: {
+  item: Achievement;
+  onClose: () => void;
+}) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [onClose]);
+
+  return (
+    <m.div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${item.title} certificate`}
+      data-testid="certificate-lightbox"
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/85 p-0 md:p-8"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
+      onClick={onClose}
+    >
+      <button
+        ref={closeRef}
+        type="button"
+        onClick={onClose}
+        aria-label="Close certificate"
+        className="absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-black/60 text-white transition hover:border-[var(--color-accent-pink)] hover:text-[var(--color-accent-pink)]"
+      >
+        <X className="h-5 w-5" aria-hidden />
+      </button>
+      <m.div
+        initial={{ scale: 0.96 }}
+        animate={{ scale: 1 }}
+        exit={{ scale: 0.96 }}
+        transition={{ duration: 0.2, ease: "easeOut" }}
+        className="flex max-h-full max-w-full items-center justify-center"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <Image
+          src={item.image}
+          alt={`${item.title} — ${item.issuer}`}
+          width={1600}
+          height={1100}
+          sizes="100vw"
+          priority
+          className="h-auto max-h-screen w-full max-w-[1600px] object-contain md:max-h-[90vh] md:w-auto md:rounded-lg"
+        />
+      </m.div>
+    </m.div>
+  );
+}
+
+export function Achievements() {
+  const [active, setActive] = useState<Achievement | null>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
+
+  const close = useCallback(() => {
+    setActive(null);
+    triggerRef.current?.focus();
+  }, []);
+
+  return (
+    <FadeInSection id="achievements" className="py-24">
+      <div className="mx-auto w-full max-w-6xl px-6 md:px-10">
+        <SectionHeader title="Achievements" kanji="実力" />
+        <div className="grid grid-cols-1 gap-6 min-[1025px]:grid-cols-3">
+          {achievements.map((item, i) => (
+            <m.div
+              key={item.title}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{ duration: 0.35, ease: "easeOut", delay: i * 0.08 }}
+            >
+              <GlowCard
+                data-testid="achievement-card"
+                className="h-full overflow-hidden p-0"
+              >
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    triggerRef.current = e.currentTarget;
+                    setActive(item);
+                  }}
+                  aria-haspopup="dialog"
+                  aria-label={`View ${item.title} certificate`}
+                  className="flex h-full w-full cursor-zoom-in flex-col gap-4 p-6 text-left focus-visible:outline-none"
+                >
+                  <div className="relative -mx-6 -mt-6 aspect-[16/11] overflow-hidden rounded-t-xl border-b border-[var(--color-border)] bg-[var(--color-bg-navy)]">
+                    <Image
+                      src={item.image}
+                      alt={`${item.title} certificate preview`}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 33vw"
+                      className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col gap-2">
+                    <h3 className="text-lg font-bold text-[var(--color-text)]">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-[var(--color-text-muted)]">
+                      {item.issuer}
+                    </p>
+                    <div className="mt-auto flex flex-wrap gap-2 pt-2">
+                      <span className="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-[var(--color-border)] text-[var(--color-text-muted)]">
+                        {item.date}
+                      </span>
+                      {item.highlight ? (
+                        <span className="inline-flex items-center rounded-full bg-[color-mix(in_oklab,var(--color-accent-pink)_12%,transparent)] px-2 py-0.5 text-xs font-medium text-[var(--color-accent-pink)] ring-1 ring-[var(--color-accent-pink)]/30">
+                          {item.highlight}
+                        </span>
+                      ) : null}
+                    </div>
+                  </div>
+                </button>
+              </GlowCard>
+            </m.div>
+          ))}
+        </div>
+      </div>
+
+      <AnimatePresence>
+        {active ? <Lightbox key={active.image} item={active} onClose={close} /> : null}
+      </AnimatePresence>
+    </FadeInSection>
+  );
+}

@@ -12,6 +12,7 @@ const LINKS = [
   { id: "systems", label: "Systems" },
   { id: "skills", label: "Skills" },
   { id: "about", label: "About" },
+  { id: "achievements", label: "Achievements" },
   { id: "contact", label: "Contact" },
 ] as const;
 

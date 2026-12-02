@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { label: "Systems", href: "#systems" },
   { label: "Skills", href: "#skills" },
   { label: "About", href: "#about" },
+  { label: "Achievements", href: "#achievements" },
   { label: "Contact", href: "#contact" },
 ];
 
