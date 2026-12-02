@@ -14,8 +14,16 @@ const personalMod = await import(
 const systemsMod = await import(
   pathToFileURL(resolve(repoRoot, "src/data/systems.ts")).href
 );
+const achievementsMod = await import(
+  pathToFileURL(resolve(repoRoot, "src/data/achievements.ts")).href
+);
+const faqMod = await import(
+  pathToFileURL(resolve(repoRoot, "src/data/faq.ts")).href
+);
 const { personal } = personalMod;
 const { systems } = systemsMod;
+const { achievements } = achievementsMod;
+const { faqs } = faqMod;
 
 const header = [
   `# ${personal.fullName} — ${personal.title}`,
@@ -35,6 +43,20 @@ const systemLines = systems.map((s) => {
   return s.githubUrl ? `${head}\n  ${s.githubUrl}` : head;
 });
 
+const achievementLines = [
+  "",
+  "## Achievements & certifications",
+  "",
+  ...achievements.map(
+    (a) =>
+      `- ${a.title} — ${a.issuer}, ${a.date}${a.highlight ? ` (${a.highlight})` : ""}`,
+  ),
+  "",
+  "## FAQ",
+  "",
+  ...faqs.flatMap((f) => [`Q: ${f.question}`, `A: ${f.answer}`, ""]),
+];
+
 const contact = [
   "",
   "## Contact",
@@ -46,7 +68,7 @@ const contact = [
   "",
 ];
 
-const body = [...header, ...systemLines, ...contact].join("\n");
+const body = [...header, ...systemLines, ...achievementLines, ...contact].join("\n");
 
 const outPath = resolve(repoRoot, "public/llms.txt");
 mkdirSync(dirname(outPath), { recursive: true });

@@ -7,8 +7,9 @@ import { Preloader } from "@/components/layout/Preloader";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ChatWidget } from "@/components/chat/ChatWidget";
-import { personSchema } from "@/lib/jsonld";
+import { personSchema, faqSchema } from "@/lib/jsonld";
 import { personal } from "@/data/personal";
+import { faqs } from "@/data/faq";
 import "./globals.css";
 
 const SITE_URL = "https://psqasim-portfolio-2026.vercel.app";
@@ -57,7 +58,7 @@ export const metadata: Metadata = {
     url: SITE_URL,
     title: "Muhammad Qasim — Agentic AI Engineer",
     description:
-      "Autonomous AI systems that run 24/7. 5 shipped systems, 200+ tests passing, deployed on cloud.",
+      "Autonomous AI systems that run 24/7. 7 shipped systems, 200+ tests passing, deployed on cloud.",
     siteName: "Muhammad Qasim — Portfolio",
     images: [
       {
@@ -83,6 +84,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const jsonLd = JSON.stringify(personSchema(personal));
+  const faqJsonLd = JSON.stringify(faqSchema(faqs));
   const fontClass = `${inter.variable} ${notoJP.variable} ${jetbrains.variable}`;
 
   return (
@@ -102,6 +104,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLd }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: faqJsonLd }}
         />
       </body>
     </html>

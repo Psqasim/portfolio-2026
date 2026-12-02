@@ -1,4 +1,5 @@
 import type { PersonalProfile } from "@/types";
+import type { FAQ } from "@/data/faq";
 
 const SITE_URL = "https://psqasim-portfolio-2026.vercel.app";
 
@@ -28,6 +29,18 @@ export function personSchema(profile: PersonalProfile): Record<string, unknown> 
     alumniOf: profile.education.map((e) => ({
       "@type": "EducationalOrganization",
       name: e.institution,
+    })),
+  };
+}
+
+export function faqSchema(items: FAQ[]): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
     })),
   };
 }
