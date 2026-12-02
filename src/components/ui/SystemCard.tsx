@@ -89,7 +89,7 @@ export function SystemCard({ system }: { system: System }) {
             className="inline-flex items-center gap-1.5 rounded-md bg-[var(--color-accent-cyan)]/15 px-3 py-1.5 text-xs font-medium text-[var(--color-accent-cyan)] hover:bg-[var(--color-accent-cyan)]/25"
           >
             <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-            Live
+            {system.liveLabel ?? "Live"}
           </a>
         ) : null}
       </div>

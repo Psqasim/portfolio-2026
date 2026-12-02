@@ -72,7 +72,8 @@ export const systems: System[] = [
       "WhatsApp (Baileys)",
     ],
     githubUrl: "https://github.com/Psqasim/personal-ai-employee",
-    liveUrl: "http://129.151.151.212:3000/dashboard",
+    liveUrl: "https://youtu.be/vm0i13t1Z_4?si=GG1K_LfiVtbM-Go0",
+    liveLabel: "Demo",
     image: "/projects/personal-ai-employee.png",
   },
   {
