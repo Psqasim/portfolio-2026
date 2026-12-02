@@ -53,7 +53,7 @@ export function Hero() {
               Ask My AI Agent
             </button>
             <a
-              href="/muhammad-qasim-cv-2026.pdf"
+              href="/Muhammad_Qasim_CV_Technical.pdf"
               download
               target="_blank"
               rel="noopener noreferrer"

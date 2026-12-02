@@ -9,10 +9,10 @@ export const personal: PersonalProfile = {
   location: "Karachi, Pakistan",
   heroDescription:
     "I build autonomous AI systems that run 24/7 — MCP servers, multi-agent orchestration, SaaS automation, and production-grade agent workflows.",
-  heroMetrics: "6 systems shipped · 200+ tests passing · Deployed on cloud",
+  heroMetrics: "7 systems shipped · 200+ tests passing · Deployed on cloud",
 
   aboutBio:
-    "Software developer based in Karachi, Pakistan. Working professional by day, agentic AI systems builder around the clock. Currently enrolled in GIAIC, where I've shipped 6 production-grade AI systems — autonomous agents, MCP servers, SaaS automation, and cloud-native orchestration — using Spec-Kit Plus (Spec-Driven Development). I don't explore technologies. I ship them.",
+    "Software developer based in Karachi, Pakistan. Working professional by day, agentic AI systems builder around the clock. Currently enrolled in GIAIC, where I've shipped 7 production-grade AI systems — autonomous agents, MCP servers, SaaS automation, and cloud-native orchestration — using Spec-Kit Plus (Spec-Driven Development). I don't explore technologies. I ship them.",
 
   quote: {
     text: "Surpass your limits. Right here, right now.",

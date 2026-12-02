@@ -2,6 +2,31 @@ import type { System } from "@/types";
 
 export const systems: System[] = [
   {
+    slug: "xyron",
+    name: "Xyron",
+    status: "SHIPPED",
+    tagline:
+      "Pakistan's first Urdu-speaking AI PC operator — voice-first, offline-capable desktop assistant with 100+ system tools and bilingual support. Alibaba Cloud Hackathon National Finalist.",
+    roleBadge: "Co-Builder",
+    metrics: [
+      { label: "System Tools", value: "100+" },
+      { label: "AI Agents", value: "9" },
+      { label: "Memory Layers", value: "6" },
+      { label: "Finalist From", value: "16,000" },
+    ],
+    tech: [
+      "Python",
+      "FastAPI",
+      "Tauri 2.0",
+      "faster-whisper",
+      "Kokoro TTS",
+      "Qwen",
+      "Ollama",
+      "ChromaDB",
+    ],
+    githubUrl: "https://github.com/TayyabAziz11/Xyron",
+  },
+  {
     slug: "crm-digital-fte",
     name: "CRM Digital FTE",
     status: "SHIPPED",
@@ -175,5 +200,15 @@ export const earlierWork: EarlierProject[] = [
     github: "https://github.com/Psqasim/hackathon-figma",
     liveUrl: "https://hackathon-figma-ecommmerce-psqasim.vercel.app",
     image: "/projects/hackathon-ecommerce.png",
+  },
+  {
+    name: "Dawat Nama — Wedding Invitation Website",
+    description:
+      "Cinematic mobile-first bilingual wedding invitation with envelope animation, scratch-to-reveal date, floating petals, and RSVP. Built for a real family event.",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    category: "Web Application",
+    status: "Completed",
+    privateRepo: true,
+    liveUrl: "https://dawat-nama.vercel.app",
   },
 ];

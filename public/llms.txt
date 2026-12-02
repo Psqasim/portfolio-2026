@@ -4,10 +4,12 @@ Karachi, Pakistan. I build autonomous AI systems that run 24/7 — MCP servers, 
 
 ## About
 
-Software developer based in Karachi, Pakistan. Working professional by day, agentic AI systems builder around the clock. Currently enrolled in GIAIC, where I've shipped 6 production-grade AI systems — autonomous agents, MCP servers, SaaS automation, and cloud-native orchestration — using Spec-Kit Plus (Spec-Driven Development). I don't explore technologies. I ship them.
+Software developer based in Karachi, Pakistan. Working professional by day, agentic AI systems builder around the clock. Currently enrolled in GIAIC, where I've shipped 7 production-grade AI systems — autonomous agents, MCP servers, SaaS automation, and cloud-native orchestration — using Spec-Kit Plus (Spec-Driven Development). I don't explore technologies. I ship them.
 
 ## Shipped systems
 
+- Xyron (Co-Builder) — Pakistan's first Urdu-speaking AI PC operator — voice-first, offline-capable desktop assistant with 100+ system tools and bilingual support. Alibaba Cloud Hackathon National Finalist.
+  https://github.com/TayyabAziz11/Xyron
 - CRM Digital FTE — Autonomous agent handling support tickets across Gmail, WhatsApp, and Web — with cross-channel identity resolution.
   https://github.com/Psqasim/crm-digital-fte
 - Personal AI Employee — 24/7 task execution with Claude Code + Obsidian. WhatsApp auto-reply, natural language commands, Odoo accounting integration.

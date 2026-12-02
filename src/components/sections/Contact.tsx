@@ -130,7 +130,7 @@ export function Contact() {
               <span>{personal.location}</span>
             </GlowCard>
             <a
-              href="/muhammad-qasim-cv-2026.pdf"
+              href="/Muhammad_Qasim_CV_Technical.pdf"
               download
               target="_blank"
               rel="noopener noreferrer"
