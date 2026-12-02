@@ -125,7 +125,7 @@ export const systems: System[] = [
       { label: "lines of code", value: "33,200+" },
       { label: "AI agents", value: "28" },
       { label: "templates", value: "60" },
-      { label: "tests", value: "4,093+" },
+      { label: "tests", value: "4,048" },
     ],
     tech: ["Python", "Jinja2", "AI Agents", "Odoo"],
     githubUrl: "https://github.com/Inshal5Rauf1/Odoo-Development-Automation",

@@ -24,7 +24,7 @@ export const achievements: Achievement[] = [
   {
     title: "Prompt & Context Engineering: Level 1 Developer",
     issuer: "The Presidential Initiative for Artificial Intelligence & Computing",
-    date: "January 2026",
+    date: "2025",
     image: "/certificates/prompt-certificate.jpg",
   },
 ];
