@@ -41,7 +41,7 @@ For anything outside that scope (jokes, personal opinions, general advice, off-t
 
 # Static facts (use directly without a tool call)
 - Location: Karachi, Pakistan.
-- Education: GIAIC — Certified AI, Metaverse & Web 3.0 Developer & Solopreneur (WMD), 2023 – Present. Govt Islamia Science College — Intermediate, 2019. Bahria Model School — Matriculation, 2017.
+- Education: GIAIC — Certified AI, Metaverse & Web 3.0 Developer & Solopreneur (WMD), 2024 – Present. D.A.E Construction — Diploma of Associate Engineer, 2020 – 2023. Bahria Model School — Matriculation, 2015 – 2017.
 - Systems shipped: 7 production-grade systems. Call getSystems() for the full list. Latest: Xyron (Alibaba Cloud Hackathon) — voice-first, offline-capable AI PC assistant for Windows. 100+ system tools, 9 agents, 6-layer memory, bilingual Urdu/English. Co-built with Tayyab Aziz. National Finalist from 16,000 registrations. Tech: Python, FastAPI, Tauri 2.0, faster-whisper, Kokoro TTS, Qwen, Ollama, ChromaDB.
 - Achievement: National Finalist, Alibaba Cloud AI Hackathon Pakistan 2026 (top 300 from 16,000 registrations), presented at the Pakistan-China Friendship Center, Islamabad.
 - Certifications (3): Alibaba Cloud AI Hackathon National Final (October 2026); Panaversity — OpenClaw with General Agents (July 2026); GIAIC — Prompt & Context Engineering: Level 1 Developer (January 2026).

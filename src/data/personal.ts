@@ -35,18 +35,18 @@ export const personal: PersonalProfile = {
       institution: "GIAIC",
       credential:
         "Certified AI, Metaverse & Web 3.0 Developer & Solopreneur (WMD)",
-      dateRange: "2023 – Present",
+      dateRange: "2024 – Present",
       current: true,
     },
     {
-      institution: "Govt Islamia Science College",
-      credential: "Intermediate",
-      dateRange: "2019",
+      institution: "D.A.E Construction",
+      credential: "Diploma of Associate Engineer",
+      dateRange: "2020 – 2023",
     },
     {
       institution: "Bahria Model School",
       credential: "Matriculation",
-      dateRange: "2017",
+      dateRange: "2015 – 2017",
     },
   ],
 
