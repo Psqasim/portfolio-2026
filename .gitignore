@@ -60,3 +60,6 @@ Thumbs.db
 
 # Personal notes (not tracked)
 NOTES_*.md
+
+# Personal certificates (large, not for public repo)
+/certificates/

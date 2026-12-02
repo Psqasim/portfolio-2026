@@ -25,6 +25,7 @@ export const systems: System[] = [
       "ChromaDB",
     ],
     githubUrl: "https://github.com/TayyabAziz11/Xyron",
+    image: "/projects/xyronAi.jpg",
   },
   {
     slug: "crm-digital-fte",
@@ -210,5 +211,6 @@ export const earlierWork: EarlierProject[] = [
     status: "Completed",
     privateRepo: true,
     liveUrl: "https://dawat-nama.vercel.app",
+    image: "/projects/dawat.png",
   },
 ];
