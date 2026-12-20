@@ -25,6 +25,20 @@ export function personSchema(profile: PersonalProfile): Record<string, unknown> 
       addressCountry: "PK",
     },
     email: `mailto:${profile.email}`,
+    knowsAbout: [
+      "Agentic AI",
+      "Model Context Protocol (MCP)",
+      "Multi-agent orchestration",
+      "Autonomous AI agents",
+      "FastAPI",
+      "Next.js",
+      "TypeScript",
+      "Python",
+    ],
+    award: [
+      "Rank 6 (965/1000), Official All Pakistan FDE and AI-Native Startup Founders Ranking, December 2026",
+      "National Finalist, Alibaba Cloud AI Hackathon Pakistan 2026",
+    ],
     sameAs,
     alumniOf: profile.education.map((e) => ({
       "@type": "EducationalOrganization",

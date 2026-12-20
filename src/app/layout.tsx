@@ -38,42 +38,52 @@ const jetbrains = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Muhammad Qasim — Agentic AI Engineer",
+    default: "Muhammad Qasim — Agentic AI Engineer | MCP Apps & AI Agents",
     template: "%s · Muhammad Qasim",
   },
   description:
-    "Agentic AI Engineer in Karachi, Pakistan. Builds autonomous AI systems that run 24/7 — MCP servers, multi-agent orchestration, and production-grade agent workflows.",
+    "Agentic AI Engineer in Karachi, Pakistan building MCP apps, multi-agent systems and autonomous AI agents. 8 shipped systems. Rank 6 in the All Pakistan FDE ranking.",
   applicationName: "Muhammad Qasim — Portfolio",
   authors: [{ name: "Muhammad Qasim" }],
+  creator: "Muhammad Qasim",
+  category: "technology",
   keywords: [
     "Agentic AI Engineer",
-    "AI systems",
-    "MCP servers",
+    "Agentic AI Engineer Pakistan",
+    "AI engineer Karachi",
+    "FDE",
+    "FDE Pakistan",
+    "MCP apps",
+    "MCP server developer",
     "multi-agent orchestration",
+    "autonomous AI agents",
+    "Claude and ChatGPT apps",
+    "OpenAI Agents SDK",
     "Muhammad Qasim",
     "Karachi",
   ],
   openGraph: {
     type: "website",
+    locale: "en_US",
     url: SITE_URL,
-    title: "Muhammad Qasim — Agentic AI Engineer",
+    title: "Muhammad Qasim — Agentic AI Engineer | MCP Apps & AI Agents",
     description:
-      "Autonomous AI systems that run 24/7. 7 shipped systems, 200+ tests passing, deployed on cloud.",
+      "Autonomous AI systems that run 24/7. 8 shipped systems, 200+ tests passing, deployed on cloud.",
     siteName: "Muhammad Qasim — Portfolio",
     images: [
       {
         url: "/og-image.png",
-        width: 1200,
-        height: 630,
+        width: 1584,
+        height: 396,
         alt: "Muhammad Qasim — Agentic AI Engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Muhammad Qasim — Agentic AI Engineer",
+    title: "Muhammad Qasim — Agentic AI Engineer | MCP Apps & AI Agents",
     description:
-      "Autonomous AI systems that run 24/7. 7 shipped, 200+ tests, deployed on cloud.",
+      "Autonomous AI systems that run 24/7. 8 shipped, 200+ tests, deployed on cloud.",
     images: ["/og-image.png"],
   },
   icons: {
@@ -84,7 +94,18 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   alternates: { canonical: "/" },
 };
 
