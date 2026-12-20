@@ -73,9 +73,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/og-image.png",
-        width: 1584,
-        height: 396,
-        alt: "Muhammad Qasim — Agentic AI Engineer",
+        width: 1200,
+        height: 630,
+        alt: "Muhammad Qasim — Agentic AI Engineer. MCP apps, multi-agent systems, 8 shipped systems.",
       },
     ],
   },
