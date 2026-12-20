@@ -89,7 +89,7 @@ export function Achievements() {
     <FadeInSection id="achievements" className="py-24">
       <div className="mx-auto w-full max-w-6xl px-6 md:px-10">
         <SectionHeader title="Achievements" kanji="実力" />
-        <div className="grid grid-cols-1 gap-6 min-[1025px]:grid-cols-3">
+        <div className={`grid grid-cols-1 gap-6 ${achievements.length % 3 === 1 ? "min-[1025px]:grid-cols-2" : "min-[1025px]:grid-cols-3"}`}>
           {achievements.map((item, i) => (
             <m.div
               key={item.title}

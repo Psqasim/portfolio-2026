@@ -2,6 +2,35 @@ import type { System } from "@/types";
 
 export const systems: System[] = [
   {
+    slug: "stockroom-inventory",
+    name: "Stockroom Inventory",
+    status: "LIVE",
+    tagline:
+      "Multi-company inventory and purchasing MCP app that works inside Claude and ChatGPT, with stock table, reorder form, purchase-order card, KPI dashboard and plan status in chat. Staff and manager roles; a manager must confirm before a purchase order is approved.",
+    metrics: [
+      { label: "automated tests", value: "275" },
+      { label: "CI architecture rules", value: "9" },
+      { label: "releases", value: "Staging + Prod" },
+      { label: "release gate", value: "Manager approval" },
+    ],
+    tech: [
+      "TypeScript",
+      "Cloudflare Workers",
+      "MCP",
+      "Neon Postgres + RLS",
+      "React widgets (MCP Apps)",
+      "Better Auth",
+      "Stripe (test mode)",
+      "Vitest",
+      "GitHub Actions",
+    ],
+    githubUrl:
+      "https://github.com/Psqasim/learn-mcp/tree/main/step-21-capstone-mcp-app",
+    liveUrl: "https://learn-mcp-step-21.psqasim2.workers.dev/mcp",
+    liveLabel: "MCP server",
+    image: "/projects/stockroom-inventory.png",
+  },
+  {
     slug: "xyron",
     name: "Xyron",
     status: "SHIPPED",

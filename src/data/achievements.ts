@@ -9,6 +9,14 @@ export interface Achievement {
 
 export const achievements: Achievement[] = [
   {
+    title: "Build and Sell MCP Apps (CCDV-F Bootcamp Part I)",
+    issuer:
+      "The AI Examination Board — Official All Pakistan FDE and AI-Native Startup Founders Ranking",
+    date: "December 2026",
+    image: "/certificates/fde-ranking-rank-6.jpg",
+    highlight: "Rank 6 · 965 / 1000",
+  },
+  {
     title: "AI Hackathon National Finalist",
     issuer: "Alibaba Cloud × Cognix × Bano Qabil Pakistan",
     date: "October 2026",

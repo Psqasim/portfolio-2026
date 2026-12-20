@@ -19,7 +19,7 @@ elements, and AI circuit-board motifs.
 
 ## Features
 
-- 7 shipped AI system showcases with real metrics and live links
+- 8 shipped AI system showcases with real metrics and live links
 - Embedded AI chatbot powered by **Google Gemini** (`gemini-3.5-flash-lite`) with
   tool-calling for grounded answers
 - "Earlier Work" expandable section for older projects
@@ -62,13 +62,14 @@ src/
 
 ## Systems Showcased
 
-1. **Xyron** — Voice-first, offline-capable AI PC assistant (100+ system tools, 9 agents, Alibaba Cloud Hackathon National Finalist, co-built)
-2. **CRM Digital FTE** — 24/7 AI customer success agent (101 tests, 7 MCP tools)
-3. **Personal AI Employee** — Autonomous task execution, Platinum tier (122 commits, 97% coverage)
-4. **Physical AI Humanoid Textbook** — Open source AI education platform
-5. **TaskFlow** — Cloud-native AI task manager on Kubernetes
-6. **Factory-de-Odoo** — Architecture advisor for ERP generation framework (33,200+ lines)
-7. **MCP-Native Developer Tool** — Multi-MCP orchestration (Cerebral Valley hackathon)
+1. **Stockroom Inventory** — Multi-company inventory and purchasing MCP app for Claude and ChatGPT (275 tests, manager-approved purchase orders)
+2. **Xyron** — Voice-first, offline-capable AI PC assistant (100+ system tools, 9 agents, Alibaba Cloud Hackathon National Finalist, co-built)
+3. **CRM Digital FTE** — 24/7 AI customer success agent (101 tests, 7 MCP tools)
+4. **Personal AI Employee** — Autonomous task execution, Platinum tier (122 commits, 97% coverage)
+5. **Physical AI Humanoid Textbook** — Open source AI education platform
+6. **TaskFlow** — Cloud-native AI task manager on Kubernetes
+7. **Factory-de-Odoo** — Architecture advisor for ERP generation framework (33,200+ lines)
+8. **MCP-Native Developer Tool** — Multi-MCP orchestration (Cerebral Valley hackathon)
 
 ## Development
 
