@@ -125,14 +125,14 @@ export function Achievements() {
                     <h3 className="text-lg font-bold text-[var(--color-text)]">
                       {item.title}
                     </h3>
-                    <p className="text-sm text-[var(--color-text-muted)]">
-                      {item.issuer}
-                    </p>
                     {item.score ? (
                       <p className="font-[var(--font-mono)] text-3xl font-bold text-[var(--color-accent-cyan)]">
                         {item.score}
                       </p>
                     ) : null}
+                    <p className="text-sm text-[var(--color-text-muted)]">
+                      {item.issuer}
+                    </p>
                     {item.description ? (
                       <p className="text-sm text-[var(--color-text-muted)]">
                         {item.description}
