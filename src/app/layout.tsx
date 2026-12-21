@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     template: "%s · Muhammad Qasim",
   },
   description:
-    "Agentic AI Engineer in Karachi, Pakistan building MCP apps, multi-agent systems and autonomous AI agents. 8 shipped systems. Rank 6 in the All Pakistan FDE ranking.",
+    "Agentic AI Engineer in Karachi, Pakistan building MCP apps, multi-agent systems and autonomous AI agents. 8 shipped systems. 965/1000 in MCP Apps.",
   applicationName: "Muhammad Qasim — Portfolio",
   authors: [{ name: "Muhammad Qasim" }],
   creator: "Muhammad Qasim",

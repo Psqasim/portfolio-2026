@@ -12,6 +12,7 @@ export interface System {
   name: string;
   status: SystemStatus;
   tagline: string;
+  description?: string;
   roleBadge?: string;
   metrics: SystemMetric[];
   tech: string[];

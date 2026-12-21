@@ -36,6 +36,11 @@ export function SystemCard({ system }: { system: System }) {
         <p className="mt-1 text-sm text-[var(--color-text-muted)]">
           {system.tagline}
         </p>
+        {system.description ? (
+          <p className="mt-2 text-sm text-[var(--color-text-muted)]">
+            {system.description}
+          </p>
+        ) : null}
       </div>
 
       <div className="grid grid-cols-2 gap-2">

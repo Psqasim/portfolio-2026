@@ -8,7 +8,8 @@ Software developer based in Karachi, Pakistan. Working professional by day, agen
 
 ## Shipped systems
 
-- Stockroom Inventory — Multi-company inventory and purchasing MCP app that works inside Claude and ChatGPT, with stock table, reorder form, purchase-order card, KPI dashboard and plan status in chat. Staff and manager roles; a manager must confirm before a purchase order is approved.
+- Stockroom Inventory — Multi-company inventory and purchasing MCP app for Claude and ChatGPT
+  Production-grade Model Context Protocol application with multi-tenant architecture. Companies manage products, suppliers, purchase orders, and stock movements through natural language via any MCP-compatible AI assistant. Features row-level security, role-based access, approval workflows, and Stripe billing (test mode) integration.
   https://github.com/Psqasim/learn-mcp/tree/main/step-21-capstone-mcp-app
 - Xyron (Co-Builder) — Pakistan's first Urdu-speaking AI PC operator — voice-first, offline-capable desktop assistant with 100+ system tools and bilingual support. Alibaba Cloud Hackathon National Finalist.
   https://github.com/TayyabAziz11/Xyron
@@ -26,7 +27,10 @@ Software developer based in Karachi, Pakistan. Working professional by day, agen
 
 ## Achievements & certifications
 
-- Build and Sell MCP Apps (CCDV-F Bootcamp Part I) — The AI Examination Board — Official All Pakistan FDE and AI-Native Startup Founders Ranking, December 2026 (Rank 6 · 965 / 1000)
+- Build and Sell MCP Apps (CCDV-F Bootcamp Part I) — Graded by The AI Examination Board · Panaversity · 2026, December 2026 (score 965/1000)
+  Completed all 21 build steps of Panaversity's MCP Apps bootcamp. Built and deployed a production multi-tenant MCP application graded by The AI Examination Board. Score is independently verified on the public ranking.
+  View Submitted Work: https://github.com/Psqasim/learn-mcp
+  View Official Ranking: https://github.com/panaversity/learn-mcp/blob/main/RANKING.md
 - AI Hackathon National Finalist — Alibaba Cloud × Cognix × Bano Qabil Pakistan, October 2026 (Top 300 from 16,000 registrations)
 - OpenClaw with General Agents — Panaversity — Academic Council, July 2026
 - Prompt & Context Engineering: Level 1 Developer — The Presidential Initiative for Artificial Intelligence & Computing, January 2026

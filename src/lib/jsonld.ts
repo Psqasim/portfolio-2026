@@ -36,7 +36,7 @@ export function personSchema(profile: PersonalProfile): Record<string, unknown> 
       "Python",
     ],
     award: [
-      "Rank 6 (965/1000), Official All Pakistan FDE and AI-Native Startup Founders Ranking, December 2026",
+      "965/1000, Build and Sell MCP Apps (CCDV-F Bootcamp Part I), The AI Examination Board, 2026",
       "National Finalist, Alibaba Cloud AI Hackathon Pakistan 2026",
     ],
     sameAs,

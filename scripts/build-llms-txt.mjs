@@ -40,17 +40,22 @@ const header = [
 
 const systemLines = systems.map((s) => {
   const head = `- ${s.name}${s.roleBadge ? ` (${s.roleBadge})` : ""} — ${s.tagline}`;
-  return s.githubUrl ? `${head}\n  ${s.githubUrl}` : head;
+  const full = s.description ? `${head}\n  ${s.description}` : head;
+  return s.githubUrl ? `${full}\n  ${s.githubUrl}` : full;
 });
 
 const achievementLines = [
   "",
   "## Achievements & certifications",
   "",
-  ...achievements.map(
-    (a) =>
-      `- ${a.title} — ${a.issuer}, ${a.date}${a.highlight ? ` (${a.highlight})` : ""}`,
-  ),
+  ...achievements.map((a) => {
+    const extra = [a.score && `score ${a.score}`, a.highlight].filter(Boolean);
+    return [
+      `- ${a.title} — ${a.issuer}, ${a.date}${extra.length ? ` (${extra.join("; ")})` : ""}`,
+      ...(a.description ? [`  ${a.description}`] : []),
+      ...(a.links ?? []).map((l) => `  ${l.label}: ${l.href}`),
+    ].join("\n");
+  }),
   "",
   "## FAQ",
   "",

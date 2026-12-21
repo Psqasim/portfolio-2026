@@ -6,7 +6,9 @@ export const systems: System[] = [
     name: "Stockroom Inventory",
     status: "LIVE",
     tagline:
-      "Multi-company inventory and purchasing MCP app that works inside Claude and ChatGPT, with stock table, reorder form, purchase-order card, KPI dashboard and plan status in chat. Staff and manager roles; a manager must confirm before a purchase order is approved.",
+      "Multi-company inventory and purchasing MCP app for Claude and ChatGPT",
+    description:
+      "Production-grade Model Context Protocol application with multi-tenant architecture. Companies manage products, suppliers, purchase orders, and stock movements through natural language via any MCP-compatible AI assistant. Features row-level security, role-based access, approval workflows, and Stripe billing (test mode) integration.",
     metrics: [
       { label: "automated tests", value: "275" },
       { label: "CI architecture rules", value: "9" },
@@ -17,8 +19,8 @@ export const systems: System[] = [
       "TypeScript",
       "Cloudflare Workers",
       "MCP",
-      "Neon Postgres + RLS",
-      "React widgets (MCP Apps)",
+      "Neon Postgres (RLS)",
+      "React Widgets",
       "Better Auth",
       "Stripe (test mode)",
       "Vitest",

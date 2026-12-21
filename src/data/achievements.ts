@@ -4,17 +4,30 @@ export interface Achievement {
   date: string;
   image: string;
   highlight?: string;
-  link?: string;
+  score?: string;
+  description?: string;
+  links?: { label: string; href: string }[];
 }
 
 export const achievements: Achievement[] = [
   {
     title: "Build and Sell MCP Apps (CCDV-F Bootcamp Part I)",
-    issuer:
-      "The AI Examination Board — Official All Pakistan FDE and AI-Native Startup Founders Ranking",
+    issuer: "Graded by The AI Examination Board · Panaversity · 2026",
     date: "December 2026",
-    image: "/certificates/fde-ranking-rank-6.jpg",
-    highlight: "Rank 6 · 965 / 1000",
+    image: "/certificates/fde-mcp-apps-score.jpg",
+    score: "965/1000",
+    description:
+      "Completed all 21 build steps of Panaversity's MCP Apps bootcamp. Built and deployed a production multi-tenant MCP application graded by The AI Examination Board. Score is independently verified on the public ranking.",
+    links: [
+      {
+        label: "View Submitted Work",
+        href: "https://github.com/Psqasim/learn-mcp",
+      },
+      {
+        label: "View Official Ranking",
+        href: "https://github.com/panaversity/learn-mcp/blob/main/RANKING.md",
+      },
+    ],
   },
   {
     title: "AI Hackathon National Finalist",

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, m } from "framer-motion";
-import { X } from "lucide-react";
+import { ExternalLink, X } from "lucide-react";
 import { achievements, type Achievement } from "@/data/achievements";
 import { FadeInSection } from "@/components/motion/FadeInSection";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -100,7 +100,7 @@ export function Achievements() {
             >
               <GlowCard
                 data-testid="achievement-card"
-                className="h-full overflow-hidden p-0"
+                className="flex h-full flex-col overflow-hidden p-0"
               >
                 <button
                   type="button"
@@ -110,7 +110,7 @@ export function Achievements() {
                   }}
                   aria-haspopup="dialog"
                   aria-label={`View ${item.title} certificate`}
-                  className="flex h-full w-full cursor-zoom-in flex-col gap-4 p-6 text-left focus-visible:outline-none"
+                  className="flex w-full flex-1 cursor-zoom-in flex-col gap-4 p-6 text-left focus-visible:outline-none"
                 >
                   <div className="relative -mx-6 -mt-6 aspect-[16/11] overflow-hidden rounded-t-xl border-b border-[var(--color-border)] bg-[var(--color-bg-navy)]">
                     <Image
@@ -128,6 +128,16 @@ export function Achievements() {
                     <p className="text-sm text-[var(--color-text-muted)]">
                       {item.issuer}
                     </p>
+                    {item.score ? (
+                      <p className="font-[var(--font-mono)] text-3xl font-bold text-[var(--color-accent-cyan)]">
+                        {item.score}
+                      </p>
+                    ) : null}
+                    {item.description ? (
+                      <p className="text-sm text-[var(--color-text-muted)]">
+                        {item.description}
+                      </p>
+                    ) : null}
                     <div className="mt-auto flex flex-wrap gap-2 pt-2">
                       <span className="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-[var(--color-border)] text-[var(--color-text-muted)]">
                         {item.date}
@@ -140,6 +150,23 @@ export function Achievements() {
                     </div>
                   </div>
                 </button>
+                {item.links ? (
+                  <div className="flex flex-wrap gap-2 px-6 pb-6">
+                    {item.links.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-testid="achievement-link"
+                        className="inline-flex items-center gap-1.5 rounded-md border border-[var(--color-border)] px-3 py-1.5 text-xs font-medium text-[var(--color-text)] hover:border-[var(--color-accent-pink)]"
+                      >
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+                        {link.label}
+                      </a>
+                    ))}
+                  </div>
+                ) : null}
               </GlowCard>
             </m.div>
           ))}
