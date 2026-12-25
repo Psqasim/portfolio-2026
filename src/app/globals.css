@@ -85,34 +85,73 @@ body {
   border-radius: 2px;
 }
 
-@keyframes preloader-fill {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(0%); }
+/* Intro: 0.9 s on screen, then a 0.3 s fade. Its text is visible from the first
+   frame and only moves into place, so nothing waits for JavaScript. */
+.preloader {
+  animation: preloader-out 300ms ease-out 900ms forwards;
+}
+
+html[data-preloader="done"] .preloader {
+  display: none;
+}
+
+.preloader-accent {
+  animation: preloader-accent 500ms ease-out;
+}
+
+.preloader-item {
+  animation: preloader-item 400ms ease-out;
 }
 
 .preloader-bar {
-  animation: preloader-fill 2.4s ease-in-out forwards;
-}
-
-@keyframes preloader-scan {
-  0% { top: 0%; opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { top: 100%; opacity: 0; }
+  animation: preloader-fill 900ms ease-in-out forwards;
 }
 
 .preloader-scan {
-  animation: preloader-scan 2.4s ease-in-out forwards;
+  animation: preloader-scan 1100ms ease-in-out forwards;
+}
+
+@keyframes preloader-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes preloader-accent {
+  from {
+    opacity: 0.3;
+    transform: scale(0.8);
+    filter: blur(6px);
+  }
+}
+@keyframes preloader-item {
+  from {
+    opacity: 0.3;
+    transform: translateY(14px);
+  }
+}
+@keyframes preloader-fill {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes preloader-scan {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .preloader-accent,
+  .preloader-item,
   .preloader-bar {
     animation: none;
-    transform: translateX(0);
   }
   .preloader-scan {
-    animation: none;
-    opacity: 0;
+    display: none;
   }
 }
 
@@ -357,4 +396,10 @@ html:is(:lang(ja), :lang(zh)) :is(.tracking-wider, .tracking-tight) {
 }
 html:is(:lang(ja), :lang(zh)) .italic {
   font-style: normal;
+}
+
+/* Project images. The boxes have a fixed height, so the browser can skip them
+   until they are near the screen; "lazy" alone loads them with the hero. */
+.image-box {
+  content-visibility: auto;
 }

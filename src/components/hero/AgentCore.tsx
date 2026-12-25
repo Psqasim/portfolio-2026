@@ -6,6 +6,7 @@ import dynamic from "next/dynamic";
 import { useContent } from "@/components/i18n/ContentProvider";
 import { cn } from "@/lib/cn";
 import { smoothScrollTo } from "@/lib/scroll";
+import { preloaderDone } from "@/components/layout/preloaderState";
 import { AgentCoreStatic } from "@/components/hero/AgentCoreStatic";
 import { BLEED_PX } from "@/components/hero/agentCoreLayout";
 import {
@@ -26,7 +27,6 @@ const AgentCoreScene = dynamic(
 );
 
 const NAVBAR_OFFSET = 88;
-const PRELOADER_KEY = "portfolio:preloader:shown";
 const PRELOADER_MAX_WAIT_MS = 5000;
 const MAX_CONTEXT_RETRIES = 3;
 const CONTEXT_RETRY_MS = 800;
@@ -46,14 +46,6 @@ class SceneBoundary extends Component<
   }
   override render() {
     return this.state.failed ? null : this.props.children;
-  }
-}
-
-function preloaderDone(): boolean {
-  try {
-    return window.sessionStorage.getItem(PRELOADER_KEY) === "1";
-  } catch {
-    return false;
   }
 }
 

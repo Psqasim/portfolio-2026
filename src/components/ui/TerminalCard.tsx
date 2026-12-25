@@ -66,10 +66,17 @@ export function TerminalCard() {
             <span className="text-[#22d3ee]">▸ </span>
             {lines[i] ?? ""}
             {!prefersReduced && i === lines.length - 1 && lines[i] ? (
-              <span className="ml-0.5 inline-block w-2 animate-pulse bg-[#22d3ee]">
-                &nbsp;
+              <span className="relative">
+                <span className="absolute left-0.5 top-0 w-2 animate-pulse bg-[#22d3ee]">
+                  &nbsp;
+                </span>
               </span>
             ) : null}
+            {/* Holds the space of the text still to come. Without it a line
+                that wraps on a phone pushes the page down while typing. */}
+            <span className="invisible">
+              {formatLine(entry).slice(lines[i]?.length ?? 0)}
+            </span>
           </div>
         ))}
       </div>

@@ -1,10 +1,10 @@
 import localFont from "next/font/local";
 
 export const inter = localFont({
-  src: "../fonts/InterVariable.woff2",
+  src: "../fonts/InterLatin.woff2",
   variable: "--font-inter",
   display: "swap",
-  weight: "100 900",
+  weight: "400 900",
 });
 
 export const jetbrains = localFont({
@@ -12,6 +12,8 @@ export const jetbrains = localFont({
   variable: "--font-jetbrains",
   display: "swap",
   weight: "400",
+  // Few texts use it, so it must not delay the first paint of every page.
+  preload: false,
 });
 
 // Only the characters each translation uses, see scripts/build-fonts.mjs. Not

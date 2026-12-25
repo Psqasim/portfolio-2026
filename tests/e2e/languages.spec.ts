@@ -51,8 +51,8 @@ for (const { language, ui, personal } of locales) {
       page.on("response", async (response) => {
         if (!response.url().endsWith(".woff2")) return;
         const size = (await response.body().catch(() => null))?.length ?? 0;
-        // The two subsets are the only fonts in this size range.
-        if (size > 50_000 && size < 260_000) loaded.push(response.url());
+        // Inter is 56 KB, the two Asian subsets are about 100 KB.
+        if (size > 80_000) loaded.push(response.url());
       });
       await page.goto(url, { waitUntil: "networkidle" });
       expect(loaded).toHaveLength(FONTS[code] ? 1 : 0);
