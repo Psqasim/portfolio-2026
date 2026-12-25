@@ -85,6 +85,8 @@ export const zh: Messages = {
       certificate: "{title} 证书",
       preview: "{title} 证书预览图",
       close: "关闭证书",
+      previous: "上一项成就",
+      next: "下一项成就",
     },
     faq: { title: "常见问题", accent: "问答" },
     contact: {

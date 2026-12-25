@@ -158,17 +158,22 @@ html[data-preloader="done"] .preloader {
 /* Infinite horizontal marquee — pure CSS, GPU-accelerated translateX. */
 @keyframes marquee-left {
   from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  to { transform: translateX(calc(-100% / var(--marquee-copies, 2))); }
 }
 @keyframes marquee-right {
-  from { transform: translateX(-50%); }
+  from { transform: translateX(calc(-100% / var(--marquee-copies, 2))); }
   to { transform: translateX(0); }
 }
 
 .marquee-mask {
   position: relative;
   width: 100%;
+  /* Room for a chip to rise and glow without moving the layout. */
+  margin-block: -0.75rem;
+  padding-block: 0.75rem;
   overflow: hidden;
+  /* A focused card must not scroll the row by itself. */
+  overflow: clip;
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0,
@@ -199,10 +204,6 @@ html[data-preloader="done"] .preloader {
   animation: marquee-right var(--marquee-duration, 40s) linear infinite;
 }
 
-.marquee-mask[data-pause-hover="true"]:hover .marquee-track {
-  animation-play-state: paused;
-}
-
 .marquee-set {
   display: flex;
   gap: 0.75rem;
@@ -216,9 +217,79 @@ html[data-preloader="done"] .preloader {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track {
+  .marquee-track,
+  .marquee-track[data-dir] {
     animation: none;
   }
+}
+
+/* A row of large cards (Achievements). Swiping up and down still scrolls the
+   page. With reduced motion the row is a plain scroller without copies. */
+.marquee-cards {
+  touch-action: pan-y;
+}
+
+.marquee-cards .marquee-set {
+  gap: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-cards {
+    touch-action: auto;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .marquee-cards .marquee-set[aria-hidden] {
+    display: none;
+  }
+}
+
+/* Tech chips: rise and light up under the pointer; the letter tile turns. */
+.tech-chip {
+  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 300ms,
+    box-shadow 300ms;
+}
+
+.tech-chip-tile {
+  transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tech-chip-slot:hover .tech-chip {
+  border-color: var(--color-accent-cyan);
+  box-shadow: 0 0 16px -4px var(--color-accent-cyan);
+}
+
+/* One pass of light over the large kanji when its heading comes into view. */
+.kanji-shine {
+  background: linear-gradient(
+      100deg,
+      transparent 40%,
+      var(--color-accent-pink) 50%,
+      transparent 60%
+    )
+    no-repeat 150% 0 / 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tech-chip-slot:hover .tech-chip {
+    transform: translateY(-4px) scale(1.06);
+  }
+  .tech-chip-slot:hover .tech-chip-tile {
+    transform: perspective(200px) rotateY(360deg);
+  }
+  .kanji-shine {
+    animation: kanji-shine 1.6s 200ms ease-in-out both;
+  }
+}
+
+@keyframes kanji-shine {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
 }
 
 /* Subtle pulse halo on the chat FAB to gently draw attention. */

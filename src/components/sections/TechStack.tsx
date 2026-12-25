@@ -11,7 +11,7 @@ export function TechStack() {
   return (
     <FadeInSection id="skills" className="py-24">
       <div className="mx-auto w-full max-w-6xl px-6 md:px-10">
-        <SectionHeader title={ui.skills.title} kanji={ui.skills.accent} />
+        <SectionHeader title={ui.skills.title} kanji={ui.skills.accent} shine />
         <div className="flex flex-col gap-10">
           {skillCategories.map((category, idx) => {
             const direction = idx % 2 === 0 ? "left" : "right";
@@ -34,15 +34,17 @@ export function TechStack() {
                     <div
                       key={skill.name}
                       data-testid="skill-item"
-                      className="flex shrink-0 items-center gap-3 rounded-md border border-[var(--color-border)] bg-[var(--color-card)] px-3 py-2 text-sm text-[var(--color-text)] transition hover:border-[var(--color-accent-cyan)] hover:shadow-[0_0_16px_-4px_var(--color-accent-cyan)]"
+                      className="tech-chip-slot shrink-0"
                     >
+                      <div className="tech-chip flex items-center gap-3 rounded-md border border-[var(--color-border)] bg-[var(--color-card)] px-3 py-2 text-sm text-[var(--color-text)]">
                       <span
                         aria-hidden
-                        className="inline-flex h-6 w-6 items-center justify-center rounded-sm bg-[var(--color-accent-purple)]/10 font-[var(--font-mono)] text-[10px] uppercase text-[var(--color-accent-purple)]"
+                        className="tech-chip-tile inline-flex h-6 w-6 items-center justify-center rounded-sm bg-[var(--color-accent-purple)]/10 font-[var(--font-mono)] text-[10px] uppercase text-[var(--color-accent-purple)]"
                       >
                         {skill.name.slice(0, 2)}
                       </span>
                       <span className="whitespace-nowrap">{skill.name}</span>
+                      </div>
                     </div>
                   ))}
                 </InfiniteMarquee>

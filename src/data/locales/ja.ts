@@ -85,6 +85,8 @@ export const ja: Messages = {
       certificate: "{title}の証明書",
       preview: "{title}の証明書プレビュー",
       close: "証明書を閉じる",
+      previous: "前の実績",
+      next: "次の実績",
     },
     faq: { title: "よくある質問", accent: "質問" },
     contact: {

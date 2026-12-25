@@ -94,6 +94,8 @@ export const en: Messages = {
       certificate: "{title} certificate",
       preview: "{title} certificate preview",
       close: "Close certificate",
+      previous: "Previous achievement",
+      next: "Next achievement",
     },
     faq: { title: "FAQ", accent: "質問" },
     contact: {

@@ -44,8 +44,6 @@ export function Contact() {
   const [submitting, setSubmitting] = useState(false);
   const [celebrating, setCelebrating] = useState(false);
 
-  const iconSocials = personal.socials.filter((s) => s.platform !== "email");
-
   function validate(): FieldErrors {
     const next: FieldErrors = {};
     if (!name.trim()) next.name = text.nameRequired;
@@ -138,15 +136,15 @@ export function Contact() {
               {ui.hero.downloadCv}
             </a>
             <div className="flex gap-3">
-              {iconSocials.map((s) => {
+              {personal.socials.map((s) => {
                 const Icon = platformIcon(s.platform);
                 const isPlaceholder = s.href === "#";
                 return (
                   <a
                     key={s.platform}
                     href={s.href}
-                    target={isPlaceholder ? undefined : "_blank"}
-                    rel={isPlaceholder ? undefined : "noopener noreferrer"}
+                    target={s.href.startsWith("http") ? "_blank" : undefined}
+                    rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
                     aria-disabled={isPlaceholder || undefined}
                     data-placeholder={isPlaceholder ? "true" : undefined}
                     title={isPlaceholder ? text.comingSoon : s.label}

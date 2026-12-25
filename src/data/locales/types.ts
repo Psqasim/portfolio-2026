@@ -82,6 +82,8 @@ export interface UiText {
     certificate: string;
     preview: string;
     close: string;
+    previous: string;
+    next: string;
   };
   faq: { title: string; accent: string };
   contact: {

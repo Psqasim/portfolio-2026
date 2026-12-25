@@ -10,6 +10,11 @@ test("contact info renders required channels without a phone number", async ({ p
     contact.getByRole("link", { name: /muhammadqasim0326@gmail\.com/i }),
   ).toHaveAttribute("href", /^mailto:muhammadqasim0326@gmail\.com$/);
 
+  await expect(contact.getByRole("link", { name: "Email", exact: true })).toHaveAttribute(
+    "href",
+    /^mailto:/,
+  );
+
   await expect(contact.getByText(/Karachi, Pakistan/i)).toBeVisible();
 
   await expect(
