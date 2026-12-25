@@ -123,7 +123,7 @@ export default function ChatPanel({
 
       <ChatInput disabled={isStreaming} onSend={send} />
 
-      <footer className="border-t border-[var(--color-border)] bg-[var(--color-card)] px-3 py-1.5 text-center text-[10px] text-[var(--color-text-muted)]">
+      <footer className="border-t border-[var(--color-border)] bg-[var(--color-card)] px-3 pb-[max(0.375rem,env(safe-area-inset-bottom))] pt-1.5 text-center text-[10px] text-[var(--color-text-muted)]">
         AI assistant · session-only memory
       </footer>
     </div>

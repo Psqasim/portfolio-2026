@@ -37,8 +37,15 @@ export function ChatWidget() {
     return () => window.removeEventListener("chat:open", handler);
   }, []);
 
+  // The mobile tab bar hides while the chat is open (see globals.css).
+  useEffect(() => {
+    const root = document.documentElement;
+    root.toggleAttribute("data-chat-open", isOpen);
+    return () => root.removeAttribute("data-chat-open");
+  }, [isOpen]);
+
   return (
-    <div className="fixed bottom-4 right-4 z-50 flex items-center gap-2 md:bottom-6 md:right-6">
+    <div className="fixed bottom-[calc(1rem+var(--tab-bar-space))] right-4 z-50 flex items-center gap-2 md:bottom-6 md:right-6">
       {/* Pill label — makes the FAB's purpose obvious without a hover. */}
       {!isOpen ? (
         <button

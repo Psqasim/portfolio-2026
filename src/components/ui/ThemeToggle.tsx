@@ -19,7 +19,8 @@ export function ThemeToggle() {
       onClick={() => setTheme(next)}
       aria-label="Toggle theme"
       title={`Switch to ${next} mode`}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--color-border)] text-[var(--color-text)] hover:border-[var(--color-accent-pink)] hover:text-[var(--color-accent-pink)]"
+      // The pseudo-element makes the touch area 44px without changing the look.
+      className="relative inline-flex h-9 w-9 after:absolute after:-inset-1.5 after:content-[''] items-center justify-center rounded-md border border-[var(--color-border)] text-[var(--color-text)] hover:border-[var(--color-accent-pink)] hover:text-[var(--color-accent-pink)]"
     >
       {mounted ? (
         isDark ? (

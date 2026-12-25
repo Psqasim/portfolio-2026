@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { MotionProvider } from "@/components/motion/MotionProvider";
@@ -34,6 +34,9 @@ const jetbrains = localFont({
   display: "swap",
   weight: "400",
 });
+
+// Lets the page reach the screen edges, so env(safe-area-inset-*) has values.
+export const viewport: Viewport = { viewportFit: "cover" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -118,7 +121,7 @@ export default function RootLayout({
 
   return (
     <html lang="en" suppressHydrationWarning className={fontClass}>
-      <body className="antialiased">
+      <body className="side-safe antialiased">
         <ThemeProvider>
           <MotionProvider>
             <Preloader />

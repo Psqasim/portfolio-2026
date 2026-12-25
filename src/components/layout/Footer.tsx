@@ -25,7 +25,7 @@ export function Footer() {
   return (
     <footer
       role="contentinfo"
-      className="mt-24 border-t border-[var(--color-border)] bg-[var(--color-card)] text-[var(--color-text)]"
+      className="mt-24 border-t pb-[var(--tab-bar-space)] border-[var(--color-border)] bg-[var(--color-card)] text-[var(--color-text)]"
     >
       <div className="mx-auto w-full max-w-6xl px-6 py-16 md:px-10">
         <div className="flex flex-col gap-12 md:flex-row md:items-start md:justify-between">

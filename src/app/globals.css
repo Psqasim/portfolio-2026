@@ -43,8 +43,25 @@
   --color-status-applied: #475569;
 }
 
+/* Room the floating tab bar takes at the bottom of small screens. */
+:root {
+  --tab-bar-height: 64px;
+  --tab-bar-gap: 12px;
+  --tab-bar-space: 0px;
+}
+
+@media (width < 48rem) {
+  :root {
+    --tab-bar-space: calc(
+      var(--tab-bar-height) + var(--tab-bar-gap) + env(safe-area-inset-bottom)
+    );
+  }
+}
+
 html {
   scroll-behavior: smooth;
+  /* Keeps a focused field or link from ending up behind the tab bar. */
+  scroll-padding-bottom: var(--tab-bar-space);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -211,5 +228,82 @@ body {
   }
   .tilt-card[data-tilting] .tilt-light {
     opacity: 1;
+  }
+}
+
+/* Keeps content clear of the notch when an iPhone is held sideways. */
+.side-safe {
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+}
+
+/* Sections receive focus from the tab bar; the whole block needs no outline. */
+section[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+.tab-bar {
+  inset-inline: max(var(--tab-bar-gap), env(safe-area-inset-left))
+    max(var(--tab-bar-gap), env(safe-area-inset-right));
+  bottom: calc(var(--tab-bar-gap) + env(safe-area-inset-bottom));
+  height: var(--tab-bar-height);
+  max-width: 28rem;
+  margin-inline: auto;
+  transition:
+    translate 250ms ease-out,
+    opacity 250ms ease-out,
+    visibility 250ms;
+}
+
+/* visibility also takes the hidden bar out of the tab order. */
+html[data-chat-open] .tab-bar,
+html[data-keyboard-open] .tab-bar {
+  translate: 0 150%;
+  opacity: 0;
+  visibility: hidden;
+}
+
+html:has(.more-sheet[open]) {
+  overflow: hidden;
+}
+
+.more-sheet {
+  translate: 0 100%;
+  transition:
+    translate 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    display 300ms allow-discrete,
+    overlay 300ms allow-discrete;
+}
+
+.more-sheet::backdrop {
+  background: rgb(0 0 0 / 0.5);
+  opacity: 0;
+  transition:
+    opacity 300ms ease-out,
+    display 300ms allow-discrete,
+    overlay 300ms allow-discrete;
+}
+
+.more-sheet[open] {
+  translate: 0 0;
+}
+
+.more-sheet[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .more-sheet[open] {
+    translate: 0 100%;
+  }
+  .more-sheet[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-bar,
+  .more-sheet,
+  .more-sheet::backdrop {
+    transition: none;
   }
 }
