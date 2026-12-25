@@ -113,6 +113,8 @@ export const en: Messages = {
       failed: "Something went wrong. Please try again.",
       offline: "Network trouble — please retry.",
       comingSoon: "Coming soon",
+      copyEmail: "Copy email address",
+      emailCopied: "Email address copied",
       dismiss: "Dismiss",
     },
     chat: {

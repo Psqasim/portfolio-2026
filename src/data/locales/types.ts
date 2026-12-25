@@ -100,6 +100,8 @@ export interface UiText {
     failed: string;
     offline: string;
     comingSoon: string;
+    copyEmail: string;
+    emailCopied: string;
     dismiss: string;
   };
   chat: {

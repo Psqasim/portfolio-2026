@@ -2,6 +2,7 @@
 
 import { Github, Linkedin, Mail, Twitter } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
+import { SlashQuote } from "@/components/layout/SlashQuote";
 import { useContent } from "@/components/i18n/ContentProvider";
 
 const SECTIONS = [
@@ -92,12 +93,7 @@ export function Footer() {
           </div>
         </div>
 
-        <blockquote className="mt-12 border-l-2 border-[var(--color-accent-pink)] pl-4 text-sm italic text-[var(--color-text)]">
-          &ldquo;{personal.quote.text}&rdquo;
-          <cite className="mt-1 block not-italic text-xs text-[var(--color-text-muted)]">
-            — {personal.quote.attribution}
-          </cite>
-        </blockquote>
+        <SlashQuote text={personal.quote.text} attribution={personal.quote.attribution} />
 
         <div className="mt-10 flex flex-col gap-2 border-t border-[var(--color-border)] pt-6 text-xs text-[var(--color-text-muted)] md:flex-row md:items-center md:justify-between">
           <span>{personal.copyright}</span>

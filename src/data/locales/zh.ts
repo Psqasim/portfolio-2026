@@ -104,6 +104,8 @@ export const zh: Messages = {
       failed: "出现问题，请重试。",
       offline: "网络异常，请重试。",
       comingSoon: "即将推出",
+      copyEmail: "复制邮箱地址",
+      emailCopied: "已复制邮箱地址",
       dismiss: "关闭",
     },
     chat: {

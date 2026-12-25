@@ -38,6 +38,18 @@ test("only the project cards tilt", async ({ page }) => {
   );
 });
 
+test("earlier work cards appear and tilt like the project cards", async ({ page }) => {
+  await page.goto("/?core=static");
+  await page.getByRole("button", { name: /earlier work/i }).click();
+  const card = page.locator("#earlier-work-panel").getByTestId("tilt-card").first();
+  await card.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  await expect
+    .poll(() => card.evaluate((el) => getComputedStyle(el.parentElement!.parentElement!).opacity))
+    .toBe("1");
+  await card.hover();
+  await expect.poll(() => card.evaluate(transformOf)).toContain("matrix3d");
+});
+
 test("no tilt or light with reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   const card = await hoverFirstCard(page);

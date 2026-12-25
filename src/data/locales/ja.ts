@@ -104,6 +104,8 @@ export const ja: Messages = {
       failed: "問題が発生しました。もう一度お試しください。",
       offline: "通信エラーが発生しました。もう一度お試しください。",
       comingSoon: "近日公開",
+      copyEmail: "メールアドレスをコピー",
+      emailCopied: "コピーしました",
       dismiss: "閉じる",
     },
     chat: {

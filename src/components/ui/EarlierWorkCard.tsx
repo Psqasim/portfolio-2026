@@ -10,10 +10,10 @@ export function EarlierWorkCard({ project }: { project: EarlierProject }) {
   return (
     <article
       data-testid="earlier-work-card"
-      className="flex flex-col gap-3 overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-card)] p-4 transition hover:border-[var(--color-accent-purple)]"
+      className="flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] p-4 transition-all duration-300 hover:border-[var(--color-accent-purple)] hover:shadow-[0_0_32px_-8px_var(--color-accent-purple)]"
     >
       {project.image ? (
-        <div className="-mx-4 -mt-4 relative h-[110px] md:h-[120px] overflow-hidden rounded-t-lg border-b border-[var(--color-border)] bg-[var(--color-bg-navy)]">
+        <div className="-mx-4 -mt-4 relative h-[110px] md:h-[120px] overflow-hidden rounded-t-xl border-b border-[var(--color-border)] bg-[var(--color-bg-navy)]">
           <Image
             src={project.image}
             alt={fill(text.preview, { name: project.name })}

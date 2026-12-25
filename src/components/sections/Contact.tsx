@@ -5,7 +5,9 @@ import { Download, Github, Linkedin, Mail, MapPin, Send, Twitter } from "lucide-
 import { useContent } from "@/components/i18n/ContentProvider";
 import { FadeInSection } from "@/components/motion/FadeInSection";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { EmailCard } from "@/components/ui/EmailCard";
 import { GlowCard } from "@/components/ui/GlowCard";
+import { SentAnimation } from "@/components/ui/SentAnimation";
 import { useToast } from "@/components/ui/Toast";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -40,6 +42,7 @@ export function Contact() {
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitting, setSubmitting] = useState(false);
+  const [celebrating, setCelebrating] = useState(false);
 
   const iconSocials = personal.socials.filter((s) => s.platform !== "email");
 
@@ -89,6 +92,7 @@ export function Contact() {
 
       if (body.success === true) {
         push("success", text.sent);
+        setCelebrating(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
         setName("");
         setEmail("");
         setMessage("");
@@ -118,17 +122,9 @@ export function Contact() {
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
           <div className="flex flex-col gap-4">
+            <EmailCard email={personal.email} />
             <GlowCard className="flex items-center gap-3">
-              <Mail className="h-5 w-5 text-[var(--color-accent-cyan)]" aria-hidden />
-              <a
-                href={`mailto:${personal.email}`}
-                className="text-[var(--color-text)] hover:text-[var(--color-accent-pink)]"
-              >
-                {personal.email}
-              </a>
-            </GlowCard>
-            <GlowCard className="flex items-center gap-3">
-              <MapPin className="h-5 w-5 text-[var(--color-accent-purple)]" aria-hidden />
+              <MapPin className="h-5 w-5 shrink-0 text-[var(--color-accent-purple)]" aria-hidden />
               <span>{personal.location}</span>
             </GlowCard>
             <a
@@ -172,7 +168,7 @@ export function Contact() {
             </div>
           </div>
 
-          <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
+          <form onSubmit={onSubmit} noValidate className="relative flex flex-col gap-4">
             <input
               type="text"
               name="honeypot"
@@ -217,6 +213,7 @@ export function Contact() {
               <Send className="h-4 w-4" aria-hidden />
               {submitting ? text.sending : text.send}
             </button>
+            {celebrating && <SentAnimation onDone={() => setCelebrating(false)} />}
           </form>
         </div>
       </div>

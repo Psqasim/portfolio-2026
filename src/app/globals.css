@@ -403,3 +403,272 @@ html:is(:lang(ja), :lang(zh)) .italic {
 .image-box {
   content-visibility: auto;
 }
+
+/* Contact: the envelope tile turns over when the card is hovered. */
+.mail-tile {
+  width: 2.25rem;
+  height: 2.25rem;
+  perspective: 300px;
+}
+
+.mail-tile-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1px solid color-mix(in oklab, var(--color-accent-cyan) 40%, transparent);
+  border-radius: 0.625rem;
+  background: color-mix(in oklab, var(--color-accent-cyan) 12%, var(--color-card));
+  color: var(--color-accent-cyan);
+  transform-style: preserve-3d;
+  transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.mail-tile-face {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  backface-visibility: hidden;
+}
+
+.mail-tile-back {
+  transform: rotateY(180deg);
+}
+
+.group:hover .mail-tile-inner,
+.group:focus-within .mail-tile-inner {
+  transform: rotateY(180deg);
+}
+
+/* Contact: a sent message leaves in a 3D envelope (2.8 s). */
+.sent {
+  position: absolute;
+  inset: -0.75rem;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: color-mix(in oklab, var(--color-bg-navy) 92%, transparent);
+  pointer-events: none;
+  animation: sent-scene 2.8s ease both;
+}
+
+.sent > * {
+  grid-area: 1 / 1;
+}
+
+.sent-flight {
+  perspective: 700px;
+  animation: sent-flight-fade 2.8s linear both;
+}
+
+.sent-envelope {
+  position: relative;
+  width: 11rem;
+  height: 7rem;
+  transform-style: preserve-3d;
+  animation: sent-fly 2.8s both;
+}
+
+.sent-envelope > * {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.5rem;
+}
+
+.sent-back {
+  background: color-mix(in oklab, var(--color-accent-purple) 55%, var(--color-card));
+}
+
+.sent-envelope > .sent-letter {
+  inset: 0.5rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: var(--color-text);
+  animation: sent-letter 2.8s both;
+}
+
+:where(html:not(.dark)) .sent-envelope > .sent-letter {
+  background: var(--color-card);
+}
+
+.sent-letter i {
+  height: 0.25rem;
+  border-radius: 1rem;
+  background: var(--color-accent-pink);
+}
+
+.sent-letter i:last-child {
+  width: 60%;
+  background: var(--color-accent-cyan);
+}
+
+.sent-front {
+  background: linear-gradient(135deg, var(--color-accent-purple), var(--color-accent-pink));
+  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+  transform: translateZ(2px);
+}
+
+.sent-flap {
+  background: linear-gradient(
+    180deg,
+    var(--color-accent-pink),
+    color-mix(in oklab, var(--color-accent-pink) 70%, var(--color-accent-purple))
+  );
+  clip-path: polygon(0 0, 100% 0, 50% 62%);
+  transform-origin: top;
+  animation: sent-flap 2.8s both;
+}
+
+.sent-ring {
+  width: 5rem;
+  height: 5rem;
+  border: 2px solid var(--color-accent-cyan);
+  border-radius: 50%;
+  animation: sent-ring 2.8s ease-out both;
+}
+
+.sent-coin {
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 5rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-accent-cyan), var(--color-accent-purple));
+  box-shadow: 0 0 40px -6px var(--color-accent-cyan);
+  color: var(--color-bg-navy);
+  animation: sent-coin 2.8s both;
+}
+
+@keyframes sent-scene {
+  0%, 100% { opacity: 0; }
+  7%, 90% { opacity: 1; }
+}
+
+@keyframes sent-letter {
+  0%, 8% { transform: translate3d(0, -4.5rem, 1px); }
+  26%, 100% { transform: translate3d(0, 0, 1px); }
+}
+
+@keyframes sent-flap {
+  0%, 26% { transform: translateZ(0.5px) rotateX(180deg); }
+  40%, 100% { transform: translateZ(3px) rotateX(0deg); }
+}
+
+@keyframes sent-fly {
+  0% { transform: translateY(1.5rem) rotateX(14deg) rotateY(-28deg); }
+  40% {
+    transform: translateY(1.5rem) rotateX(8deg) rotateY(18deg);
+    animation-timing-function: ease-in-out;
+  }
+  48% {
+    transform: translate3d(-1.5rem, 2.5rem, 60px) rotateY(-24deg) rotateZ(8deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+  }
+  66%, 100% {
+    transform: translate3d(14rem, -13rem, -500px) rotateY(320deg) rotateZ(-20deg);
+  }
+}
+
+@keyframes sent-flight-fade {
+  0%, 60% { opacity: 1; }
+  66%, 100% { opacity: 0; }
+}
+
+@keyframes sent-ring {
+  0%, 66% { opacity: 0; transform: scale(0.6); }
+  68% { opacity: 1; }
+  88%, 100% { opacity: 0; transform: scale(2.6); }
+}
+
+@keyframes sent-coin {
+  0%, 62% {
+    opacity: 0;
+    transform: perspective(500px) rotateY(-540deg) scale(0.2);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  80%, 100% { opacity: 1; transform: perspective(500px) rotateY(0deg) scale(1); }
+}
+
+/* Footer: a blade of light cuts the quote, then the halves close again. */
+.slash {
+  position: relative;
+  display: inline-block;
+}
+
+.slash-half {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.slash-blade {
+  position: absolute;
+  top: 50%;
+  left: -4%;
+  width: 108%;
+  height: 2px;
+  border-radius: 50%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-accent-purple),
+    var(--color-accent-pink),
+    transparent
+  );
+  box-shadow: 0 0 14px 1px var(--color-accent-pink);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Both halves are cut along the line the blade follows. */
+.slash-top {
+  clip-path: polygon(-5% -50%, 105% -50%, 105% 25%, -5% 75%);
+}
+
+.slash-bottom {
+  clip-path: polygon(-5% 75%, 105% 25%, 105% 150%, -5% 150%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slash-play .slash-text { animation: slash-text 1.3s linear; }
+  .slash-play .slash-top { animation: slash-top 1.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .slash-play .slash-bottom { animation: slash-bottom 1.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .slash-play .slash-blade { animation: slash-blade 1.3s ease-out; }
+}
+
+@keyframes slash-text {
+  0%, 14% { color: inherit; }
+  15%, 94% { color: transparent; }
+  94.1%, 100% { color: inherit; }
+}
+
+@keyframes slash-top {
+  0%, 14% { opacity: 0; transform: none; }
+  15% { opacity: 1; transform: none; }
+  35%, 55% { opacity: 1; transform: translate(10px, -5px); color: var(--color-accent-pink); }
+  94% { opacity: 1; transform: none; }
+  94.1%, 100% { opacity: 0; transform: none; }
+}
+
+@keyframes slash-bottom {
+  0%, 14% { opacity: 0; transform: none; }
+  15% { opacity: 1; transform: none; }
+  35%, 55% { opacity: 1; transform: translate(-6px, 5px); color: var(--color-accent-purple); }
+  94% { opacity: 1; transform: none; }
+  94.1%, 100% { opacity: 0; transform: none; }
+}
+
+@keyframes slash-blade {
+  0% { opacity: 1; transform: rotate(-2deg) scaleX(0); transform-origin: left; }
+  18% { opacity: 1; transform: rotate(-2deg) scaleX(1); transform-origin: left; }
+  50%, 100% { opacity: 0; transform: rotate(-2deg) scaleX(1); transform-origin: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sent { display: none; }
+  .mail-tile-inner { transition: none; }
+}

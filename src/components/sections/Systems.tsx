@@ -7,6 +7,7 @@ import { useContent } from "@/components/i18n/ContentProvider";
 import { FadeInSection } from "@/components/motion/FadeInSection";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { SystemCard } from "@/components/ui/SystemCard";
+import { TiltCard } from "@/components/ui/TiltCard";
 import { EarlierWorkCard } from "@/components/ui/EarlierWorkCard";
 
 export function Systems() {
@@ -51,11 +52,22 @@ export function Systems() {
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.35, ease: "easeOut" }}
-              className="overflow-hidden"
+              className="-mx-4 overflow-hidden px-4 pb-6"
             >
               <div className="mt-8 grid grid-cols-1 min-[641px]:grid-cols-2 min-[1025px]:grid-cols-3 gap-4">
-                {earlierWork.map((project) => (
-                  <EarlierWorkCard key={project.name} project={project} />
+                {earlierWork.map((project, index) => (
+                  <m.div
+                    key={project.name}
+                    initial={{ opacity: 0, y: 40, rotateX: -18, transformPerspective: 900 }}
+                    whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.5, delay: (index % 3) * 0.08, ease: "easeOut" }}
+                    className="h-full min-w-0"
+                  >
+                    <TiltCard>
+                      <EarlierWorkCard project={project} />
+                    </TiltCard>
+                  </m.div>
                 ))}
               </div>
             </m.div>
