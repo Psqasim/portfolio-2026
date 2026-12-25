@@ -1,9 +1,9 @@
 "use client";
 
-import { Component, useCallback, useEffect, useRef, useState } from "react";
+import { Component, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import dynamic from "next/dynamic";
-import { systems } from "@/data/systems";
+import { useContent } from "@/components/i18n/ContentProvider";
 import { cn } from "@/lib/cn";
 import { smoothScrollTo } from "@/lib/scroll";
 import { AgentCoreStatic } from "@/components/hero/AgentCoreStatic";
@@ -25,7 +25,6 @@ const AgentCoreScene = dynamic(
   { ssr: false, loading: () => null },
 );
 
-const NODES = systems.map(({ slug, name }) => ({ slug, name }));
 const NAVBAR_OFFSET = 88;
 const PRELOADER_KEY = "portfolio:preloader:shown";
 const PRELOADER_MAX_WAIT_MS = 5000;
@@ -71,6 +70,11 @@ function readOrbitTime(box: HTMLElement | null): number {
  * Decorative only; the project cards are the accessible way to each system.
  */
 export function AgentCore({ className }: { className?: string }) {
+  const { systems } = useContent();
+  const nodes = useMemo(
+    () => systems.map(({ slug, name }) => ({ slug, name })),
+    [systems],
+  );
   const boxRef = useRef<HTMLDivElement>(null);
   const startRef = useRef<() => void>(() => {});
   const retriesRef = useRef(0);
@@ -220,7 +224,7 @@ export function AgentCore({ className }: { className?: string }) {
           forcedStill && "agent-orbit-still",
         )}
       >
-        <AgentCoreStatic count={NODES.length} />
+        <AgentCoreStatic count={nodes.length} />
       </div>
       {scene ? (
         <div
@@ -233,7 +237,7 @@ export function AgentCore({ className }: { className?: string }) {
           <SceneBoundary onError={handleError}>
             <AgentCoreScene
               key={sceneKey}
-              nodes={NODES}
+              nodes={nodes}
               still={scene.still}
               compact={scene.compact}
               forced={scene.forced}

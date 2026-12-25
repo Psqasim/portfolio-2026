@@ -3,17 +3,18 @@
 import { useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
 import { ChevronDown } from "lucide-react";
-import { faqs } from "@/data/faq";
+import { useContent } from "@/components/i18n/ContentProvider";
 import { FadeInSection } from "@/components/motion/FadeInSection";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
 export function FAQ() {
+  const { faqs, ui } = useContent();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
     <FadeInSection id="faq" className="py-24">
       <div className="mx-auto w-full max-w-3xl px-6 md:px-10">
-        <SectionHeader title="FAQ" kanji="質問" />
+        <SectionHeader title={ui.faq.title} kanji={ui.faq.accent} />
         <div className="flex flex-col gap-3">
           {faqs.map((item, i) => {
             const open = openIndex === i;

@@ -4,6 +4,7 @@ import {
   type FunctionCall,
   type Part,
 } from "@google/generative-ai";
+import { scriptLanguage } from "./scriptLanguage";
 import { SYSTEM_PROMPT } from "./system-prompt";
 import { functionDeclarations, toolExecutors } from "./tools";
 
@@ -25,7 +26,6 @@ const genAI = new GoogleGenerativeAI(apiKey);
 
 const model = genAI.getGenerativeModel({
   model: CHAT_MODEL,
-  systemInstruction: SYSTEM_PROMPT,
   tools: [{ functionDeclarations }],
 });
 
@@ -37,6 +37,22 @@ export interface ChatTurn {
 export type ChatEvent =
   | { type: "tool_call"; name: string }
   | { type: "delta"; text: string };
+
+const LANGUAGE_NAMES = { ja: "Japanese", "zh-Hans": "Simplified Chinese" };
+
+/**
+ * The model sometimes answers Japanese and Chinese in English, mostly when it
+ * declines something, so those messages get a reminder of their own.
+ */
+function instructionsFor(message: string): string {
+  const language = scriptLanguage(message);
+  if (!language) return SYSTEM_PROMPT;
+  const name = LANGUAGE_NAMES[language];
+  return `${SYSTEM_PROMPT}
+
+# This reply
+The visitor's latest message is in ${name}. Write the whole reply in ${name}, also when declining or redirecting, and translate every description taken from tool data. Keep only Agentic AI Engineer, Qasim's name, project and technology names, and scores in English. If the visitor explicitly asks for another supported language, use that one.`;
+}
 
 function toContents(history: ChatTurn[], message: string): Content[] {
   // Gemini requires the conversation to start with a user turn.
@@ -61,9 +77,13 @@ export async function* runChat(
   message: string,
 ): AsyncGenerator<ChatEvent> {
   const contents = toContents(history, message);
+  const systemInstruction = instructionsFor(message);
 
   for (let round = 0; round < MAX_ROUNDS; round++) {
-    const result = await model.generateContentStream({ contents });
+    const result = await model.generateContentStream({
+      contents,
+      systemInstruction,
+    });
 
     const modelParts: Part[] = [];
     const calls: FunctionCall[] = [];

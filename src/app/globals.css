@@ -21,7 +21,7 @@
   --color-status-applied: #94a3b8;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-jp: var(--font-noto-jp), ui-sans-serif, system-ui, sans-serif;
+  --font-jp: ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", Menlo, monospace;
 }
 
@@ -322,4 +322,39 @@ html:has(.more-sheet[open]) {
   .agent-orbit {
     animation: none !important;
   }
+}
+
+/* Japanese and Chinese. Each page loads only its own font (--font-cjk, see
+   lib/fonts.ts), and the device's font for the same language comes next. */
+html:lang(ja),
+html:lang(zh) {
+  --font-sans: var(--font-inter), var(--font-cjk), var(--font-cjk-device),
+    ui-sans-serif, system-ui, sans-serif;
+  line-break: strict;
+}
+html:lang(ja) {
+  --font-cjk-device: "Hiragino Sans", "Yu Gothic", "Noto Sans JP";
+}
+html:lang(zh) {
+  --font-cjk-device: "PingFang SC", "Microsoft YaHei", "Noto Sans SC";
+}
+
+/* Headings break between words instead of in the middle of one. */
+html:lang(ja) :is(h1, h2, h3) {
+  word-break: auto-phrase;
+}
+
+/* Typed text and chat replies can hold any character, while our fonts hold
+   only the site's own. The device's font keeps them in one style. */
+.system-text {
+  font-family: var(--font-inter), var(--font-cjk-device, ui-sans-serif),
+    system-ui, sans-serif;
+}
+
+/* Wide spacing and slanting do not suit these scripts. */
+html:is(:lang(ja), :lang(zh)) :is(.tracking-wider, .tracking-tight) {
+  letter-spacing: normal;
+}
+html:is(:lang(ja), :lang(zh)) .italic {
+  font-style: normal;
 }

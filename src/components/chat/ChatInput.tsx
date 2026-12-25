@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { Send } from "lucide-react";
+import { useContent } from "@/components/i18n/ContentProvider";
 import { cn } from "@/lib/cn";
 
 const MAX_LEN = 500;
@@ -12,6 +13,7 @@ interface ChatInputProps {
 }
 
 export function ChatInput({ disabled, onSend }: ChatInputProps) {
+  const text = useContent().ui.chat;
   const [value, setValue] = useState("");
   const ref = useRef<HTMLTextAreaElement | null>(null);
   const trimmed = value.trim();
@@ -25,7 +27,8 @@ export function ChatInput({ disabled, onSend }: ChatInputProps) {
   }
 
   function onKeyDown(e: KeyboardEvent<HTMLTextAreaElement>) {
-    if (e.key === "Enter" && !e.shiftKey) {
+    // Enter also confirms a word in Japanese and Chinese keyboards.
+    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
       submit();
     }
@@ -52,11 +55,11 @@ export function ChatInput({ disabled, onSend }: ChatInputProps) {
           onKeyDown={onKeyDown}
           rows={1}
           maxLength={MAX_LEN + 50}
-          placeholder="Ask about Qasim's work…"
-          aria-label="Type your message"
+          placeholder={text.placeholder}
+          aria-label={text.inputLabel}
           disabled={disabled}
           className={cn(
-            "w-full resize-none rounded-xl border bg-[var(--color-bg-navy)] px-4 py-2.5 text-sm leading-relaxed text-[var(--color-text)] placeholder:text-[var(--color-text-muted)]",
+            "system-text w-full resize-none rounded-xl border bg-[var(--color-bg-navy)] px-4 py-2.5 text-sm leading-relaxed text-[var(--color-text)] placeholder:text-[var(--color-text-muted)]",
             "transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent-purple)]/60",
             overCap
               ? "border-[color-mix(in_oklab,#ef4444_60%,transparent)]"
@@ -81,7 +84,7 @@ export function ChatInput({ disabled, onSend }: ChatInputProps) {
       <button
         type="submit"
         disabled={!canSend}
-        aria-label="Send message"
+        aria-label={text.send}
         className={cn(
           "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all",
           canSend

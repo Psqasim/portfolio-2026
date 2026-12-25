@@ -119,6 +119,7 @@ export function useChatSession(): UseChatSessionResult {
       const err: ChatError = {
         code: "internal_error",
         message: "Network error. Please try again.",
+        cause: "network",
         retryable: true,
       };
       setSession((s) => ({
@@ -157,6 +158,7 @@ export function useChatSession(): UseChatSessionResult {
       const err: ChatError = {
         code: "internal_error",
         message: "Empty response.",
+        cause: "empty",
         retryable: true,
       };
       setSession((s) => ({
@@ -214,6 +216,7 @@ export function useChatSession(): UseChatSessionResult {
       streamError = {
         code: "internal_error",
         message: "Stream interrupted.",
+        cause: "interrupted",
         retryable: true,
       };
     } finally {

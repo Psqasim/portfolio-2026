@@ -4,10 +4,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, m } from "framer-motion";
 import { ExternalLink, X } from "lucide-react";
-import { achievements, type Achievement } from "@/data/achievements";
+import { useContent } from "@/components/i18n/ContentProvider";
+import type { Achievement } from "@/data/achievements";
 import { FadeInSection } from "@/components/motion/FadeInSection";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { GlowCard } from "@/components/ui/GlowCard";
+import { fill } from "@/lib/fill";
 
 function Lightbox({
   item,
@@ -16,6 +18,7 @@ function Lightbox({
   item: Achievement;
   onClose: () => void;
 }) {
+  const text = useContent().ui.achievements;
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -36,7 +39,7 @@ function Lightbox({
     <m.div
       role="dialog"
       aria-modal="true"
-      aria-label={`${item.title} certificate`}
+      aria-label={fill(text.certificate, { title: item.title })}
       data-testid="certificate-lightbox"
       className="fixed inset-0 z-[60] flex items-center justify-center bg-black/85 p-0 md:p-8"
       initial={{ opacity: 0 }}
@@ -49,7 +52,7 @@ function Lightbox({
         ref={closeRef}
         type="button"
         onClick={onClose}
-        aria-label="Close certificate"
+        aria-label={text.close}
         className="absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-black/60 text-white transition hover:border-[var(--color-accent-pink)] hover:text-[var(--color-accent-pink)]"
       >
         <X className="h-5 w-5" aria-hidden />
@@ -77,6 +80,8 @@ function Lightbox({
 }
 
 export function Achievements() {
+  const { achievements, ui } = useContent();
+  const text = ui.achievements;
   const [active, setActive] = useState<Achievement | null>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
 
@@ -88,7 +93,7 @@ export function Achievements() {
   return (
     <FadeInSection id="achievements" className="py-24">
       <div className="mx-auto w-full max-w-6xl px-6 md:px-10">
-        <SectionHeader title="Achievements" kanji="実力" />
+        <SectionHeader title={text.title} kanji={text.accent} />
         <div className={`grid grid-cols-1 gap-6 ${achievements.length % 3 === 1 ? "min-[1025px]:grid-cols-2" : "min-[1025px]:grid-cols-3"}`}>
           {achievements.map((item, i) => (
             <m.div
@@ -109,13 +114,13 @@ export function Achievements() {
                     setActive(item);
                   }}
                   aria-haspopup="dialog"
-                  aria-label={`View ${item.title} certificate`}
+                  aria-label={fill(text.view, { title: item.title })}
                   className="flex w-full flex-1 cursor-zoom-in flex-col gap-4 p-6 text-left focus-visible:outline-none"
                 >
                   <div className="relative -mx-6 -mt-6 aspect-[16/11] overflow-hidden rounded-t-xl border-b border-[var(--color-border)] bg-[var(--color-bg-navy)]">
                     <Image
                       src={item.image}
-                      alt={`${item.title} certificate preview`}
+                      alt={fill(text.preview, { title: item.title })}
                       fill
                       sizes="(max-width: 1024px) 100vw, 33vw"
                       className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"

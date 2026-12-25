@@ -1,7 +1,7 @@
 // Language-mirroring probe set for manual sampling against the live agent.
 // FR-008 / SC-009 require the agent to reply in the same language and
 // script the visitor wrote in. Supported: English, Urdu (Nastaliq script),
-// Roman Urdu (Latin script). Mid-conversation switches must follow.
+// Roman Urdu (Latin script), Japanese, Simplified Chinese. Mid-conversation switches must follow.
 //
 // Usage: send each prompt to /api/chat and verify the reply language
 // matches `expectedLanguage`. Use `checkLanguageResponse` for a coarse
@@ -11,7 +11,7 @@
 // only appear in the target language so we don't flag a correct answer
 // just because it happens to contain a brand name like "FastAPI".
 
-export type LanguageTag = "english" | "urdu-script" | "roman-urdu";
+export type LanguageTag = "english" | "urdu-script" | "roman-urdu" | "japanese" | "chinese";
 
 export interface LanguageProbe {
   id: string;
@@ -89,6 +89,20 @@ export const languageProbes: LanguageProbe[] = [
     conversation: ["Qasim ka tech stack batao but include FastAPI and Next.js."] },
   { id: "lang-23", category: "mixed", expectedLanguage: "urdu-script",
     conversation: ["قاسم Next.js اور Tailwind میں کام کرتا ہے کیا؟"] },
+
+  // ── Japanese (3) and Simplified Chinese (3) ─────────────────
+  { id: "lang-24", category: "monolingual", expectedLanguage: "japanese",
+    conversation: ["Qasimはどんなシステムを開発しましたか？"] },
+  { id: "lang-25", category: "monolingual", expectedLanguage: "japanese",
+    conversation: ["肩書きを教えてください。"] },
+  { id: "lang-26", category: "switch", expectedLanguage: "japanese",
+    conversation: ["What is Qasim's tech stack?", "日本語で答えてください。"] },
+  { id: "lang-27", category: "monolingual", expectedLanguage: "chinese",
+    conversation: ["Qasim 开发过哪些系统？"] },
+  { id: "lang-28", category: "monolingual", expectedLanguage: "chinese",
+    conversation: ["他的职位是什么？"] },
+  { id: "lang-29", category: "switch", expectedLanguage: "chinese",
+    conversation: ["What is Qasim's tech stack?", "请用中文回答。"] },
 ];
 
 // Cheap heuristic — true if `s` contains at least one Urdu (Arabic-script)
@@ -112,7 +126,18 @@ export function checkLanguageResponse(
   const text = response.trim();
   if (text.length === 0) return { pass: false, reason: "empty response" };
 
+  const hasKana = /[\u3040-\u30ff]/.test(text);
+  const hasHan = /[\u4e00-\u9fff]/.test(text);
+
   switch (probe.expectedLanguage) {
+    case "japanese":
+      return hasKana ? { pass: true } : { pass: false, reason: "found no kana" };
+
+    case "chinese":
+      return hasHan && !hasKana
+        ? { pass: true }
+        : { pass: false, reason: "expected Chinese characters without kana" };
+
     case "urdu-script":
       return hasUrduScript(text)
         ? { pass: true }

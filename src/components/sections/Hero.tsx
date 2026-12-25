@@ -2,13 +2,15 @@
 
 import Link from "next/link";
 import { Download } from "lucide-react";
-import { personal } from "@/data/personal";
+import { useContent } from "@/components/i18n/ContentProvider";
 import { AgentCore } from "@/components/hero/AgentCore";
 import { CircuitGrid } from "@/components/ui/CircuitGrid";
 import { TerminalCard } from "@/components/ui/TerminalCard";
 import { smoothScrollTo } from "@/lib/scroll";
 
 export function Hero() {
+  const { personal, ui } = useContent();
+
   return (
     <section
       id="home"
@@ -18,7 +20,9 @@ export function Hero() {
 
       <div className="relative mx-auto w-full max-w-6xl px-6 md:px-10 py-24 grid gap-12 md:grid-cols-2 md:items-center">
         <div className="space-y-6">
-          <p className="font-[var(--font-mono)] text-sm text-[var(--color-accent-cyan)] uppercase tracking-wider">
+          <p
+            lang="ja"
+            className="font-[var(--font-mono)] text-sm text-[var(--color-accent-cyan)] uppercase tracking-wider">
             {personal.japaneseName}
           </p>
           <h1 className="text-4xl md:text-6xl font-bold leading-tight tracking-tight">
@@ -42,7 +46,7 @@ export function Hero() {
               }}
               className="inline-flex items-center gap-2 rounded-lg bg-[var(--color-accent-pink)] px-5 py-3 text-sm font-semibold text-[#0a0e1a] shadow-[0_0_24px_-6px_var(--color-accent-pink)] transition-transform hover:scale-[1.02]"
             >
-              View My Work ↓
+              {ui.hero.viewWork}
             </Link>
             <button
               type="button"
@@ -51,7 +55,7 @@ export function Hero() {
               }}
               className="inline-flex items-center gap-2 rounded-lg border border-[var(--color-accent-purple)] px-5 py-3 text-sm font-semibold text-[var(--color-text)] transition-colors hover:bg-[var(--color-accent-purple)]/10 hover:text-[var(--color-accent-purple)]"
             >
-              Ask My AI Agent
+              {ui.hero.askAgent}
             </button>
             <a
               href="/Muhammad_Qasim_CV_Technical.pdf"
@@ -61,7 +65,7 @@ export function Hero() {
               className="inline-flex items-center gap-2 rounded-lg border border-[var(--color-accent-cyan)]/60 px-5 py-3 text-sm font-semibold text-[var(--color-text)] transition-colors hover:bg-[var(--color-accent-cyan)]/10 hover:text-[var(--color-accent-cyan)]"
             >
               <Download className="h-4 w-4" aria-hidden />
-              Download CV
+              {ui.hero.downloadCv}
             </a>
           </div>
         </div>

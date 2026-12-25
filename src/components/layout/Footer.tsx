@@ -2,17 +2,17 @@
 
 import { Github, Linkedin, Mail, Twitter } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
-import { personal } from "@/data/personal";
+import { useContent } from "@/components/i18n/ContentProvider";
 
-const NAV_LINKS = [
-  { label: "Home", href: "#home" },
-  { label: "Systems", href: "#systems" },
-  { label: "Skills", href: "#skills" },
-  { label: "About", href: "#about" },
-  { label: "Achievements", href: "#achievements" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Contact", href: "#contact" },
-];
+const SECTIONS = [
+  "home",
+  "systems",
+  "skills",
+  "about",
+  "achievements",
+  "faq",
+  "contact",
+] as const;
 
 const PLATFORM_ICON: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
   github: Github,
@@ -22,6 +22,8 @@ const PLATFORM_ICON: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
 };
 
 export function Footer() {
+  const { personal, ui } = useContent();
+
   return (
     <footer
       role="contentinfo"
@@ -33,7 +35,9 @@ export function Footer() {
             <h2 className="text-3xl font-black tracking-tight md:text-5xl">
               MUHAMMAD QASIM
             </h2>
-            <p className="font-[var(--font-jp)] text-lg text-[var(--color-text-muted)]">
+            <p
+              lang="ja"
+              className="font-[var(--font-jp)] text-lg text-[var(--color-text-muted)]">
               {personal.japaneseName}
             </p>
             <p className="max-w-md text-sm text-[var(--color-text-muted)]">
@@ -42,15 +46,15 @@ export function Footer() {
           </div>
 
           <div className="flex flex-col gap-4">
-            <nav aria-label="Footer">
+            <nav aria-label={ui.nav.footerLabel}>
               <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-                {NAV_LINKS.map((link) => (
-                  <li key={link.href}>
+                {SECTIONS.map((id) => (
+                  <li key={id}>
                     <a
-                      href={link.href}
+                      href={`#${id}`}
                       className="text-[var(--color-text)] hover:text-[var(--color-accent-pink)]"
                     >
-                      {link.label}
+                      {ui.nav[id]}
                     </a>
                   </li>
                 ))}
@@ -68,7 +72,7 @@ export function Footer() {
                     rel={isPlaceholder ? undefined : "noopener noreferrer"}
                     aria-disabled={isPlaceholder || undefined}
                     data-placeholder={isPlaceholder ? "true" : undefined}
-                    title={isPlaceholder ? "Coming soon" : s.label}
+                    title={isPlaceholder ? ui.contact.comingSoon : s.label}
                     onClick={(event) => {
                       if (isPlaceholder) event.preventDefault();
                     }}
@@ -98,7 +102,7 @@ export function Footer() {
         <div className="mt-10 flex flex-col gap-2 border-t border-[var(--color-border)] pt-6 text-xs text-[var(--color-text-muted)] md:flex-row md:items-center md:justify-between">
           <span>{personal.copyright}</span>
           <span>
-            This portfolio has an embedded AI agent. Try asking it about my work.
+            {ui.footer.note}
           </span>
         </div>
       </div>

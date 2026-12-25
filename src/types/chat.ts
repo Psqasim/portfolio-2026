@@ -15,6 +15,8 @@ export type ChatErrorCode =
 export interface ChatError {
   code: ChatErrorCode;
   message: string;
+  /** Set by the client when the answer never arrived in full. */
+  cause?: "network" | "empty" | "interrupted";
   resetAt?: string;
   retryable: boolean;
 }

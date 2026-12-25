@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
+import { useContent } from "@/components/i18n/ContentProvider";
 import { useSessionFlag } from "@/lib/useSessionFlag";
 
 const DISMISS_AFTER_MS = 2600;
@@ -34,6 +35,7 @@ const kanjiItem = {
 };
 
 export function Preloader() {
+  const { language, ui } = useContent();
   const [shown, setShown] = useSessionFlag("portfolio:preloader:shown");
   const [visible, setVisible] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -101,13 +103,14 @@ export function Preloader() {
             />
             <m.div
               variants={kanjiItem}
+              lang={language.accentLang}
               className="font-[var(--font-jp)] text-6xl font-black text-[#f472b6] md:text-7xl"
               style={{
                 textShadow:
                   "0 0 24px rgba(244,114,182,0.65), 0 0 44px rgba(192,132,252,0.35)",
               }}
             >
-              起動
+              {ui.preloader.accent}
             </m.div>
           </div>
 
@@ -122,7 +125,7 @@ export function Preloader() {
             variants={item}
             className="text-2xl font-semibold md:text-3xl"
           >
-            Building Autonomous Systems
+            {ui.preloader.headline}
           </m.p>
 
           <m.div
@@ -135,9 +138,10 @@ export function Preloader() {
 
           <m.p
             variants={item}
+            lang={language.accentLang}
             className="font-[var(--font-jp)] text-xs text-[#94a3b8] md:text-sm"
           >
-            ポートフォリオ起動中
+            {ui.preloader.status}
           </m.p>
         </m.div>
       )}

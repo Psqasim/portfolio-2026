@@ -1,15 +1,17 @@
 "use client";
 
-import { skillCategories } from "@/data/skills";
+import { useContent } from "@/components/i18n/ContentProvider";
 import { FadeInSection } from "@/components/motion/FadeInSection";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { InfiniteMarquee } from "@/components/ui/InfiniteMarquee";
 
 export function TechStack() {
+  const { language, skillCategories, ui } = useContent();
+
   return (
     <FadeInSection id="skills" className="py-24">
       <div className="mx-auto w-full max-w-6xl px-6 md:px-10">
-        <SectionHeader title="Tech Stack" kanji="技術" />
+        <SectionHeader title={ui.skills.title} kanji={ui.skills.accent} />
         <div className="flex flex-col gap-10">
           {skillCategories.map((category, idx) => {
             const direction = idx % 2 === 0 ? "left" : "right";
@@ -21,6 +23,7 @@ export function TechStack() {
                   </h3>
                   <span
                     aria-hidden
+                    lang={language.accentLang}
                     className="font-[var(--font-jp)] text-sm text-[var(--color-accent-purple)]/80"
                   >
                     {category.kanji}

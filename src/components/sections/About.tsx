@@ -2,7 +2,7 @@
 
 import { Fragment, useState } from "react";
 import Image from "next/image";
-import { personal } from "@/data/personal";
+import { useContent } from "@/components/i18n/ContentProvider";
 import { FadeInSection } from "@/components/motion/FadeInSection";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { EducationTimeline } from "@/components/ui/EducationTimeline";
@@ -11,20 +11,21 @@ const SDD_URL =
   "https://agentfactory.panaversity.org/docs/General-Agents-Foundations/spec-driven-development";
 
 export function About() {
+  const { personal, ui } = useContent();
   const [imgOk, setImgOk] = useState(true);
   const bioParts = personal.aboutBio.split("Spec-Kit Plus");
 
   return (
     <FadeInSection id="about" className="py-24">
       <div className="mx-auto w-full max-w-6xl px-6 md:px-10">
-        <SectionHeader title="About" kanji="自己紹介" />
+        <SectionHeader title={ui.about.title} kanji={ui.about.accent} />
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[240px_1fr]">
           <div className="flex justify-center md:justify-start">
             <div className="relative h-60 w-60 overflow-hidden rounded-2xl shadow-[0_0_48px_-12px_var(--color-accent-pink)] ring-1 ring-[var(--color-accent-pink)]/40">
               {imgOk ? (
                 <Image
                   src="/qas.jpg"
-                  alt="Portrait of Muhammad Qasim"
+                  alt={ui.about.portrait}
                   width={240}
                   height={240}
                   priority={false}

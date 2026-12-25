@@ -60,3 +60,6 @@ Thumbs.db
 
 # Personal notes (not tracked)
 NOTES_*.md
+
+# Generated translation review list (npm run build:review)
+/review/

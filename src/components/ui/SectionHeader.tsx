@@ -1,3 +1,6 @@
+"use client";
+
+import { useContent } from "@/components/i18n/ContentProvider";
 import { cn } from "@/lib/cn";
 
 export function SectionHeader({
@@ -9,11 +12,14 @@ export function SectionHeader({
   kanji?: string;
   className?: string;
 }) {
+  const { language } = useContent();
+
   return (
     <div className={cn("relative mb-10", className)}>
       {kanji ? (
         <span
           aria-hidden
+          lang={language.accentLang}
           className="absolute -top-4 right-0 font-[var(--font-jp)] text-6xl md:text-7xl leading-none text-[var(--color-accent-purple)]/15 select-none pointer-events-none"
         >
           {kanji}

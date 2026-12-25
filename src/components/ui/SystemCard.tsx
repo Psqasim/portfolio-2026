@@ -1,11 +1,15 @@
 import Image from "next/image";
 import { Github, Instagram, ExternalLink } from "lucide-react";
 import type { System } from "@/types";
+import { useContent } from "@/components/i18n/ContentProvider";
 import { Badge } from "@/components/ui/Badge";
 import { GlowCard } from "@/components/ui/GlowCard";
 import { TiltCard } from "@/components/ui/TiltCard";
+import { fill } from "@/lib/fill";
 
 export function SystemCard({ system }: { system: System }) {
+  const { ui } = useContent();
+
   return (
     <TiltCard>
       <GlowCard
@@ -17,7 +21,7 @@ export function SystemCard({ system }: { system: System }) {
           <div className="-mx-6 -mt-6 relative h-[140px] md:h-[180px] overflow-hidden rounded-t-xl border-b border-[var(--color-border)] bg-[var(--color-bg-navy)]">
             <Image
               src={system.image}
-              alt={`${system.name} preview`}
+              alt={fill(ui.systems.preview, { name: system.name })}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               className="object-cover"
@@ -27,7 +31,7 @@ export function SystemCard({ system }: { system: System }) {
         <div className="flex items-start justify-between gap-3">
           <div className="flex flex-wrap gap-2">
             <Badge variant={system.status} data-testid="system-status">
-              {system.status}
+              {ui.status[system.status]}
             </Badge>
             {system.roleBadge ? (
               <Badge variant="ROLE">{system.roleBadge}</Badge>
@@ -112,7 +116,7 @@ export function SystemCard({ system }: { system: System }) {
               className="inline-flex items-center gap-1.5 rounded-md bg-[var(--color-accent-cyan)]/15 px-3 py-1.5 text-xs font-medium text-[var(--color-accent-cyan)] hover:bg-[var(--color-accent-cyan)]/25"
             >
               <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-              {system.liveLabel ?? "Live"}
+              {system.liveLabel ?? ui.systems.live}
             </a>
           ) : null}
         </div>

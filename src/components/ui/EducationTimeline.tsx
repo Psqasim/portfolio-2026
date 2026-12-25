@@ -1,6 +1,9 @@
+import { useContent } from "@/components/i18n/ContentProvider";
 import type { EducationEntry } from "@/types";
 
 export function EducationTimeline({ entries }: { entries: EducationEntry[] }) {
+  const { current } = useContent().ui.about;
+
   return (
     <ol className="relative flex flex-col gap-6 pl-8">
       <span
@@ -26,7 +29,7 @@ export function EducationTimeline({ entries }: { entries: EducationEntry[] }) {
           <div className="flex flex-col gap-1">
             <span className="text-[11px] uppercase tracking-wider text-[var(--color-text-muted)]">
               {entry.dateRange}
-              {entry.current ? " · Current" : ""}
+              {entry.current ? ` · ${current}` : ""}
             </span>
             <h3 className="text-base font-semibold text-[var(--color-text)]">
               {entry.institution}

@@ -14,22 +14,24 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
+import { useContent } from "@/components/i18n/ContentProvider";
 import { cn } from "@/lib/cn";
+import type { UiText } from "@/data/locales/types";
 import { useKeyboardOpen } from "@/components/layout/useKeyboardOpen";
 
-type NavItem = { id: string; label: string; icon: LucideIcon };
+type NavItem = { id: keyof UiText["nav"]; icon: LucideIcon };
 
 const TABS: NavItem[] = [
-  { id: "home", label: "Home", icon: House },
-  { id: "systems", label: "Systems", icon: Layers },
-  { id: "about", label: "About", icon: User },
-  { id: "contact", label: "Contact", icon: Mail },
+  { id: "home", icon: House },
+  { id: "systems", icon: Layers },
+  { id: "about", icon: User },
+  { id: "contact", icon: Mail },
 ];
 
 const MORE: NavItem[] = [
-  { id: "skills", label: "Skills", icon: Wrench },
-  { id: "achievements", label: "Achievements", icon: Trophy },
-  { id: "faq", label: "FAQ", icon: CircleHelp },
+  { id: "skills", icon: Wrench },
+  { id: "achievements", icon: Trophy },
+  { id: "faq", icon: CircleHelp },
 ];
 
 type MobileTabBarProps = {
@@ -45,6 +47,7 @@ export function MobileTabBar({
   active: current,
   onNavigate,
 }: MobileTabBarProps) {
+  const { nav } = useContent().ui;
   const sheetRef = useRef<HTMLDialogElement>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   useKeyboardOpen();
@@ -80,7 +83,7 @@ export function MobileTabBar({
   return (
     <>
       <nav
-        aria-label="Sections"
+        aria-label={nav.sectionsLabel}
         data-testid="mobile-tab-bar"
         className="tab-bar fixed z-40 rounded-[28px] border border-[var(--color-border)] bg-[var(--color-card)]/80 shadow-lg shadow-[var(--color-accent-purple)]/15 backdrop-blur-xl md:hidden"
       >
@@ -93,7 +96,11 @@ export function MobileTabBar({
                 onClick={(event) => navigate(event, tab.id)}
                 className={tabClass(current === tab.id)}
               >
-                <TabFace item={tab} active={current === tab.id} />
+                <TabFace
+                  icon={tab.icon}
+                  label={nav[tab.id]}
+                  active={current === tab.id}
+                />
               </a>
             </li>
           ))}
@@ -107,7 +114,8 @@ export function MobileTabBar({
               className={tabClass(moreActive)}
             >
               <TabFace
-                item={{ id: "more", label: "More", icon: Ellipsis }}
+                icon={Ellipsis}
+                label={nav.more}
                 active={moreActive}
               />
             </button>
@@ -128,11 +136,11 @@ export function MobileTabBar({
         <div className="px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-4">
           <div className="mb-2 flex items-center justify-between">
             <h2 id="more-sheet-title" className="px-3 text-base font-semibold">
-              More
+              {nav.more}
             </h2>
             <button
               type="button"
-              aria-label="Close menu"
+              aria-label={nav.closeMenu}
               onClick={() => sheetRef.current?.close()}
               className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
             >
@@ -140,7 +148,7 @@ export function MobileTabBar({
             </button>
           </div>
           <ul className="flex flex-col gap-1">
-            {MORE.map(({ id, label, icon: Icon }) => (
+            {MORE.map(({ id, icon: Icon }) => (
               <li key={id}>
                 <a
                   href={`#${id}`}
@@ -157,7 +165,7 @@ export function MobileTabBar({
                     className="h-5 w-5 text-[var(--color-accent-pink)]"
                     aria-hidden
                   />
-                  {label}
+                  {nav[id]}
                 </a>
               </li>
             ))}
@@ -177,8 +185,9 @@ function tabClass(active: boolean): string {
   );
 }
 
-function TabFace({ item, active }: { item: NavItem; active: boolean }) {
-  const Icon = item.icon;
+type TabFaceProps = { icon: LucideIcon; label: string; active: boolean };
+
+function TabFace({ icon: Icon, label, active }: TabFaceProps) {
   return (
     <>
       <span
@@ -190,7 +199,7 @@ function TabFace({ item, active }: { item: NavItem; active: boolean }) {
       >
         <Icon className="h-5 w-5" aria-hidden />
       </span>
-      {item.label}
+      <span className="max-w-full whitespace-nowrap">{label}</span>
     </>
   );
 }

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { Bot, X } from "lucide-react";
+import { useContent } from "@/components/i18n/ContentProvider";
 import { cn } from "@/lib/cn";
 
 // ChatHost holds the session state. It's lazy-loaded the first time the
@@ -13,6 +14,7 @@ const ChatHost = dynamic(() => import("./ChatHost"), {
 });
 
 export function ChatWidget() {
+  const text = useContent().ui.chat;
   const [hasOpened, setHasOpened] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
@@ -51,7 +53,6 @@ export function ChatWidget() {
         <button
           type="button"
           onClick={open}
-          aria-label="Ask Qasim's AI"
           className={cn(
             "inline-flex h-9 items-center gap-1.5 rounded-full pl-2.5 pr-3 sm:h-10 sm:pl-3 sm:pr-3.5",
             "border border-[var(--color-accent-purple)]/40 bg-[var(--color-card)]/90 backdrop-blur",
@@ -64,15 +65,15 @@ export function ChatWidget() {
             aria-hidden="true"
             className="inline-flex h-1.5 w-1.5 rounded-full bg-[var(--color-accent-cyan)]"
           />
-          Ask Qasim&rsquo;s AI
+          {text.ask}
         </button>
       ) : null}
 
       <button
         type="button"
         onClick={toggle}
-        title={isOpen ? "Close chat" : "Need help? Ask AI 🤖"}
-        aria-label={isOpen ? "Close chat" : "Open chat"}
+        title={isOpen ? text.close : text.hint}
+        aria-label={isOpen ? text.close : text.open}
         aria-expanded={isOpen}
         className={cn(
           "inline-flex h-14 w-14 items-center justify-center rounded-full",

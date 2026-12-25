@@ -1,14 +1,21 @@
 import type { MetadataRoute } from "next";
-
-const SITE_URL = "https://psqasim-dev.vercel.app";
+import { languagePath, languages } from "@/data/locales";
+import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: SITE_URL,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-  ];
+  const url = (path: string) => (path === "/" ? SITE_URL : SITE_URL + path);
+  const alternates = Object.fromEntries(
+    languages.map((language) => [
+      language.htmlLang,
+      url(languagePath(language)),
+    ]),
+  );
+
+  return languages.map((language) => ({
+    url: url(languagePath(language)),
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority: languagePath(language) === "/" ? 1 : 0.8,
+    alternates: { languages: alternates },
+  }));
 }

@@ -5,15 +5,10 @@ import { X, RotateCcw, Bot, AlertTriangle, RefreshCw } from "lucide-react";
 import { ChatInput } from "./ChatInput";
 import { ChatMessage } from "./ChatMessage";
 import { TypingIndicator } from "./TypingIndicator";
+import { useContent } from "@/components/i18n/ContentProvider";
+import type { UiText } from "@/data/locales/types";
 import type { ChatError, ChatSession } from "@/types/chat";
 import { cn } from "@/lib/cn";
-
-const SUGGESTIONS: readonly string[] = [
-  "What systems has he built?",
-  "What's his tech stack?",
-  "Is he available for hire?",
-  "Tell me about MCP servers",
-];
 
 interface ChatPanelProps {
   session: ChatSession;
@@ -30,6 +25,7 @@ export default function ChatPanel({
   retry,
   onClose,
 }: ChatPanelProps) {
+  const text = useContent().ui.chat;
   const listRef = useRef<HTMLDivElement | null>(null);
 
   const isStreaming =
@@ -50,7 +46,7 @@ export default function ChatPanel({
     <div
       role="dialog"
       aria-modal="false"
-      aria-label="Chat with Qasim's AI"
+      aria-label={text.windowLabel}
       className={cn(
         "flex h-full w-full flex-col overflow-hidden",
         "border border-[var(--color-border)] bg-[var(--color-card)]",
@@ -77,10 +73,10 @@ export default function ChatPanel({
           </span>
           <div className="min-w-0">
             <p className="text-sm font-semibold text-[var(--color-text)] truncate">
-              Ask Qasim&rsquo;s AI <span aria-hidden="true">🤖</span>
+              {text.ask} <span aria-hidden="true">🤖</span>
             </p>
             <p className="text-[10px] uppercase tracking-wider text-[var(--color-text-muted)]">
-              Online
+              {text.online}
             </p>
           </div>
         </div>
@@ -88,18 +84,18 @@ export default function ChatPanel({
           <button
             type="button"
             onClick={newChat}
-            title="Start a new chat"
+            title={text.newChat}
             className="inline-flex h-8 items-center gap-1 rounded-md border border-[var(--color-border)] bg-transparent px-2 text-xs text-[var(--color-text-muted)] hover:border-[var(--color-accent-purple)] hover:text-[var(--color-text)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent-purple)]/60"
-            aria-label="Start a new chat"
+            aria-label={text.newChat}
           >
             <RotateCcw aria-hidden="true" className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">New</span>
+            <span className="hidden sm:inline">{text.newChatShort}</span>
           </button>
           <button
             type="button"
             onClick={onClose}
             className="inline-flex h-9 w-9 items-center justify-center rounded-md text-[var(--color-text-muted)] hover:bg-[var(--color-border)]/40 hover:text-[var(--color-text)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent-purple)]/60"
-            aria-label="Minimize chat"
+            aria-label={text.minimize}
           >
             <X aria-hidden="true" className="h-5 w-5" />
           </button>
@@ -115,7 +111,7 @@ export default function ChatPanel({
         ) : (
           session.messages.map((m) => <ChatMessage key={m.id} message={m} />)
         )}
-        {isStreaming ? <TypingIndicator label="Thinking" /> : null}
+        {isStreaming ? <TypingIndicator label={text.thinking} /> : null}
         {lastError ? (
           <ErrorNotice error={lastError} onRetry={retry} onClose={onClose} />
         ) : null}
@@ -124,7 +120,7 @@ export default function ChatPanel({
       <ChatInput disabled={isStreaming} onSend={send} />
 
       <footer className="border-t border-[var(--color-border)] bg-[var(--color-card)] px-3 pb-[max(0.375rem,env(safe-area-inset-bottom))] pt-1.5 text-center text-[10px] text-[var(--color-text-muted)]">
-        AI assistant · session-only memory
+        {text.footer}
       </footer>
     </div>
   );
@@ -144,7 +140,18 @@ const PROVIDER_CODES = new Set([
   "provider_error",
 ]);
 
+/** The chat API answers in English; its error codes say what to show here. */
+function errorText(error: ChatError, errors: UiText["chat"]["errors"]): string {
+  if (error.cause) return errors[error.cause];
+  if (PROVIDER_CODES.has(error.code)) return errors.unavailable;
+  if (error.code === "invalid_input") return errors.invalidInput;
+  if (error.code === "input_too_long") return errors.tooLong;
+  if (error.code === "rate_limited") return errors.rateLimited;
+  return errors.internal;
+}
+
 function ErrorNotice({ error, onRetry, onClose }: ErrorNoticeProps) {
+  const text = useContent().ui.chat;
   // The Contact-section hint only makes sense when the AI is down (not for
   // input-validation errors like "too long" or per-IP rate limits).
   const showContactFallback = PROVIDER_CODES.has(error.code);
@@ -173,7 +180,7 @@ function ErrorNotice({ error, onRetry, onClose }: ErrorNoticeProps) {
         className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[color-mix(in_oklab,#f59e0b_70%,white)]"
       />
       <div className="flex-1 space-y-1.5">
-        <p className="leading-snug">{error.message}</p>
+        <p className="leading-snug">{errorText(error, text.errors)}</p>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           {error.retryable ? (
             <button
@@ -186,7 +193,7 @@ function ErrorNotice({ error, onRetry, onClose }: ErrorNoticeProps) {
               )}
             >
               <RefreshCw aria-hidden="true" className="h-3 w-3" />
-              Retry
+              {text.retry}
             </button>
           ) : null}
           {showContactFallback ? (
@@ -195,7 +202,7 @@ function ErrorNotice({ error, onRetry, onClose }: ErrorNoticeProps) {
               onClick={scrollToContact}
               className="text-[11px] text-[var(--color-text-muted)] underline-offset-2 hover:text-[var(--color-accent-purple)] hover:underline focus:outline-none focus:ring-2 focus:ring-[var(--color-accent-purple)]/60 rounded"
             >
-              Or contact Qasim directly
+              {text.contactDirectly}
             </button>
           ) : null}
         </div>
@@ -210,6 +217,8 @@ interface WelcomeBlockProps {
 }
 
 function WelcomeBlock({ disabled, onPick }: WelcomeBlockProps) {
+  const text = useContent().ui.chat;
+
   return (
     <div className="space-y-4 px-1 py-2">
       <div className="flex items-start gap-2">
@@ -220,16 +229,15 @@ function WelcomeBlock({ disabled, onPick }: WelcomeBlockProps) {
           <Bot className="h-3.5 w-3.5" />
         </span>
         <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] px-3.5 py-2.5 text-sm text-[var(--color-text)]">
-          I&rsquo;m Qasim&rsquo;s AI assistant. Ask me anything about his
-          projects, tech stack, or availability.
+          {text.welcome}
         </div>
       </div>
       <div>
         <p className="px-2 pb-2 text-[10px] font-medium uppercase tracking-wider text-[var(--color-text-muted)]">
-          Try asking
+          {text.tryAsking}
         </p>
         <ul className="flex flex-wrap gap-2 px-1">
-          {SUGGESTIONS.map((s) => (
+          {text.suggestions.map((s) => (
             <li key={s}>
               <button
                 type="button"

@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { Download, Github, Linkedin, Mail, MapPin, Send, Twitter } from "lucide-react";
-import { personal } from "@/data/personal";
+import { useContent } from "@/components/i18n/ContentProvider";
 import { FadeInSection } from "@/components/motion/FadeInSection";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { GlowCard } from "@/components/ui/GlowCard";
@@ -32,6 +32,8 @@ function platformIcon(platform: string) {
 }
 
 export function Contact() {
+  const { language, personal, ui } = useContent();
+  const text = ui.contact;
   const { push } = useToast();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -43,10 +45,10 @@ export function Contact() {
 
   function validate(): FieldErrors {
     const next: FieldErrors = {};
-    if (!name.trim()) next.name = "Name is required";
-    if (!email.trim()) next.email = "Email is required";
-    else if (!EMAIL_REGEX.test(email.trim())) next.email = "Please enter a valid email";
-    if (!message.trim()) next.message = "Message is required";
+    if (!name.trim()) next.name = text.nameRequired;
+    if (!email.trim()) next.email = text.emailRequired;
+    else if (!EMAIL_REGEX.test(email.trim())) next.email = text.emailInvalid;
+    if (!message.trim()) next.message = text.messageRequired;
     return next;
   }
 
@@ -86,19 +88,20 @@ export function Contact() {
       };
 
       if (body.success === true) {
-        push("success", "Thanks — your message is on its way.");
+        push("success", text.sent);
         setName("");
         setEmail("");
         setMessage("");
       } else {
-        const msg = body.message || "Something went wrong. Please try again.";
+        const msg = body.message || text.failed;
         if (typeof window !== "undefined" && typeof console !== "undefined") {
           console.warn("[contact] web3forms rejected:", msg);
         }
-        push("error", msg);
+        // The service answers in English only.
+        push("error", language.code === "en" ? msg : text.failed);
       }
     } catch {
-      push("error", "Network trouble — please retry.");
+      push("error", text.offline);
     } finally {
       window.clearTimeout(timeout);
       setSubmitting(false);
@@ -108,10 +111,9 @@ export function Contact() {
   return (
     <FadeInSection id="contact" className="py-24">
       <div className="mx-auto w-full max-w-6xl px-6 md:px-10">
-        <SectionHeader title="Let's Build Something" />
+        <SectionHeader title={text.title} />
         <p className="mb-10 max-w-2xl text-[var(--color-text-muted)]">
-          Looking for an AI engineer? Want to collaborate on an agent project? Just want to say
-          salam? Drop a message.
+          {text.intro}
         </p>
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
@@ -137,7 +139,7 @@ export function Contact() {
               className="inline-flex w-fit items-center gap-2 rounded-md border border-[var(--color-accent-cyan)]/60 px-3 py-2 text-sm font-medium text-[var(--color-text)] transition-colors hover:bg-[var(--color-accent-cyan)]/10 hover:text-[var(--color-accent-cyan)]"
             >
               <Download className="h-4 w-4" aria-hidden />
-              Download CV
+              {ui.hero.downloadCv}
             </a>
             <div className="flex gap-3">
               {iconSocials.map((s) => {
@@ -151,7 +153,7 @@ export function Contact() {
                     rel={isPlaceholder ? undefined : "noopener noreferrer"}
                     aria-disabled={isPlaceholder || undefined}
                     data-placeholder={isPlaceholder ? "true" : undefined}
-                    title={isPlaceholder ? "Coming soon" : s.label}
+                    title={isPlaceholder ? text.comingSoon : s.label}
                     className={
                       "inline-flex h-10 w-10 items-center justify-center rounded-md border border-[var(--color-border)] " +
                       (isPlaceholder
@@ -181,7 +183,7 @@ export function Contact() {
             />
             <Field
               id="contact-name"
-              label="Name"
+              label={text.name}
               value={name}
               onChange={setName}
               maxLength={MAX_NAME}
@@ -190,7 +192,7 @@ export function Contact() {
             />
             <Field
               id="contact-email"
-              label="Email"
+              label={text.email}
               type="email"
               value={email}
               onChange={setEmail}
@@ -199,7 +201,7 @@ export function Contact() {
             />
             <Field
               id="contact-message"
-              label="Message"
+              label={text.message}
               as="textarea"
               value={message}
               onChange={setMessage}
@@ -213,7 +215,7 @@ export function Contact() {
               className="inline-flex items-center justify-center gap-2 self-start rounded-md border border-[var(--color-accent-pink)]/50 bg-[var(--color-accent-pink)]/15 px-4 py-2 text-sm font-medium text-[var(--color-accent-pink)] hover:bg-[var(--color-accent-pink)]/25 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Send className="h-4 w-4" aria-hidden />
-              {submitting ? "Sending…" : "Send"}
+              {submitting ? text.sending : text.send}
             </button>
           </form>
         </div>
@@ -237,7 +239,7 @@ function Field(props: FieldProps) {
   const { id, label, value, onChange, maxLength, error, autoComplete, counter } = props;
   const describedBy = error ? `${id}-error` : undefined;
   const base =
-    "w-full rounded-md border bg-[var(--color-card)] px-3 py-2 text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent-cyan)] " +
+    "system-text w-full rounded-md border bg-[var(--color-card)] px-3 py-2 text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent-cyan)] " +
     (error
       ? "border-[color-mix(in_oklab,#ef4444_60%,transparent)]"
       : "border-[var(--color-border)]");

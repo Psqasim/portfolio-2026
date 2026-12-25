@@ -1,0 +1,41 @@
+import localFont from "next/font/local";
+
+export const inter = localFont({
+  src: "../fonts/InterVariable.woff2",
+  variable: "--font-inter",
+  display: "swap",
+  weight: "100 900",
+});
+
+export const jetbrains = localFont({
+  src: "../fonts/JetBrainsMono-400.woff2",
+  variable: "--font-jetbrains",
+  display: "swap",
+  weight: "400",
+});
+
+// Only the characters each translation uses, see scripts/build-fonts.mjs. Not
+// preloaded: every language shares one layout, so every page would load both.
+const notoJapanese = localFont({
+  src: "../fonts/NotoSansJP-subset.woff2",
+  variable: "--font-cjk",
+  display: "swap",
+  weight: "400 700",
+  preload: false,
+  adjustFontFallback: false,
+});
+
+const notoChinese = localFont({
+  src: "../fonts/NotoSansSC-subset.woff2",
+  variable: "--font-cjk",
+  display: "swap",
+  weight: "400 700",
+  preload: false,
+  adjustFontFallback: false,
+});
+
+/** Extra font per language. Languages in Latin letters need none. */
+export const languageFonts: Partial<Record<string, string>> = {
+  ja: notoJapanese.variable,
+  zh: notoChinese.variable,
+};
