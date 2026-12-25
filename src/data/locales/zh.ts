@@ -17,9 +17,9 @@ export const zh: Messages = {
       description:
         "来自巴基斯坦卡拉奇的 Agentic AI Engineer，开发 MCP 应用、多智能体系统和自主 AI 智能体。已交付 8 个系统，MCP Apps 得分 965/1000。",
       ogDescription:
-        "24/7 运行的自主 AI 系统。已交付 8 个系统，通过 200+ 项测试，部署在云端。",
+        "7×24 小时运行的自主 AI 系统。已交付 8 个系统，通过 200+ 项测试，部署在云端。",
       twitterDescription:
-        "24/7 运行的自主 AI 系统。已交付 8 个，200+ 项测试，部署在云端。",
+        "7×24 小时运行的自主 AI 系统。已交付 8 个，200+ 项测试，部署在云端。",
       siteName: "Muhammad Qasim — 作品集",
       imageAlt:
         "Muhammad Qasim — Agentic AI Engineer。MCP 应用、多智能体系统，已交付 8 个系统。",
@@ -166,13 +166,13 @@ export const zh: Messages = {
   },
 
   personal: {
-    tagline: "一次一个智能体，构建自主系统",
+    tagline: "从一个个智能体开始，构建自主系统",
     location: "巴基斯坦卡拉奇",
     heroDescription:
-      "我开发 24/7 运行的自主 AI 系统，包括 MCP 服务器、多智能体编排、SaaS 自动化，以及生产级智能体工作流。",
+      "我开发 7×24 小时运行的自主 AI 系统，包括 MCP 服务器、多智能体编排、SaaS 自动化，以及生产级智能体工作流。",
     heroMetrics: "已交付 8 个系统 · 通过 200+ 项测试 · 部署在云端",
     aboutBio:
-      "我是一名 Agentic AI Engineer，常驻巴基斯坦卡拉奇。白天上班，其余时间持续构建智能体 AI 系统。目前就读于 GIAIC，并使用 Spec-Kit Plus（规格驱动开发）交付了 8 个生产级 AI 系统，涵盖自主智能体、MCP 服务器、SaaS 自动化和云原生编排。对于技术，我不止于尝试，而是真正交付。",
+      "我是一名 Agentic AI Engineer，常驻巴基斯坦卡拉奇。白天上班，其余时间持续构建智能体 AI 系统。目前就读于 GIAIC，并使用 Spec-Kit Plus（规范驱动开发）交付了 8 个生产级 AI 系统，涵盖自主智能体、MCP 服务器、SaaS 自动化和云原生编排。对于技术，我不止于尝试，而是真正交付。",
     quote: {
       text: "突破极限，就在此时，就在此地。",
       attribution: "夜见介大",
@@ -195,7 +195,7 @@ export const zh: Messages = {
     },
     xyron: {
       tagline:
-        "巴基斯坦首个会说乌尔都语的 AI 电脑操作助手。以语音为主、可离线使用的桌面助手，提供 100+ 个系统工具并支持双语。Alibaba Cloud Hackathon 全国决赛入围者。",
+        "会说乌尔都语的 AI 电脑操作助手。以语音为主、可离线使用的桌面助手，提供 100+ 个系统工具并支持双语。Alibaba Cloud Hackathon 全国决赛入围者。",
       roleBadge: "共同开发者",
       metrics: [
         { label: "系统工具", value: "100+" },
@@ -216,7 +216,7 @@ export const zh: Messages = {
     },
     "personal-ai-employee": {
       tagline:
-        "使用 Claude Code + Obsidian 24/7 执行任务。支持 WhatsApp 自动回复、自然语言指令和 Odoo 会计集成。",
+        "使用 Claude Code + Obsidian，7×24 小时执行任务。支持 WhatsApp 自动回复、自然语言指令和 Odoo 会计集成。",
       liveLabel: "演示",
       metrics: [
         { label: "提交", value: "122" },
@@ -310,7 +310,7 @@ export const zh: Messages = {
     {
       question: "你擅长什么？",
       answer:
-        "我开发生产级智能体 AI 系统，包括 MCP 服务器、多智能体编排，以及 24/7 运行的自主智能体工作流。",
+        "我开发生产级智能体 AI 系统，包括 MCP 服务器、多智能体编排，以及 7×24 小时运行的自主智能体工作流。",
     },
     {
       question: "你使用哪些技术？",
@@ -325,7 +325,7 @@ export const zh: Messages = {
     {
       question: "你采用什么开发方法？",
       answer:
-        "我使用 Spec-Kit Plus（规格驱动开发），按照 constitution → specify → plan → tasks → implement 的结构化流程推进。每个系统交付时都附带全面的测试。",
+        "我使用 Spec-Kit Plus（规范驱动开发），按照 constitution → specify → plan → tasks → implement 的结构化流程推进。每个系统交付时都附带全面的测试。",
     },
     {
       question: "你最大的成就是什么？",

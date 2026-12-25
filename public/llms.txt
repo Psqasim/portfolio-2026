@@ -11,7 +11,7 @@ Agentic AI Engineer based in Karachi, Pakistan. Working professional by day, age
 - Stockroom Inventory — Multi-company inventory and purchasing MCP app for Claude and ChatGPT
   Production-grade Model Context Protocol application with multi-tenant architecture. Companies manage products, suppliers, purchase orders, and stock movements through natural language via any MCP-compatible AI assistant. Features row-level security, role-based access, approval workflows, and Stripe billing (test mode) integration.
   https://github.com/Psqasim/learn-mcp/tree/main/step-21-capstone-mcp-app
-- Xyron (Co-Builder) — Pakistan's first Urdu-speaking AI PC operator — voice-first, offline-capable desktop assistant with 100+ system tools and bilingual support. Alibaba Cloud Hackathon National Finalist.
+- Xyron (Co-Builder) — Urdu-speaking AI PC operator — voice-first, offline-capable desktop assistant with 100+ system tools and bilingual support. Alibaba Cloud Hackathon National Finalist.
   https://github.com/TayyabAziz11/Xyron
 - CRM Digital FTE — Autonomous agent handling support tickets across Gmail, WhatsApp, and Web — with cross-channel identity resolution.
   https://github.com/Psqasim/crm-digital-fte

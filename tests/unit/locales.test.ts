@@ -20,7 +20,9 @@ const SAME_ON_PURPOSE = /^(\d[\d,+%/]*|K8s|Docusaurus|[\d– ]+)$/;
 /** Decorative Japanese words, on the English page as well. */
 const ACCENTS = /\.(kanji|accent)$|^ui\.preloader\.status$/;
 
-const numbersIn = (text: string): string[] => text.match(/\d[\d,]*/g) ?? [];
+// "24/7" as Japanese and Chinese readers write it.
+const numbersIn = (text: string): string[] =>
+  text.replace(/24時間365日|7×24/g, "24/7").match(/\d[\d,]*/g) ?? [];
 const FONT_NAMES: Record<string, string> = {
   ja: "NotoSansJP-subset",
   zh: "NotoSansSC-subset",
@@ -75,6 +77,12 @@ describe.each(translations)("%s translation", (code, messages) => {
         .map((number) => `${path}: ${number}`);
     });
     expect(added).toEqual([]);
+  });
+
+  it("makes no \"first in the country\" claim", () => {
+    for (const text of [...english.values(), ...texts.values()]) {
+      expect(text).not.toMatch(/Pakistan[’']s first|パキスタン初|巴基斯坦首/);
+    }
   });
 
   it("keeps the placeholders", () => {

@@ -17,9 +17,9 @@ export const ja: Messages = {
       description:
         "パキスタン・カラチのAgentic AI Engineer。MCPアプリ、マルチエージェントシステム、自律型AIエージェントを開発。リリース済みシステム8件、MCP Appsのスコアは965/1000。",
       ogDescription:
-        "24/7で稼働する自律型AIシステム。リリース済み8件、200以上のテストに合格、クラウドで稼働中。",
+        "24時間365日稼働する自律型AIシステム。リリース済み8件、200以上のテストに合格、クラウドで稼働中。",
       twitterDescription:
-        "24/7で稼働する自律型AIシステム。リリース済み8件、テスト200以上、クラウドで稼働中。",
+        "24時間365日稼働する自律型AIシステム。リリース済み8件、テスト200以上、クラウドで稼働中。",
       siteName: "Muhammad Qasim — ポートフォリオ",
       imageAlt:
         "Muhammad Qasim — Agentic AI Engineer。MCPアプリ、マルチエージェントシステム、リリース済みシステム8件。",
@@ -28,8 +28,8 @@ export const ja: Messages = {
       home: "ホーム",
       systems: "開発実績",
       skills: "スキル",
-      about: "紹介",
-      achievements: "受賞・認定",
+      about: "自己紹介",
+      achievements: "成果・認定",
       faq: "よくある質問",
       contact: "連絡先",
       more: "その他",
@@ -53,7 +53,7 @@ export const ja: Messages = {
     hero: {
       viewWork: "開発実績を見る ↓",
       askAgent: "AIエージェントに質問",
-      downloadCv: "履歴書をダウンロード（英語）",
+      downloadCv: "英文レジュメをダウンロード",
     },
     systems: {
       title: "開発したシステム",
@@ -79,7 +79,7 @@ export const ja: Messages = {
       current: "在籍中",
     },
     achievements: {
-      title: "受賞・認定",
+      title: "成果・認定",
       accent: "実力",
       view: "{title}の証明書を表示",
       certificate: "{title}の証明書",
@@ -171,7 +171,7 @@ export const ja: Messages = {
     tagline: "エージェントをひとつずつ積み重ね、自律型システムをつくる",
     location: "パキスタン・カラチ",
     heroDescription:
-      "24/7で稼働する自律型AIシステムを開発しています。MCPサーバー、マルチエージェントのオーケストレーション、SaaSの自動化、本番品質のエージェントワークフローまで手がけます。",
+      "24時間365日稼働する自律型AIシステムを開発しています。MCPサーバー、マルチエージェントのオーケストレーション、SaaSの自動化、本番品質のエージェントワークフローまで手がけます。",
     heroMetrics:
       "リリース済みシステム8件 · 200以上のテストに合格 · クラウドで稼働",
     aboutBio:
@@ -198,7 +198,7 @@ export const ja: Messages = {
     },
     xyron: {
       tagline:
-        "パキスタン初の、ウルドゥー語を話すAI PCオペレーター。音声操作を中心とし、オフラインでも使えるデスクトップアシスタントで、100以上のシステムツールと2言語に対応。Alibaba Cloud Hackathon全国大会ファイナリスト。",
+        "ウルドゥー語を話すAI PCオペレーター。音声操作を中心とし、オフラインでも使えるデスクトップアシスタントで、100以上のシステムツールと2言語に対応。Alibaba Cloud Hackathon全国大会ファイナリスト。",
       roleBadge: "共同開発者",
       metrics: [
         { label: "システムツール", value: "100+" },
@@ -219,7 +219,7 @@ export const ja: Messages = {
     },
     "personal-ai-employee": {
       tagline:
-        "Claude CodeとObsidianで24/7タスクを実行。WhatsAppの自動返信、自然な言葉での指示、Odoo会計との連携に対応。",
+        "Claude CodeとObsidianで、24時間365日タスクを実行。WhatsAppの自動返信、自然な言葉での指示、Odoo会計との連携に対応。",
       liveLabel: "デモ",
       metrics: [
         { label: "コミット", value: "122" },
@@ -313,7 +313,7 @@ export const ja: Messages = {
     {
       question: "専門分野は何ですか？",
       answer:
-        "本番品質のエージェント型AIシステムを開発しています。MCPサーバー、マルチエージェントのオーケストレーション、24/7で稼働する自律型エージェントワークフローが専門です。",
+        "本番品質のエージェント型AIシステムを開発しています。MCPサーバー、マルチエージェントのオーケストレーション、24時間365日稼働する自律型エージェントワークフローが専門です。",
     },
     {
       question: "どんな技術を使っていますか？",
