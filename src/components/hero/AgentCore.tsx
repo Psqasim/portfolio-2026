@@ -18,7 +18,10 @@ import {
 
 // The only path to three.js (ADR-0003): a separate chunk, browser only.
 const AgentCoreScene = dynamic(
-  () => import("@/components/hero/AgentCoreScene"),
+  () =>
+    import("@/components/hero/agentCoreLoader").then((loader) =>
+      loader.loadAgentCoreScene(),
+    ),
   { ssr: false, loading: () => null },
 );
 
