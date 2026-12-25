@@ -146,6 +146,8 @@ for (const { language, ui, personal } of locales) {
     test("has no accessibility violations", async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(`${url}?core=static`);
+      // Colours measured while a section still fades in are not the real ones.
+      await expect(page.locator("#systems")).toHaveCSS("opacity", "1");
       await menuButton(page).click();
       const { violations } = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa"])
