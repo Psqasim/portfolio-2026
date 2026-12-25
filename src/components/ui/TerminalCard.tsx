@@ -15,9 +15,8 @@ const LINE_GAP_MS = 400;
 
 export function TerminalCard() {
   const prefersReduced = useReducedMotion();
-  const [lines, setLines] = useState<string[]>(
-    prefersReduced ? LOG_LINES.map(formatLine) : [],
-  );
+  // Always empty at first, like the server HTML; the effect below fills it.
+  const [lines, setLines] = useState<string[]>([]);
 
   useEffect(() => {
     if (prefersReduced) {

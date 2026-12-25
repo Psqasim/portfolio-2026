@@ -85,3 +85,14 @@ test("without WebGL the static version stays", async ({ page }) => {
   await expect(core(page)).toHaveAttribute("data-mode", "static");
   await expect(page.getByTestId("agent-core-static")).toBeVisible();
 });
+
+test("reduced motion hydrates cleanly, without rebuilding the page", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/?core=static");
+  await expect(page.getByText(/Resolution time/)).toBeVisible();
+  expect(errors).toEqual([]);
+});
