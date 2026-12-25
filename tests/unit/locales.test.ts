@@ -1,0 +1,119 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import { buildContent, locales } from "@/data/locales";
+import { en } from "@/data/locales/en";
+import type { Messages } from "@/data/locales/types";
+import { cjkCharacters, listTexts } from "../../scripts/site-text.mjs";
+
+const textsOf = (messages: Messages) =>
+  new Map(listTexts({ ...messages, language: undefined }));
+
+const english = textsOf(en);
+const translations = locales
+  .filter((locale) => locale !== en)
+  .map((locale) => [locale.language.code, locale] as const);
+
+/** Texts that are meant to read the same in every language. */
+const SAME_ON_PURPOSE = /^(\d[\d,+%/]*|K8s|Docusaurus|[\d– ]+)$/;
+
+/** Decorative Japanese words, on the English page as well. */
+const ACCENTS = /\.(kanji|accent)$|^ui\.preloader\.status$/;
+
+// "24/7" as Japanese and Chinese readers write it.
+const numbersIn = (text: string): string[] =>
+  text.replace(/24時間365日|7×24/g, "24/7").match(/\d[\d,]*/g) ?? [];
+const FONT_NAMES: Record<string, string> = {
+  ja: "NotoSansJP-subset",
+  zh: "NotoSansSC-subset",
+};
+
+it("offers English first, then Japanese and Simplified Chinese", () => {
+  expect(locales.map(({ language }) => language.label)).toEqual([
+    "English",
+    "日本語",
+    "简体中文",
+  ]);
+});
+
+describe.each(translations)("%s translation", (code, messages) => {
+  const texts = textsOf(messages);
+
+  it("has every text of the English version, and nothing extra", () => {
+    expect([...texts.keys()].sort()).toEqual([...english.keys()].sort());
+  });
+
+  it("has no empty text", () => {
+    expect([...texts].filter(([, text]) => !text.trim())).toEqual([]);
+  });
+
+  it("leaves nothing in English by accident", () => {
+    const untranslated = [...texts].filter(
+      ([path, text]) =>
+        text === english.get(path) &&
+          !SAME_ON_PURPOSE.test(text) &&
+          !ACCENTS.test(path),
+    );
+    expect(untranslated).toEqual([]);
+  });
+
+  it("keeps every number of the English text", () => {
+    const lost = [...english].flatMap(([path, text]) => {
+      const kept = numbersIn(texts.get(path) ?? "");
+      return numbersIn(text)
+        .filter((number) => !kept.includes(number))
+        .map((number) => `${path}: ${number}`);
+    });
+    expect(lost).toEqual([]);
+  });
+
+  it("adds no number of its own, except months in dates", () => {
+    const added = [...texts].flatMap(([path, text]) => {
+      if (path.endsWith(".date")) return [];
+      const source = numbersIn(english.get(path) ?? "");
+      // "Bilingual" and "per hour" are written with digits in Japanese.
+      return numbersIn(text.replace(/2言語|1時間/g, ""))
+        .filter((number) => !source.includes(number))
+        .map((number) => `${path}: ${number}`);
+    });
+    expect(added).toEqual([]);
+  });
+
+  it("makes no \"first in the country\" claim", () => {
+    for (const text of [...english.values(), ...texts.values()]) {
+      expect(text).not.toMatch(/Pakistan[’']s first|パキスタン初|巴基斯坦首/);
+    }
+  });
+
+  it("keeps the placeholders", () => {
+    const placeholders = (text = "") => (text.match(/\{\w+\}/g) ?? []).sort();
+    for (const [path, text] of english) {
+      expect(placeholders(texts.get(path)), path).toEqual(placeholders(text));
+    }
+  });
+
+  it("keeps the title and the names in English", () => {
+    const { personal, systems, earlierWork, achievements } =
+      buildContent(messages);
+    const reference = buildContent(en);
+    expect(personal.title).toBe("Agentic AI Engineer");
+    expect(personal.fullName).toBe("Muhammad Qasim");
+    expect(messages.ui.meta.title).toContain(
+      "Muhammad Qasim — Agentic AI Engineer",
+    );
+    const names = (items: { name: string }[]) => items.map(({ name }) => name);
+    expect(names(systems)).toEqual(names(reference.systems));
+    expect(names(earlierWork)).toEqual(names(reference.earlierWork));
+    expect(achievements.map(({ title, score }) => [title, score])).toEqual(
+      reference.achievements.map(({ title, score }) => [title, score]),
+    );
+  });
+
+  it("has every character in its font (else run npm run build:fonts)", () => {
+    const list = readFileSync(
+      resolve(__dirname, `../../src/fonts/${FONT_NAMES[code]}.txt`),
+      "utf8",
+    ).trim();
+    expect(list).toBe(cjkCharacters([...texts]));
+  });
+});

@@ -2,6 +2,7 @@
 // Contract: specs/002-chatbot-widget/contracts/chat-api.md
 
 import { z } from "zod";
+import { languages } from "@/data/locales";
 import { runChat, type ChatEvent } from "@/lib/chat/agent";
 import { sanitize } from "@/lib/chat/sanitizer";
 import { check as checkRateLimit } from "@/lib/chat/rate-limiter";
@@ -29,7 +30,16 @@ const RequestSchema = z.object({
     )
     .max(40)
     .default([]),
+  /** Language of the page the visitor is on; unknown values mean English. */
+  language: z.string().max(20).optional(),
 });
+
+/** "zh" -> "Simplified Chinese" */
+function languageName(code?: string): string {
+  const match = languages.find((language) => language.code === code);
+  const name = new Intl.DisplayNames(["en"], { type: "language" });
+  return name.of(match?.htmlLang ?? "en") ?? "English";
+}
 
 function jsonError(
   code: ChatErrorCode,
@@ -94,9 +104,11 @@ export async function POST(request: Request): Promise<Response> {
   // Pull the first event before committing to a 200 SSE response, so provider
   // failures that happen before any token (bad key, quota, outage) still map
   // to a proper HTTP error status.
-  const iterator = runChat(parsed.data.history, sanitized.text)[
-    Symbol.asyncIterator
-  ]();
+  const iterator = runChat(
+    parsed.data.history,
+    sanitized.text,
+    languageName(parsed.data.language),
+  )[Symbol.asyncIterator]();
   let first: IteratorResult<ChatEvent>;
   try {
     first = await iterator.next();

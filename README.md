@@ -89,6 +89,15 @@ pnpm dev
 | `pnpm check:forbidden` | Fail if any forbidden identity term appears in source or build output |
 | `pnpm check:bundle` | Verify client JS stays within the bundle budget (run after `build`) |
 
+### Languages
+
+The site is in English (`/`), Japanese (`/ja`) and Simplified Chinese (`/zh`).
+All text lives in `src/data/locales/`. After changing a translation, run
+`pnpm build:fonts` (adds new characters to the font) and `pnpm build:review`
+(writes a side-by-side list to `review/translations.html`). To add a language,
+copy a translation file and list it in `src/data/locales/index.ts`; it needs a
+font in `src/lib/fonts.ts` only if its letters are not Latin.
+
 ### Environment variables
 
 Create `.env.local` (never commit it). A template lives in `.env.local.example`.

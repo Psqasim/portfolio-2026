@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
+import { useContent } from "@/components/i18n/ContentProvider";
 
 export type ToastVariant = "success" | "error";
 
@@ -43,7 +44,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       {children}
       <div
         aria-live="polite"
-        className="pointer-events-none fixed inset-x-0 bottom-4 z-[60] flex flex-col items-center gap-2 px-4"
+        className="pointer-events-none fixed inset-x-0 bottom-[calc(1rem+var(--tab-bar-space))] z-[60] flex flex-col items-center gap-2 px-4"
       >
         {toasts.map((t) => (
           <ToastView key={t.id} entry={t} onDismiss={() => remove(t.id)} />
@@ -54,6 +55,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
 }
 
 function ToastView({ entry, onDismiss }: { entry: ToastEntry; onDismiss: () => void }) {
+  const { dismiss } = useContent().ui.contact;
   useEffect(() => {
     if (entry.variant !== "success") return;
     const handle = window.setTimeout(onDismiss, 6000);
@@ -76,7 +78,7 @@ function ToastView({ entry, onDismiss }: { entry: ToastEntry; onDismiss: () => v
         <button
           type="button"
           onClick={onDismiss}
-          aria-label="Dismiss"
+          aria-label={dismiss}
           className="rounded-md p-1 text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
         >
           <X className="h-4 w-4" aria-hidden />

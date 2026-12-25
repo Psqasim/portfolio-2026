@@ -8,7 +8,7 @@ test("about section shows bio, education timeline, and a current GIAIC entry", a
   await about.scrollIntoViewIfNeeded();
   await expect(about).toBeVisible();
 
-  await expect(about).toContainText(/Karachi/);
+  await expect(about).toContainText("Agentic AI Engineer based in Karachi");
   await expect(about).toContainText(/GIAIC/);
 
   const entries = about.locator('[data-testid="education-entry"]');

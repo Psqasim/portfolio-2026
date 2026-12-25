@@ -30,6 +30,11 @@ describe("SYSTEM_PROMPT", () => {
 
   it("instructs the model to mirror the visitor's language", () => {
     expect(SYSTEM_PROMPT).toContain("SAME language");
+    expect(SYSTEM_PROMPT).toContain("whatever language that is");
+    expect(SYSTEM_PROMPT).toContain("language of the page");
+    expect(SYSTEM_PROMPT).toContain("Never translate them or spell them in another script");
+    expect(SYSTEM_PROMPT).toContain("applies in every language");
+    expect(SYSTEM_PROMPT).toContain("must also be fully in the visitor's language");
     expect(SYSTEM_PROMPT).toContain("Urdu");
     expect(SYSTEM_PROMPT).toContain("Roman Urdu");
   });

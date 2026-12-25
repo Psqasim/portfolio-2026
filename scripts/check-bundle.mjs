@@ -89,10 +89,10 @@ try {
 }
 
 const homepageEntry =
-  manifest.pages?.["/page"] ?? manifest.pages?.["/"] ?? null;
+  manifest.pages?.["/[lang]/page"] ?? manifest.pages?.["/"] ?? null;
 
 if (!homepageEntry || !Array.isArray(homepageEntry)) {
-  fail("homepage entry missing from app-build-manifest.json (looked for '/page' and '/').");
+  fail("homepage entry missing from app-build-manifest.json (looked for '/[lang]/page' and '/').");
 }
 
 let totalGzipped = 0;

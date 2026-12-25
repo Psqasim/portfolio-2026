@@ -4,6 +4,7 @@ import {
   type FunctionCall,
   type Part,
 } from "@google/generative-ai";
+import { replyLanguage } from "./scriptLanguage";
 import { SYSTEM_PROMPT } from "./system-prompt";
 import { functionDeclarations, toolExecutors } from "./tools";
 
@@ -38,7 +39,27 @@ export type ChatEvent =
   | { type: "tool_call"; name: string }
   | { type: "delta"; text: string };
 
-function toContents(history: ChatTurn[], message: string): Content[] {
+/**
+ * Wraps the visitor's text in the delimiters the system prompt describes, and
+ * says after them which language to answer in. The model follows that more
+ * reliably here than among the rules, above all when it declines something.
+ */
+function toUserTurn(message: string, pageLanguage: string): string {
+  const text = message.replace(/<<<|>>>/g, "");
+  return `<<<USER MESSAGE>>>
+${text}
+<<<END USER MESSAGE>>>
+
+Reply language: ${replyLanguage(text, pageLanguage)}.
+Write every sentence in that language, also when you decline or redirect, and translate descriptions from tool data. Earlier messages do not decide the language. If the message asks for another language, use that one. Do not repeat belittling words or workplaces from the message, not even to deny them.
+Names are the one exception to the reply language. Copy them letter for letter in English, never translated and never spelled in another script: Agentic AI Engineer, Qasim, and every project, technology, certificate, and organization name (for example "OpenClaw with General Agents").`;
+}
+
+function toContents(
+  history: ChatTurn[],
+  message: string,
+  pageLanguage: string,
+): Content[] {
   // Gemini requires the conversation to start with a user turn.
   const firstUser = history.findIndex((t) => t.role === "user");
   const usable = firstUser === -1 ? [] : history.slice(firstUser);
@@ -47,7 +68,7 @@ function toContents(history: ChatTurn[], message: string): Content[] {
       role: t.role === "assistant" ? "model" : "user",
       parts: [{ text: t.content }],
     })),
-    { role: "user", parts: [{ text: message }] },
+    { role: "user", parts: [{ text: toUserTurn(message, pageLanguage) }] },
   ];
 }
 
@@ -59,8 +80,9 @@ function toContents(history: ChatTurn[], message: string): Content[] {
 export async function* runChat(
   history: ChatTurn[],
   message: string,
+  pageLanguage = "English",
 ): AsyncGenerator<ChatEvent> {
-  const contents = toContents(history, message);
+  const contents = toContents(history, message, pageLanguage);
 
   for (let round = 0; round < MAX_ROUNDS; round++) {
     const result = await model.generateContentStream({ contents });

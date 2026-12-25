@@ -15,6 +15,20 @@ const PATTERNS = [
   "learning",
   "exploring",
   "frontend developer",
+  // The same ideas in Japanese and Chinese.
+  "ジュニア",
+  "見習い",
+  "初心者",
+  "学習中",
+  "勉強中",
+  "フロントエンド開発者",
+  "フロントエンドエンジニア",
+  "初级",
+  "实习生",
+  "新手",
+  "学习中",
+  "前端开发",
+  "前端工程师",
 ];
 
 const SEARCH_EXTENSIONS = new Set([

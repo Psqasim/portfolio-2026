@@ -37,7 +37,7 @@ export const systems: System[] = [
     name: "Xyron",
     status: "SHIPPED",
     tagline:
-      "Pakistan's first Urdu-speaking AI PC operator — voice-first, offline-capable desktop assistant with 100+ system tools and bilingual support. Alibaba Cloud Hackathon National Finalist.",
+      "Urdu-speaking AI PC operator — voice-first, offline-capable desktop assistant with 100+ system tools and bilingual support. Alibaba Cloud Hackathon National Finalist.",
     roleBadge: "Co-Builder",
     metrics: [
       { label: "System Tools", value: "100+" },

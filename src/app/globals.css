@@ -21,7 +21,7 @@
   --color-status-applied: #94a3b8;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-jp: var(--font-noto-jp), ui-sans-serif, system-ui, sans-serif;
+  --font-jp: ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", Menlo, monospace;
 }
 
@@ -43,8 +43,25 @@
   --color-status-applied: #475569;
 }
 
+/* Room the floating tab bar takes at the bottom of small screens. */
+:root {
+  --tab-bar-height: 64px;
+  --tab-bar-gap: 12px;
+  --tab-bar-space: 0px;
+}
+
+@media (width < 48rem) {
+  :root {
+    --tab-bar-space: calc(
+      var(--tab-bar-height) + var(--tab-bar-gap) + env(safe-area-inset-bottom)
+    );
+  }
+}
+
 html {
   scroll-behavior: smooth;
+  /* Keeps a focused field or link from ending up behind the tab bar. */
+  scroll-padding-bottom: var(--tab-bar-space);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -68,51 +85,95 @@ body {
   border-radius: 2px;
 }
 
-@keyframes preloader-fill {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(0%); }
+/* Intro: 0.9 s on screen, then a 0.3 s fade. Its text is visible from the first
+   frame and only moves into place, so nothing waits for JavaScript. */
+.preloader {
+  animation: preloader-out 300ms ease-out 900ms forwards;
+}
+
+html[data-preloader="done"] .preloader {
+  display: none;
+}
+
+.preloader-accent {
+  animation: preloader-accent 500ms ease-out;
+}
+
+.preloader-item {
+  animation: preloader-item 400ms ease-out;
 }
 
 .preloader-bar {
-  animation: preloader-fill 2.4s ease-in-out forwards;
-}
-
-@keyframes preloader-scan {
-  0% { top: 0%; opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { top: 100%; opacity: 0; }
+  animation: preloader-fill 900ms ease-in-out forwards;
 }
 
 .preloader-scan {
-  animation: preloader-scan 2.4s ease-in-out forwards;
+  animation: preloader-scan 1100ms ease-in-out forwards;
+}
+
+@keyframes preloader-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes preloader-accent {
+  from {
+    opacity: 0.3;
+    transform: scale(0.8);
+    filter: blur(6px);
+  }
+}
+@keyframes preloader-item {
+  from {
+    opacity: 0.3;
+    transform: translateY(14px);
+  }
+}
+@keyframes preloader-fill {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes preloader-scan {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .preloader-accent,
+  .preloader-item,
   .preloader-bar {
     animation: none;
-    transform: translateX(0);
   }
   .preloader-scan {
-    animation: none;
-    opacity: 0;
+    display: none;
   }
 }
 
 /* Infinite horizontal marquee — pure CSS, GPU-accelerated translateX. */
 @keyframes marquee-left {
   from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  to { transform: translateX(calc(-100% / var(--marquee-copies, 2))); }
 }
 @keyframes marquee-right {
-  from { transform: translateX(-50%); }
+  from { transform: translateX(calc(-100% / var(--marquee-copies, 2))); }
   to { transform: translateX(0); }
 }
 
 .marquee-mask {
   position: relative;
   width: 100%;
+  /* Room for a chip to rise and glow without moving the layout. */
+  margin-block: -0.75rem;
+  padding-block: 0.75rem;
   overflow: hidden;
+  /* A focused card must not scroll the row by itself. */
+  overflow: clip;
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0,
@@ -143,10 +204,6 @@ body {
   animation: marquee-right var(--marquee-duration, 40s) linear infinite;
 }
 
-.marquee-mask[data-pause-hover="true"]:hover .marquee-track {
-  animation-play-state: paused;
-}
-
 .marquee-set {
   display: flex;
   gap: 0.75rem;
@@ -160,9 +217,258 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track {
+  .marquee-track,
+  .marquee-track[data-dir] {
     animation: none;
   }
+}
+
+/* A row of large cards (Achievements). Swiping up and down still scrolls the
+   page. With reduced motion the row is a plain scroller without copies. */
+.marquee-cards {
+  touch-action: pan-y;
+}
+
+.marquee-cards .marquee-set {
+  gap: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-cards {
+    touch-action: auto;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .marquee-cards .marquee-set[aria-hidden] {
+    display: none;
+  }
+}
+
+/* Hero: the lines swing up into place as the preloader leaves. They only move,
+   they are never hidden, so the largest paint does not wait for them. */
+.hero-text {
+  --hero-start: 850ms;
+  perspective: 900px;
+}
+
+html[data-visit="return"] .hero-text {
+  --hero-start: 80ms;
+}
+
+.hero-button {
+  position: relative;
+  overflow: hidden;
+  transition: transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 250ms,
+    background-color 250ms, color 250ms;
+}
+
+.hero-button::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.4), transparent);
+  transform: translateX(-130%) skewX(-18deg);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-text > * {
+    animation: hero-rise 800ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--hero-start) backwards;
+    transform-origin: left bottom;
+  }
+  .hero-text > :nth-child(2) { animation-delay: calc(var(--hero-start) + 70ms); }
+  .hero-text > :nth-child(3) { animation-delay: calc(var(--hero-start) + 140ms); }
+  .hero-text > :nth-child(4) { animation-delay: calc(var(--hero-start) + 210ms); }
+  .hero-text > :nth-child(5) { animation-delay: calc(var(--hero-start) + 280ms); }
+  .hero-text > :nth-child(6) { animation-delay: calc(var(--hero-start) + 350ms); }
+
+  /* A light runs through the letters once, and again on hover. */
+  .hero-text > .hero-gleam {
+    width: fit-content;
+    background: linear-gradient(
+        100deg,
+        currentColor 42%,
+        var(--color-accent-cyan) 48%,
+        var(--color-accent-purple) 52%,
+        currentColor 58%
+      )
+      100% 0 / 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    --rise: hero-rise 800ms cubic-bezier(0.2, 0.8, 0.2, 1)
+      calc(var(--hero-start) + 70ms) backwards;
+    --gleam: hero-gleam 1.6s ease-in-out calc(var(--hero-start) + 700ms) backwards;
+    animation: var(--rise), var(--gleam);
+  }
+  .hero-text > .hero-gleam-late {
+    --rise: hero-rise 800ms cubic-bezier(0.2, 0.8, 0.2, 1)
+      calc(var(--hero-start) + 140ms) backwards;
+    --gleam: hero-gleam 1.6s ease-in-out calc(var(--hero-start) + 1100ms) backwards;
+  }
+  /* The first two stay in the list: left out, they would start over, and drop
+     the line, when the pointer leaves. */
+  .hero-text > .hero-gleam:hover {
+    animation: var(--rise), var(--gleam), hero-gleam-again 1.2s ease-in-out;
+  }
+
+  .hero-button:hover {
+    transform: translateY(-3px) scale(1.03);
+  }
+  .hero-button:active {
+    transform: translateY(1px) scale(0.97);
+  }
+  .hero-button:hover::before {
+    transition: transform 700ms ease;
+    transform: translateX(290%) skewX(-18deg);
+  }
+  .hero-button-main::before {
+    animation: hero-button-gleam 6s 3s ease-in-out infinite;
+  }
+}
+
+@keyframes hero-rise {
+  from { transform: translateY(26px) rotateX(55deg); }
+}
+
+@keyframes hero-gleam {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
+
+/* Same movement under another name, so hovering starts it again. */
+@keyframes hero-gleam-again {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
+
+@keyframes hero-button-gleam {
+  0%, 75% { transform: translateX(-130%) skewX(-18deg); }
+  100% { transform: translateX(290%) skewX(-18deg); }
+}
+
+/* About: a ring of light runs around the portrait, and one gleam crosses it. */
+.portrait {
+  position: relative;
+  border-radius: 1rem;
+  box-shadow: 0 0 48px -12px var(--color-accent-pink);
+}
+
+.portrait-ring {
+  position: absolute;
+  inset: -3px;
+  overflow: hidden;
+  border-radius: calc(1rem + 3px);
+}
+
+.portrait-ring::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  background: conic-gradient(
+    var(--color-accent-pink),
+    var(--color-accent-purple),
+    var(--color-accent-cyan),
+    var(--color-card) 80%,
+    var(--color-accent-pink)
+  );
+}
+
+.portrait-shine {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 1rem;
+  pointer-events: none;
+}
+
+.portrait-shine::before {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% 0;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.35), transparent);
+  transform: translateX(-160%) rotate(16deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-ring::before {
+    animation: portrait-ring 6s linear infinite;
+  }
+  .portrait-shine::before {
+    animation: portrait-shine 7s 1s ease-in-out infinite;
+  }
+  .timeline-now::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--color-accent-pink);
+    animation: timeline-now 2.4s ease-out infinite;
+  }
+}
+
+@keyframes portrait-ring {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes portrait-shine {
+  0%, 70% { transform: translateX(-160%) rotate(16deg); }
+  90%, 100% { transform: translateX(420%) rotate(16deg); }
+}
+
+@keyframes timeline-now {
+  from { opacity: 0.8; transform: scale(1); }
+  to { opacity: 0; transform: scale(2.8); }
+}
+
+/* Tech chips: rise and light up under the pointer; the letter tile turns. */
+.tech-chip {
+  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 300ms,
+    box-shadow 300ms;
+}
+
+.tech-chip-tile {
+  transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tech-chip-slot:hover .tech-chip {
+  border-color: var(--color-accent-cyan);
+  box-shadow: 0 0 16px -4px var(--color-accent-cyan);
+}
+
+/* One pass of light over the large kanji when its heading comes into view. */
+.kanji-shine {
+  background: linear-gradient(
+      100deg,
+      transparent 40%,
+      var(--color-accent-pink) 50%,
+      transparent 60%
+    )
+    no-repeat 150% 0 / 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tech-chip-slot:hover .tech-chip {
+    transform: translateY(-4px) scale(1.06);
+  }
+  .tech-chip-slot:hover .tech-chip-tile {
+    transform: perspective(200px) rotateY(360deg);
+  }
+  .kanji-shine {
+    animation: kanji-shine 1.6s 200ms ease-in-out both;
+  }
+}
+
+@keyframes kanji-shine {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
 }
 
 /* Subtle pulse halo on the chat FAB to gently draw attention. */
@@ -185,4 +491,434 @@ body {
   .chat-fab-pulse {
     animation: none;
   }
+}
+
+/* Project card tilt and cursor light. TiltCard sets the variables; everything
+   here is off for touch devices and for reduced motion. */
+.tilt-light {
+  opacity: 0;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tilt-card {
+    transition: transform 200ms ease-out;
+  }
+  .tilt-card[data-tilting] {
+    transform: perspective(1400px) rotateX(var(--tilt-x, 0deg))
+      rotateY(var(--tilt-y, 0deg));
+  }
+  .tilt-light {
+    background: radial-gradient(
+      320px circle at var(--light-x, 50%) var(--light-y, 50%),
+      color-mix(in oklab, var(--color-accent-cyan) 16%, transparent),
+      transparent 70%
+    );
+    transition: opacity 300ms ease-out;
+  }
+  .tilt-card[data-tilting] .tilt-light {
+    opacity: 1;
+  }
+}
+
+/* Keeps content clear of the notch when an iPhone is held sideways. */
+.side-safe {
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+}
+
+/* Sections receive focus from the tab bar; the whole block needs no outline. */
+section[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+.tab-bar {
+  inset-inline: max(var(--tab-bar-gap), env(safe-area-inset-left))
+    max(var(--tab-bar-gap), env(safe-area-inset-right));
+  bottom: calc(var(--tab-bar-gap) + env(safe-area-inset-bottom));
+  height: var(--tab-bar-height);
+  max-width: 28rem;
+  margin-inline: auto;
+  transition:
+    translate 250ms ease-out,
+    opacity 250ms ease-out,
+    visibility 250ms;
+}
+
+/* visibility also takes the hidden bar out of the tab order. */
+html[data-chat-open] .tab-bar,
+html[data-keyboard-open] .tab-bar {
+  translate: 0 150%;
+  opacity: 0;
+  visibility: hidden;
+}
+
+html:has(.more-sheet[open]) {
+  overflow: hidden;
+}
+
+.more-sheet {
+  translate: 0 100%;
+  transition:
+    translate 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    display 300ms allow-discrete,
+    overlay 300ms allow-discrete;
+}
+
+.more-sheet::backdrop {
+  background: rgb(0 0 0 / 0.5);
+  opacity: 0;
+  transition:
+    opacity 300ms ease-out,
+    display 300ms allow-discrete,
+    overlay 300ms allow-discrete;
+}
+
+.more-sheet[open] {
+  translate: 0 0;
+}
+
+.more-sheet[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .more-sheet[open] {
+    translate: 0 100%;
+  }
+  .more-sheet[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-bar,
+  .more-sheet,
+  .more-sheet::backdrop {
+    transition: none;
+  }
+}
+
+/* Slow orbit of the static hero version. The keyframes come from
+   AgentCoreStatic; here it only pauses behind the 3D or stops altogether. */
+.agent-orbit-paused .agent-orbit {
+  animation-play-state: paused !important;
+}
+
+.agent-orbit-still .agent-orbit {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agent-orbit {
+    animation: none !important;
+  }
+}
+
+/* Japanese and Chinese. Each page loads only its own font (--font-cjk, see
+   lib/fonts.ts), and the device's font for the same language comes next. */
+html:lang(ja),
+html:lang(zh) {
+  --font-sans: var(--font-inter), var(--font-cjk), var(--font-cjk-device),
+    ui-sans-serif, system-ui, sans-serif;
+  line-break: strict;
+}
+html:lang(ja) {
+  --font-cjk-device: "Hiragino Sans", "Yu Gothic", "Noto Sans JP";
+}
+html:lang(zh) {
+  --font-cjk-device: "PingFang SC", "Microsoft YaHei", "Noto Sans SC";
+}
+
+/* Headings break between words instead of in the middle of one. */
+html:lang(ja) :is(h1, h2, h3) {
+  word-break: auto-phrase;
+}
+
+/* Typed text and chat replies can hold any character, while our fonts hold
+   only the site's own. The device's font keeps them in one style. */
+.system-text {
+  font-family: var(--font-inter), var(--font-cjk-device, ui-sans-serif),
+    system-ui, sans-serif;
+}
+
+/* Wide spacing and slanting do not suit these scripts. */
+html:is(:lang(ja), :lang(zh)) :is(.tracking-wider, .tracking-tight) {
+  letter-spacing: normal;
+}
+html:is(:lang(ja), :lang(zh)) .italic {
+  font-style: normal;
+}
+
+/* Project images. The boxes have a fixed height, so the browser can skip them
+   until they are near the screen; "lazy" alone loads them with the hero. */
+.image-box {
+  content-visibility: auto;
+}
+
+/* Contact: the envelope tile turns over when the card is hovered. */
+.mail-tile {
+  width: 2.25rem;
+  height: 2.25rem;
+  perspective: 300px;
+}
+
+.mail-tile-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1px solid color-mix(in oklab, var(--color-accent-cyan) 40%, transparent);
+  border-radius: 0.625rem;
+  background: color-mix(in oklab, var(--color-accent-cyan) 12%, var(--color-card));
+  color: var(--color-accent-cyan);
+  transform-style: preserve-3d;
+  transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.mail-tile-face {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  backface-visibility: hidden;
+}
+
+.mail-tile-back {
+  transform: rotateY(180deg);
+}
+
+.group:hover .mail-tile-inner,
+.group:focus-within .mail-tile-inner {
+  transform: rotateY(180deg);
+}
+
+/* Contact: a sent message leaves in a 3D envelope (2.8 s). */
+.sent {
+  position: absolute;
+  inset: -0.75rem;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: color-mix(in oklab, var(--color-bg-navy) 92%, transparent);
+  pointer-events: none;
+  animation: sent-scene 2.8s ease both;
+}
+
+.sent > * {
+  grid-area: 1 / 1;
+}
+
+.sent-flight {
+  perspective: 700px;
+  animation: sent-flight-fade 2.8s linear both;
+}
+
+.sent-envelope {
+  position: relative;
+  width: 11rem;
+  height: 7rem;
+  transform-style: preserve-3d;
+  animation: sent-fly 2.8s both;
+}
+
+.sent-envelope > * {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.5rem;
+}
+
+.sent-back {
+  background: color-mix(in oklab, var(--color-accent-purple) 55%, var(--color-card));
+}
+
+.sent-envelope > .sent-letter {
+  inset: 0.5rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: var(--color-text);
+  animation: sent-letter 2.8s both;
+}
+
+:where(html:not(.dark)) .sent-envelope > .sent-letter {
+  background: var(--color-card);
+}
+
+.sent-letter i {
+  height: 0.25rem;
+  border-radius: 1rem;
+  background: var(--color-accent-pink);
+}
+
+.sent-letter i:last-child {
+  width: 60%;
+  background: var(--color-accent-cyan);
+}
+
+.sent-front {
+  background: linear-gradient(135deg, var(--color-accent-purple), var(--color-accent-pink));
+  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+  transform: translateZ(2px);
+}
+
+.sent-flap {
+  background: linear-gradient(
+    180deg,
+    var(--color-accent-pink),
+    color-mix(in oklab, var(--color-accent-pink) 70%, var(--color-accent-purple))
+  );
+  clip-path: polygon(0 0, 100% 0, 50% 62%);
+  transform-origin: top;
+  animation: sent-flap 2.8s both;
+}
+
+.sent-ring {
+  width: 5rem;
+  height: 5rem;
+  border: 2px solid var(--color-accent-cyan);
+  border-radius: 50%;
+  animation: sent-ring 2.8s ease-out both;
+}
+
+.sent-coin {
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 5rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-accent-cyan), var(--color-accent-purple));
+  box-shadow: 0 0 40px -6px var(--color-accent-cyan);
+  color: var(--color-bg-navy);
+  animation: sent-coin 2.8s both;
+}
+
+@keyframes sent-scene {
+  0%, 100% { opacity: 0; }
+  7%, 90% { opacity: 1; }
+}
+
+@keyframes sent-letter {
+  0%, 8% { transform: translate3d(0, -4.5rem, 1px); }
+  26%, 100% { transform: translate3d(0, 0, 1px); }
+}
+
+@keyframes sent-flap {
+  0%, 26% { transform: translateZ(0.5px) rotateX(180deg); }
+  40%, 100% { transform: translateZ(3px) rotateX(0deg); }
+}
+
+@keyframes sent-fly {
+  0% { transform: translateY(1.5rem) rotateX(14deg) rotateY(-28deg); }
+  40% {
+    transform: translateY(1.5rem) rotateX(8deg) rotateY(18deg);
+    animation-timing-function: ease-in-out;
+  }
+  48% {
+    transform: translate3d(-1.5rem, 2.5rem, 60px) rotateY(-24deg) rotateZ(8deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+  }
+  66%, 100% {
+    transform: translate3d(14rem, -13rem, -500px) rotateY(320deg) rotateZ(-20deg);
+  }
+}
+
+@keyframes sent-flight-fade {
+  0%, 60% { opacity: 1; }
+  66%, 100% { opacity: 0; }
+}
+
+@keyframes sent-ring {
+  0%, 66% { opacity: 0; transform: scale(0.6); }
+  68% { opacity: 1; }
+  88%, 100% { opacity: 0; transform: scale(2.6); }
+}
+
+@keyframes sent-coin {
+  0%, 62% {
+    opacity: 0;
+    transform: perspective(500px) rotateY(-540deg) scale(0.2);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  80%, 100% { opacity: 1; transform: perspective(500px) rotateY(0deg) scale(1); }
+}
+
+/* Footer: a blade of light cuts the quote, then the halves close again. */
+.slash {
+  position: relative;
+  display: inline-block;
+}
+
+.slash-half {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.slash-blade {
+  position: absolute;
+  top: 50%;
+  left: -4%;
+  width: 108%;
+  height: 2px;
+  border-radius: 50%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-accent-purple),
+    var(--color-accent-pink),
+    transparent
+  );
+  box-shadow: 0 0 14px 1px var(--color-accent-pink);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Both halves are cut along the line the blade follows. */
+.slash-top {
+  clip-path: polygon(-5% -50%, 105% -50%, 105% 25%, -5% 75%);
+}
+
+.slash-bottom {
+  clip-path: polygon(-5% 75%, 105% 25%, 105% 150%, -5% 150%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slash-play .slash-text { animation: slash-text 1.3s linear; }
+  .slash-play .slash-top { animation: slash-top 1.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .slash-play .slash-bottom { animation: slash-bottom 1.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .slash-play .slash-blade { animation: slash-blade 1.3s ease-out; }
+}
+
+@keyframes slash-text {
+  0%, 14% { color: inherit; }
+  15%, 94% { color: transparent; }
+  94.1%, 100% { color: inherit; }
+}
+
+@keyframes slash-top {
+  0%, 14% { opacity: 0; transform: none; }
+  15% { opacity: 1; transform: none; }
+  35%, 55% { opacity: 1; transform: translate(10px, -5px); color: var(--color-accent-pink); }
+  94% { opacity: 1; transform: none; }
+  94.1%, 100% { opacity: 0; transform: none; }
+}
+
+@keyframes slash-bottom {
+  0%, 14% { opacity: 0; transform: none; }
+  15% { opacity: 1; transform: none; }
+  35%, 55% { opacity: 1; transform: translate(-6px, 5px); color: var(--color-accent-purple); }
+  94% { opacity: 1; transform: none; }
+  94.1%, 100% { opacity: 0; transform: none; }
+}
+
+@keyframes slash-blade {
+  0% { opacity: 1; transform: rotate(-2deg) scaleX(0); transform-origin: left; }
+  18% { opacity: 1; transform: rotate(-2deg) scaleX(1); transform-origin: left; }
+  50%, 100% { opacity: 0; transform: rotate(-2deg) scaleX(1); transform-origin: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sent { display: none; }
+  .mail-tile-inner { transition: none; }
 }
