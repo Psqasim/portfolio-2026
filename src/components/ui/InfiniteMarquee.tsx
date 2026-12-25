@@ -84,11 +84,8 @@ function runBelt(
   };
 
   const build = () => {
-    loop = track.getAnimations()[0];
-    if (!loop || reducedMotion()) {
-      loop = undefined;
-      return;
-    }
+    const animation = track.getAnimations()[0];
+    if (!animation || reducedMotion()) return;
     width = mask.clientWidth;
     setWidth = (track.firstElementChild as HTMLElement).offsetWidth;
     const needed = Math.ceil(width / setWidth) + 1;
@@ -96,6 +93,7 @@ function runBelt(
       addCopies(needed);
       return;
     }
+    loop = animation;
     duration = Number(loop.effect?.getComputedTiming().duration);
     const first = bends.length === 0;
     bends.forEach((animation) => animation.cancel());
@@ -124,6 +122,8 @@ function runBelt(
   };
 
   const step = (by: 1 | -1) => {
+    // An arrow can be pressed before the row was seen and built.
+    if (!loop) build();
     if (!loop) {
       // Reduced motion: the row is a plain scroller.
       const item = track.querySelector<HTMLElement>(".marquee-set > *");

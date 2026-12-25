@@ -31,10 +31,10 @@ test("project cards tilt under the mouse and settle flat afterwards", async ({
   await expect(page.locator("canvas")).toHaveCount(0);
 });
 
-test("only the project cards tilt", async ({ page }) => {
+test("only the project cards and the portrait tilt", async ({ page }) => {
   await page.goto("/?core=static");
   await expect(page.getByTestId("tilt-card")).toHaveCount(
-    await page.getByTestId("system-card").count(),
+    (await page.getByTestId("system-card").count()) + 1,
   );
 });
 

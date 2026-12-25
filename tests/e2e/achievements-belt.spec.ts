@@ -32,9 +32,10 @@ for (const width of [360, 1280]) {
     const seen: (string | null)[] = [];
     for (let i = 0; i < 5; i++) {
       await page.getByRole("button", { name: "Next achievement" }).click();
-      await page.waitForTimeout(700);
+      // Give the glide time to start, then wait until a card has settled.
+      await page.waitForTimeout(400);
+      await expect.poll(async () => (await row.evaluate(middle)).off).toBeLessThan(6);
       const card = await row.evaluate(middle);
-      expect(card.off).toBeLessThan(6);
       seen.push(card.title);
     }
     // Four different ones, then the first again.

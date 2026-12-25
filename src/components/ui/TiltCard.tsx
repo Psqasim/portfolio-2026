@@ -11,7 +11,13 @@ const MAX_TILT_DEG = { x: 1.5, y: 4 };
  * live in globals.css (.tilt-card), which also turns them off for touch
  * devices and prefers-reduced-motion.
  */
-export function TiltCard({ children }: { children: ReactNode }) {
+export function TiltCard({
+  children,
+  max = MAX_TILT_DEG,
+}: {
+  children: ReactNode;
+  max?: { x: number; y: number };
+}) {
   const cardRef = useRef<HTMLDivElement>(null);
 
   function handleMove(event: PointerEvent<HTMLDivElement>) {
@@ -21,8 +27,8 @@ export function TiltCard({ children }: { children: ReactNode }) {
     const box = event.currentTarget.getBoundingClientRect();
     const x = (event.clientX - box.left) / box.width;
     const y = (event.clientY - box.top) / box.height;
-    card.style.setProperty("--tilt-x", `${(0.5 - y) * 2 * MAX_TILT_DEG.x}deg`);
-    card.style.setProperty("--tilt-y", `${(x - 0.5) * 2 * MAX_TILT_DEG.y}deg`);
+    card.style.setProperty("--tilt-x", `${(0.5 - y) * 2 * max.x}deg`);
+    card.style.setProperty("--tilt-y", `${(x - 0.5) * 2 * max.y}deg`);
     card.style.setProperty("--light-x", `${x * 100}%`);
     card.style.setProperty("--light-y", `${y * 100}%`);
     card.dataset.tilting = "true";
