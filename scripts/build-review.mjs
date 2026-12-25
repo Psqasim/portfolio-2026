@@ -1,13 +1,19 @@
 #!/usr/bin/env node
 // Writes review/translations.html: every text of the site in all languages side
-// by side, for a fluent reader to check. Run with `npm run build:review`.
+// by side, for a fluent reader to check. Run with `npm run build:review`, or
+// with only some languages beside English: `npm run build:review -- es ar`.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { listTexts } from "./site-text.mjs";
 
-const { locales } = await import("../src/data/locales/index.ts");
+const { locales: allLocales } = await import("../src/data/locales/index.ts");
+const wanted = process.argv.slice(2);
+const locales = allLocales.filter(
+  ({ language }, i) =>
+    i === 0 || wanted.length === 0 || wanted.includes(language.code),
+);
 
 const GROUPS = [
   ["ui.meta", "Search results and link previews"],
@@ -63,7 +69,7 @@ const sections = GROUPS.map(([prefix, title]) => {
       const cells = columns
         .map(
           ({ language, texts }) =>
-            `<td lang="${language.htmlLang}">${escape(texts.get(path) ?? "MISSING")}</td>`,
+            `<td lang="${language.htmlLang}" dir="${language.dir}">${escape(texts.get(path) ?? "MISSING")}</td>`,
         )
         .join("");
       const tags = marks
@@ -96,7 +102,7 @@ const html = `<!doctype html>
 </style>
 <h1>Translation review: ${locales.map(({ language }) => language.label).join(" / ")}</h1>
 <p>${english.texts.size} texts. ${checkFirst} are marked “Check first: claim”: results, roles or payments, where a wrong word matters most.
-The Japanese and Chinese were written by an AI and have not been checked by a native speaker.</p>
+The translations were written by an AI and have not been checked by a native speaker.</p>
 <p>Always in English on purpose: the title Agentic AI Engineer, your name, project, company and technology names, certificate titles, schools, scores, the agent.log lines and the CV.</p>
 ${sections}
 </html>

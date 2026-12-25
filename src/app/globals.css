@@ -648,6 +648,11 @@ html:is(:lang(ja), :lang(zh)) .italic {
   font-style: normal;
 }
 
+/* Spanish words are long for the small boxes of the project numbers. */
+html:lang(es) .metric {
+  hyphens: auto;
+}
+
 /* Project images. The boxes have a fixed height, so the browser can skip them
    until they are near the screen; "lazy" alone loads them with the hero. */
 .image-box {

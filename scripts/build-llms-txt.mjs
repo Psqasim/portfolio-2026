@@ -20,6 +20,12 @@ const achievementsMod = await import(
 const faqMod = await import(
   pathToFileURL(resolve(repoRoot, "src/data/faq.ts")).href
 );
+const { languages, languagePath } = await import(
+  pathToFileURL(resolve(repoRoot, "src/data/locales/index.ts")).href
+);
+const { SITE_URL } = await import(
+  pathToFileURL(resolve(repoRoot, "src/lib/site.ts")).href
+);
 const { personal } = personalMod;
 const { systems } = systemsMod;
 const { achievements } = achievementsMod;
@@ -29,6 +35,13 @@ const header = [
   `# ${personal.fullName} — ${personal.title}`,
   "",
   `${personal.location}. ${personal.heroDescription}`,
+  "",
+  "## Languages",
+  "",
+  ...languages.map(
+    (language) =>
+      `- ${language.label}: ${SITE_URL}${languagePath(language).replace(/^\/$/, "")}`,
+  ),
   "",
   "## About",
   "",

@@ -2,16 +2,22 @@ import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { locales } from "../../src/data/locales";
 
-const URLS: Record<string, string> = { en: "/", ja: "/ja", zh: "/zh" };
+const URLS: Record<string, string> = {
+  en: "/",
+  es: "/es",
+  ja: "/ja",
+  zh: "/zh",
+};
 const FONTS: Record<string, string | null> = {
   en: null,
+  es: null,
   ja: "Noto Sans JP",
   zh: "Noto Sans SC",
 };
 const PHONE = { width: 360, height: 740 };
 
 const menuButton = (page: Page) =>
-  page.getByRole("banner").getByRole("button", { name: /English|日本語|简体中文/ });
+  page.getByRole("banner").getByRole("button", { name: /English|Español|日本語|简体中文/ });
 const menuLink = (page: Page, name: string) =>
   page.getByRole("banner").getByRole("link", { name, exact: true });
 
@@ -41,7 +47,13 @@ for (const { language, ui, personal } of locales) {
       const alternates = await page
         .locator('link[rel="alternate"][hreflang]')
         .evaluateAll((links) => links.map((l) => l.getAttribute("hreflang")));
-      expect(alternates.sort()).toEqual(["en", "ja", "x-default", "zh-Hans"]);
+      expect(alternates.sort()).toEqual([
+        "en",
+        "es",
+        "ja",
+        "x-default",
+        "zh-Hans",
+      ]);
       await expect(page.locator("#home")).toContainText(personal.heroDescription);
       await expect(page.locator("#home")).toContainText("Agentic AI Engineer");
     });
@@ -243,6 +255,6 @@ test("/en leads to the plain address and the sitemap lists every language", asyn
   const redirect = await request.get("/en", { maxRedirects: 0 });
   expect(redirect.status()).toBe(308);
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  expect(sitemap.match(/<loc>/g)).toHaveLength(3);
+  expect(sitemap.match(/<loc>/g)).toHaveLength(locales.length);
   expect(sitemap).toContain('hreflang="zh-Hans"');
 });

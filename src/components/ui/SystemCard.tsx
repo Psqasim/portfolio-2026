@@ -58,7 +58,7 @@ export function SystemCard({ system }: { system: System }) {
             <div
               key={m.label}
               data-testid="system-metric"
-              className="rounded-md border border-[var(--color-border)] px-3 py-2"
+              className="metric rounded-md border border-[var(--color-border)] px-3 py-2"
             >
               <div className="font-[var(--font-mono)] text-lg font-bold text-[var(--color-accent-cyan)]">
                 {m.value}
