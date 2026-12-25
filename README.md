@@ -21,8 +21,8 @@ elements, and AI circuit-board motifs.
 
 - Interactive 3D "Agent Core" in the hero, built with three.js. It loads after the
   page, and falls back to a static drawing on weak devices or without WebGL
-- Four languages: English (`/`), Spanish (`/es`), Simplified Chinese (`/zh`) and
-  Japanese (`/ja`),
+- Five languages: English (`/`), Spanish (`/es`), Arabic (`/ar`, right to left),
+  Simplified Chinese (`/zh`) and Japanese (`/ja`),
   with a language menu, translated metadata and `hreflang` links
 - 8 shipped AI system showcases with real metrics and live links
 - Embedded AI chatbot powered by **Google Gemini** (`gemini-3.5-flash-lite`) with
@@ -114,8 +114,8 @@ pnpm dev
 
 ### Languages
 
-The site is in English (`/`), Spanish (`/es`), Simplified Chinese (`/zh`) and
-Japanese (`/ja`).
+The site is in English (`/`), Spanish (`/es`), Arabic (`/ar`), Simplified
+Chinese (`/zh`) and Japanese (`/ja`).
 All text lives in `src/data/locales/`. After changing a translation, run
 `pnpm build:fonts` (adds new characters to the font) and `pnpm build:review`
 (writes a side-by-side list to `review/translations.html`). To add a language,

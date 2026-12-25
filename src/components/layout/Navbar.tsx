@@ -66,7 +66,7 @@ export function Navbar() {
                 priority
                 className="h-8 w-8 rounded-md ring-1 ring-[var(--color-border)]"
               />
-              <span className="whitespace-nowrap md:max-lg:hidden">&lt;Muhammad Qasim /&gt;</span>
+              <span dir="ltr" className="whitespace-nowrap md:max-lg:hidden">&lt;Muhammad Qasim /&gt;</span>
             </a>
 
             <ul className="mx-auto hidden items-center gap-4 whitespace-nowrap md:flex lg:gap-6">

@@ -522,7 +522,8 @@ html[data-visit="return"] .hero-text {
 
 /* Keeps content clear of the notch when an iPhone is held sideways. */
 .side-safe {
-  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
 }
 
 /* Sections receive focus from the tab bar; the whole block needs no outline. */
@@ -531,8 +532,8 @@ section[tabindex="-1"]:focus-visible {
 }
 
 .tab-bar {
-  inset-inline: max(var(--tab-bar-gap), env(safe-area-inset-left))
-    max(var(--tab-bar-gap), env(safe-area-inset-right));
+  left: max(var(--tab-bar-gap), env(safe-area-inset-left));
+  right: max(var(--tab-bar-gap), env(safe-area-inset-right));
   bottom: calc(var(--tab-bar-gap) + env(safe-area-inset-bottom));
   height: var(--tab-bar-height);
   max-width: 28rem;
@@ -613,19 +614,23 @@ html:has(.more-sheet[open]) {
   }
 }
 
-/* Japanese and Chinese. Each page loads only its own font (--font-cjk, see
-   lib/fonts.ts), and the device's font for the same language comes next. */
+/* Japanese, Chinese and Arabic. Each page loads only its own font
+   (--font-script, see lib/fonts.ts), and the device's font comes next. */
 html:lang(ja),
-html:lang(zh) {
-  --font-sans: var(--font-inter), var(--font-cjk), var(--font-cjk-device),
+html:lang(zh),
+html:lang(ar) {
+  --font-sans: var(--font-inter), var(--font-script), var(--font-script-device),
     ui-sans-serif, system-ui, sans-serif;
   line-break: strict;
 }
+html:lang(ar) {
+  --font-script-device: "Geeza Pro", "Segoe UI", "Noto Sans Arabic";
+}
 html:lang(ja) {
-  --font-cjk-device: "Hiragino Sans", "Yu Gothic", "Noto Sans JP";
+  --font-script-device: "Hiragino Sans", "Yu Gothic", "Noto Sans JP";
 }
 html:lang(zh) {
-  --font-cjk-device: "PingFang SC", "Microsoft YaHei", "Noto Sans SC";
+  --font-script-device: "PingFang SC", "Microsoft YaHei", "Noto Sans SC";
 }
 
 /* Headings break between words instead of in the middle of one. */
@@ -636,16 +641,61 @@ html:lang(ja) :is(h1, h2, h3) {
 /* Typed text and chat replies can hold any character, while our fonts hold
    only the site's own. The device's font keeps them in one style. */
 .system-text {
-  font-family: var(--font-inter), var(--font-cjk-device, ui-sans-serif),
+  font-family: var(--font-inter), var(--font-script-device, ui-sans-serif),
     system-ui, sans-serif;
 }
 
 /* Wide spacing and slanting do not suit these scripts. */
-html:is(:lang(ja), :lang(zh)) :is(.tracking-wider, .tracking-tight) {
+html:is(:lang(ja), :lang(zh)) :is(.tracking-wider, .tracking-tight),
+html:lang(ar) :is(.tracking-wider, .tracking-tight:not(h1, [dir="ltr"])) {
   letter-spacing: normal;
 }
-html:is(:lang(ja), :lang(zh)) .italic {
+html:is(:lang(ja), :lang(zh), :lang(ar)) .italic {
   font-style: normal;
+}
+
+/* Right to left (Arabic). Most of it follows from logical classes such as
+   ps-4 and end-0; this is what they cannot express. */
+[dir="rtl"] .hero-text > * {
+  transform-origin: right bottom;
+}
+[dir="rtl"] .preloader-bar {
+  animation-name: preloader-fill-rtl;
+}
+@keyframes preloader-fill-rtl {
+  from {
+    transform: translateX(100%);
+  }
+}
+/* The letter flies off to the left. The check mark is not mirrored. */
+[dir="rtl"] .sent-flight {
+  scale: -1 1;
+}
+/* The rows count their positions from the left, so the row itself stays left
+   to right. The cards in it run from right to left, first card at the right. */
+[dir="rtl"] .marquee-mask {
+  direction: ltr;
+}
+[dir="rtl"] .marquee-cards .marquee-set {
+  flex-direction: row-reverse;
+}
+[dir="rtl"] .marquee-cards .marquee-set > * {
+  direction: rtl;
+}
+@media (prefers-reduced-motion: reduce) {
+  [dir="rtl"] .preloader-bar {
+    animation: none;
+  }
+  /* A plain scroller, which has to start at the right. */
+  [dir="rtl"] .marquee-cards {
+    direction: rtl;
+  }
+  [dir="rtl"] .marquee-cards .marquee-track {
+    direction: ltr;
+  }
+  [dir="rtl"] .marquee-cards .marquee-set {
+    padding-right: 0;
+  }
 }
 
 /* Spanish words are long for the small boxes of the project numbers. */

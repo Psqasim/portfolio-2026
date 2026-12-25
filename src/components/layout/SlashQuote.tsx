@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { m } from "framer-motion";
+import { useContent } from "@/components/i18n/ContentProvider";
 
 /**
  * A blade of light cuts the quote in two and the halves close again. It plays
@@ -10,14 +11,15 @@ import { m } from "framer-motion";
  */
 export function SlashQuote({ text, attribution }: { text: string; attribution: string }) {
   const [cut, setCut] = useState(0);
-  const quote = `“${text}”`;
+  const { dir } = useContent().language;
+  const quote = dir === "rtl" ? `«${text}»` : `“${text}”`;
 
   return (
     <m.blockquote
       onViewportEnter={() => setCut((n) => n + 1)}
       viewport={{ once: true, amount: "all" }}
       onPointerEnter={() => setCut((n) => n + 1)}
-      className="mt-12 w-fit border-l-2 border-[var(--color-accent-pink)] pl-4 text-sm italic text-[var(--color-text)]"
+      className="mt-12 w-fit border-s-2 border-[var(--color-accent-pink)] ps-4 text-sm italic text-[var(--color-text)]"
     >
       <span key={cut} className={cut > 0 ? "slash slash-play" : "slash"}>
         <span className="slash-text">{quote}</span>

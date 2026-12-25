@@ -10,6 +10,7 @@ import {
   systems as systemFacts,
   type EarlierProject,
 } from "@/data/systems";
+import { ar } from "@/data/locales/ar";
 import { en } from "@/data/locales/en";
 import { es } from "@/data/locales/es";
 import { ja } from "@/data/locales/ja";
@@ -21,7 +22,7 @@ import type { PersonalProfile, SkillCategory, System } from "@/types";
  * Every language of the site, in menu order; the first one is the default.
  * To add one, write its translation file and list it here.
  */
-export const locales: Messages[] = [en, es, zh, ja];
+export const locales: Messages[] = [en, es, ar, zh, ja];
 
 export const defaultLanguage: Language = en.language;
 export const languages: Language[] = locales.map((locale) => locale.language);

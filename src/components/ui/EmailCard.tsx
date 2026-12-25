@@ -45,7 +45,8 @@ export function EmailCard({ email }: { email: string }) {
       </span>
       <a
         href={`mailto:${email}`}
-        className="min-w-0 flex-1 text-xs tracking-tight text-[var(--color-text)] [overflow-wrap:anywhere] after:absolute after:inset-0 after:rounded-xl group-hover:text-[var(--color-accent-pink)] min-[375px]:text-[13px] sm:text-base sm:tracking-normal"
+        dir="ltr"
+        className="min-w-0 flex-1 text-xs rtl:text-right tracking-tight text-[var(--color-text)] [overflow-wrap:anywhere] after:absolute after:inset-0 after:rounded-xl group-hover:text-[var(--color-accent-pink)] min-[375px]:text-[13px] sm:text-base sm:tracking-normal"
       >
         {email}
       </a>

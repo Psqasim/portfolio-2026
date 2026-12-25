@@ -53,7 +53,7 @@ export function TerminalCard() {
   }, [prefersReduced]);
 
   return (
-    <div className="rounded-xl border border-[#1e293b] bg-[#0a0e1a] p-5 font-[var(--font-mono)] text-sm text-[#e2e8f0] shadow-xl">
+    <div dir="ltr" className="rounded-xl border border-[#1e293b] bg-[#0a0e1a] p-5 font-[var(--font-mono)] text-sm text-[#e2e8f0] shadow-xl">
       <div className="mb-3 flex items-center gap-2">
         <span className="h-3 w-3 rounded-full bg-red-400/70" />
         <span className="h-3 w-3 rounded-full bg-yellow-400/70" />

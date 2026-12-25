@@ -29,7 +29,7 @@ export function SectionHeader({
           onViewportEnter={shine ? () => setSeen(true) : undefined}
           viewport={{ once: true, amount: "all" }}
           className={cn(
-            "absolute -top-4 right-0 font-[var(--font-jp)] text-6xl md:text-7xl leading-none text-[var(--color-accent-purple)]/15 select-none pointer-events-none",
+            "absolute -top-4 end-0 font-[var(--font-jp)] text-6xl md:text-7xl leading-none text-[var(--color-accent-purple)]/15 select-none pointer-events-none",
             seen && "kanji-shine",
           )}
         >
@@ -39,7 +39,7 @@ export function SectionHeader({
       <h2 className="relative text-3xl md:text-4xl font-bold tracking-tight text-[var(--color-text)]">
         {title}
       </h2>
-      <div className="mt-3 h-px w-16 bg-gradient-to-r from-[var(--color-accent-pink)] to-transparent" />
+      <div className="mt-3 h-px w-16 bg-gradient-to-r rtl:bg-gradient-to-l from-[var(--color-accent-pink)] to-transparent" />
     </div>
   );
 }

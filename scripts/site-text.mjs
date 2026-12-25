@@ -18,10 +18,10 @@ export function listTexts(value, path = "") {
  * Characters the site's own font must have: everything outside Latin.
  * @param {[string, string][]} texts
  */
-export function cjkCharacters(texts) {
+export function scriptCharacters(texts) {
   const all = texts.map(([, text]) => text).join("");
   return [...new Set(all)]
-    .filter((char) => /[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]/.test(char))
+    .filter((char) => /[\u0600-\u06ff\u200f\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]/.test(char))
     .sort()
     .join("");
 }

@@ -94,7 +94,7 @@ export function Preloader() {
         </p>
 
         <div className="preloader-item relative h-1 w-56 overflow-hidden rounded-full bg-white/10">
-          <div className="preloader-bar h-full rounded-full bg-gradient-to-r from-[#f472b6] via-[#c084fc] to-[#22d3ee]" />
+          <div className="preloader-bar h-full rounded-full bg-gradient-to-r rtl:bg-gradient-to-l from-[#f472b6] via-[#c084fc] to-[#22d3ee]" />
         </div>
 
         <p

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useContent } from "@/components/i18n/ContentProvider";
 
 type InfiniteMarqueeProps = {
   /** A function gets the copy number: copies above 0 must not take focus. */
@@ -215,6 +216,7 @@ export function InfiniteMarquee({
   held = false,
   className = "",
 }: InfiniteMarqueeProps) {
+  const { dir } = useContent().language;
   const maskRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const beltRef = useRef<Belt | null>(null);
@@ -273,25 +275,27 @@ export function InfiniteMarquee({
 
   const arrow =
     "absolute top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--color-accent-pink)]/50 bg-[var(--color-card)]/90 text-[var(--color-accent-pink)] shadow-lg transition hover:border-[var(--color-accent-pink)] hover:shadow-[0_0_24px_-2px_var(--color-accent-pink)] active:scale-90";
+  const left = { by: -1, Icon: ChevronLeft, side: "-left-3 md:-left-5" } as const;
+  const right = { by: 1, Icon: ChevronRight, side: "-right-3 md:-right-5" } as const;
+  // Read from right to left, the next item is the one on the left.
+  const [previous, next] = dir === "rtl" ? [right, left] : [left, right];
   return (
     <div className="relative">
       {row}
-      <button
-        type="button"
-        aria-label={arrows.previous}
-        onClick={() => beltRef.current?.step(-1)}
-        className={`${arrow} -left-3 md:-left-5`}
-      >
-        <ChevronLeft className="h-5 w-5" aria-hidden />
-      </button>
-      <button
-        type="button"
-        aria-label={arrows.next}
-        onClick={() => beltRef.current?.step(1)}
-        className={`${arrow} -right-3 md:-right-5`}
-      >
-        <ChevronRight className="h-5 w-5" aria-hidden />
-      </button>
+      {[
+        { ...previous, label: arrows.previous },
+        { ...next, label: arrows.next },
+      ].map(({ by, Icon, side, label }) => (
+        <button
+          key={side}
+          type="button"
+          aria-label={label}
+          onClick={() => beltRef.current?.step(by)}
+          className={`${arrow} ${side}`}
+        >
+          <Icon className="h-5 w-5" aria-hidden />
+        </button>
+      ))}
     </div>
   );
 }

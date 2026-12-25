@@ -1,3 +1,4 @@
+import { statSync } from "node:fs";
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { locales } from "../../src/data/locales";
@@ -5,19 +6,21 @@ import { locales } from "../../src/data/locales";
 const URLS: Record<string, string> = {
   en: "/",
   es: "/es",
+  ar: "/ar",
   ja: "/ja",
   zh: "/zh",
 };
-const FONTS: Record<string, string | null> = {
-  en: null,
-  es: null,
-  ja: "Noto Sans JP",
-  zh: "Noto Sans SC",
-};
+/** Size in bytes of the font each language adds to Inter. */
+const FONTS: Record<string, number> = Object.fromEntries(
+  Object.entries({ ar: "Arabic", ja: "JP", zh: "SC" }).map(([code, name]) => [
+    code,
+    statSync(`src/fonts/NotoSans${name}-subset.woff2`).size,
+  ]),
+);
 const PHONE = { width: 360, height: 740 };
 
 const menuButton = (page: Page) =>
-  page.getByRole("banner").getByRole("button", { name: /English|Español|日本語|简体中文/ });
+  page.getByRole("banner").getByRole("button", { name: /English|Español|العربية|日本語|简体中文/ });
 const menuLink = (page: Page, name: string) =>
   page.getByRole("banner").getByRole("link", { name, exact: true });
 
@@ -48,6 +51,7 @@ for (const { language, ui, personal } of locales) {
         .locator('link[rel="alternate"][hreflang]')
         .evaluateAll((links) => links.map((l) => l.getAttribute("hreflang")));
       expect(alternates.sort()).toEqual([
+        "ar",
         "en",
         "es",
         "ja",
@@ -58,16 +62,15 @@ for (const { language, ui, personal } of locales) {
       await expect(page.locator("#home")).toContainText("Agentic AI Engineer");
     });
 
-    test("loads only its own Asian font", async ({ page }) => {
-      const loaded: string[] = [];
+    test("loads only its own font", async ({ page }) => {
+      const loaded: number[] = [];
       page.on("response", async (response) => {
         if (!response.url().endsWith(".woff2")) return;
         const size = (await response.body().catch(() => null))?.length ?? 0;
-        // Inter is 56 KB, the two Asian subsets are about 100 KB.
-        if (size > 80_000) loaded.push(response.url());
+        if (Object.values(FONTS).includes(size)) loaded.push(size);
       });
       await page.goto(url, { waitUntil: "networkidle" });
-      expect(loaded).toHaveLength(FONTS[code] ? 1 : 0);
+      expect(loaded).toEqual(FONTS[code] ? [FONTS[code]] : []);
     });
 
     test("fits a small phone and keeps the bar on one line", async ({ page }) => {
@@ -112,7 +115,9 @@ for (const { language, ui, personal } of locales) {
             links
               .filter((l) => l.getClientRects().length > 0)
               .map((l) => l.getBoundingClientRect())
-              .map(({ left, right }) => [left, right]),
+              .map(({ left, right }) => [left, right])
+              // Arabic starts at the right.
+              .sort((a, b) => a[0]! - b[0]!),
           );
         for (let i = 1; i < tops.length; i++) {
           expect(tops[i]![0]!).toBeGreaterThanOrEqual(tops[i - 1]![1]!);

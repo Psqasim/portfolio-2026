@@ -54,7 +54,7 @@ function Lightbox({
         type="button"
         onClick={onClose}
         aria-label={text.close}
-        className="absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-black/60 text-white transition hover:border-[var(--color-accent-pink)] hover:text-[var(--color-accent-pink)]"
+        className="absolute end-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-black/60 text-white transition hover:border-[var(--color-accent-pink)] hover:text-[var(--color-accent-pink)]"
       >
         <X className="h-5 w-5" aria-hidden />
       </button>
@@ -81,7 +81,7 @@ function Lightbox({
 }
 
 export function Achievements() {
-  const { achievements, ui } = useContent();
+  const { achievements, language, ui } = useContent();
   const text = ui.achievements;
   const [active, setActive] = useState<Achievement | null>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
@@ -96,6 +96,7 @@ export function Achievements() {
       <div className="mx-auto w-full max-w-6xl px-6 md:px-10">
         <SectionHeader title={text.title} kanji={text.accent} />
         <InfiniteMarquee
+          direction={language.dir === "rtl" ? "right" : "left"}
           speedSeconds={48}
           bend={16}
           arrows={{ previous: text.previous, next: text.next }}
@@ -117,7 +118,7 @@ export function Achievements() {
                 }}
                 aria-haspopup="dialog"
                 aria-label={fill(text.view, { title: item.title })}
-                className="flex w-full flex-1 cursor-zoom-in flex-col gap-4 p-6 text-left focus-visible:outline-none"
+                className="flex w-full flex-1 cursor-zoom-in flex-col gap-4 p-6 text-start focus-visible:outline-none"
               >
                 <div className="relative -mx-6 -mt-6 aspect-[16/11] overflow-hidden rounded-t-xl border-b border-[var(--color-border)] bg-[var(--color-bg-navy)]">
                   <Image
@@ -130,7 +131,7 @@ export function Achievements() {
                 </div>
                 <div className="flex flex-1 flex-col gap-2">
                   <h3 className="text-lg font-bold text-[var(--color-text)]">
-                    {item.title}
+                    <bdi>{item.title}</bdi>
                   </h3>
                   {item.score ? (
                     <p className="font-[var(--font-mono)] text-3xl font-bold text-[var(--color-accent-cyan)]">
@@ -169,7 +170,7 @@ export function Achievements() {
                       data-testid="achievement-link"
                       className="inline-flex items-center gap-1.5 rounded-md border border-[var(--color-border)] px-3 py-1.5 text-xs font-medium text-[var(--color-text)] hover:border-[var(--color-accent-pink)]"
                     >
-                      <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+                      <ExternalLink className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden />
                       {link.label}
                     </a>
                   ))}
