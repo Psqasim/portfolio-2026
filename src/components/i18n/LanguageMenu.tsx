@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import type { MouseEvent } from "react";
+import Image from "next/image";
 import { Check, Globe } from "lucide-react";
 import { useContent } from "@/components/i18n/ContentProvider";
 import { rememberLanguage } from "@/components/i18n/languageChoice";
@@ -77,7 +78,7 @@ export function LanguageMenu({ section }: LanguageMenuProps) {
         hidden={!open}
         className="system-text absolute end-0 top-full mt-3 w-44 rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] p-1.5 shadow-xl"
       >
-        {languages.map(({ code, htmlLang, label }) => {
+        {languages.map(({ code, htmlLang, label, flag }) => {
           const current = code === language.code;
           return (
             <li key={code}>
@@ -92,7 +93,16 @@ export function LanguageMenu({ section }: LanguageMenuProps) {
                   current && "font-semibold",
                 )}
               >
-                {label}
+                <span className="flex items-center gap-3">
+                  <Image
+                    src={`/flags/${flag}.svg`}
+                    alt=""
+                    width={24}
+                    height={16}
+                    className="h-4 w-6 rounded-[3px] ring-1 ring-[var(--color-border)]"
+                  />
+                  {label}
+                </span>
                 {current ? (
                   <Check
                     className="h-4 w-4 text-[var(--color-accent-pink)]"

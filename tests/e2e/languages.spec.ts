@@ -199,6 +199,12 @@ test("the menu works by keyboard and closes with Escape", async ({ page }) => {
   await menuButton(page).focus();
   await page.keyboard.press("Enter");
   await expect(menuLink(page, "English")).toHaveAttribute("aria-current", "true");
+  for (const { label } of locales.map(({ language }) => language)) {
+    const flag = menuLink(page, label).locator("img");
+    await expect
+      .poll(() => flag.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0);
+  }
   await page.keyboard.press("Tab");
   await expect(menuLink(page, "English")).toBeFocused();
   await page.keyboard.press("Escape");

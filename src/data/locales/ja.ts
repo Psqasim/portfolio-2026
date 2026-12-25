@@ -7,6 +7,7 @@ export const ja: Messages = {
     htmlLang: "ja",
     ogLocale: "ja_JP",
     label: "日本語",
+    flag: "jp",
     dir: "ltr",
   },
 

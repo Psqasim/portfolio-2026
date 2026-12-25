@@ -15,6 +15,7 @@ export const en: Messages = {
     htmlLang: "en",
     ogLocale: "en_US",
     label: "English",
+    flag: "us",
     dir: "ltr",
     accentLang: "ja",
   },

@@ -7,6 +7,7 @@ export const zh: Messages = {
     htmlLang: "zh-Hans",
     ogLocale: "zh_CN",
     label: "简体中文",
+    flag: "cn",
     dir: "ltr",
   },
 

@@ -6,6 +6,8 @@ export interface Language {
   ogLocale: string;
   /** Its own name, as shown in the language menu. */
   label: string;
+  /** Flag shown beside it: a file in public/flags. */
+  flag: string;
   dir: "ltr" | "rtl";
   /** Language of the decorative accents, when it is another one. */
   accentLang?: string;
