@@ -1,4 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
+import { achievements } from "../../src/data/achievements";
+
+const count = achievements.length;
 
 test.beforeEach(({ page }) =>
   page.addInitScript(() => sessionStorage.setItem("portfolio:preloader:shown", "1")),
@@ -30,7 +33,7 @@ for (const width of [360, 1280]) {
   }) => {
     const row = await open(page, width);
     const seen: (string | null)[] = [];
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i <= count; i++) {
       await page.getByRole("button", { name: "Next achievement" }).click();
       // Give the glide time to start, then wait until a card has settled.
       await page.waitForTimeout(400);
@@ -38,12 +41,12 @@ for (const width of [360, 1280]) {
       const card = await row.evaluate(middle);
       seen.push(card.title);
     }
-    // Four different ones, then the first again.
-    expect(new Set(seen.slice(0, 4)).size).toBe(4);
-    expect(seen[4]).toBe(seen[0]);
+    // Each one once, then the first again.
+    expect(new Set(seen.slice(0, count)).size).toBe(count);
+    expect(seen[count]).toBe(seen[0]);
     await page.getByRole("button", { name: "Previous achievement" }).click();
     await page.waitForTimeout(700);
-    expect((await row.evaluate(middle)).title).toBe(seen[3]);
+    expect((await row.evaluate(middle)).title).toBe(seen[count - 1]);
   });
 }
 

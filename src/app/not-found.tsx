@@ -37,6 +37,7 @@ export default function NotFound() {
                 <a
                   href={languagePath(language)}
                   lang={language.htmlLang}
+                  dir={language.dir}
                   className={
                     "inline-flex items-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition-transform hover:scale-[1.02] " +
                     (i === 0

@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { replyLanguage, scriptLanguage } from "@/lib/chat/scriptLanguage";
+import { replyLanguage, scriptLanguage, textDirection } from "@/lib/chat/scriptLanguage";
 
 it.each([
   ["肩書きを教えてください。", "ja"],
@@ -31,4 +31,13 @@ it.each([
 it("answers a very short message in the script of the page", () => {
   expect(replyLanguage("ok", "Japanese")).toContain("kana");
   expect(replyLanguage("MCP?", "Simplified Chinese")).toContain("never in pinyin");
+});
+
+it.each([
+  ["MCP هو بروتوكول مفتوح", "rtl"],
+  ["Qasim نے یہ بنایا ہے", "rtl"],
+  ["What does مرحبا mean in English?", "auto"],
+  ["Hola", "auto"],
+])("%s reads %s", (text, direction) => {
+  expect(textDirection(text)).toBe(direction);
 });

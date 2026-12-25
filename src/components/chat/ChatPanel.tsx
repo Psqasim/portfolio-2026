@@ -57,7 +57,7 @@ export default function ChatPanel({
       <header
         className={cn(
           "flex items-center justify-between gap-2 border-b border-[var(--color-border)] px-4 py-3",
-          "bg-gradient-to-r from-[var(--color-accent-purple)]/10 via-transparent to-[var(--color-accent-pink)]/10",
+          "bg-gradient-to-r rtl:bg-gradient-to-l from-[var(--color-accent-purple)]/10 via-transparent to-[var(--color-accent-pink)]/10",
         )}
       >
         <div className="flex items-center gap-3 min-w-0">

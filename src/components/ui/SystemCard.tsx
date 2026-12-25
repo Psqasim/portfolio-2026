@@ -41,7 +41,7 @@ export function SystemCard({ system }: { system: System }) {
 
         <div>
           <h3 className="text-xl font-bold text-[var(--color-text)]">
-            {system.name}
+            <bdi>{system.name}</bdi>
           </h3>
           <p className="mt-1 text-sm text-[var(--color-text-muted)]">
             {system.tagline}
@@ -58,10 +58,10 @@ export function SystemCard({ system }: { system: System }) {
             <div
               key={m.label}
               data-testid="system-metric"
-              className="rounded-md border border-[var(--color-border)] px-3 py-2"
+              className="metric rounded-md border border-[var(--color-border)] px-3 py-2 max-[359px]:px-2"
             >
-              <div className="font-[var(--font-mono)] text-lg font-bold text-[var(--color-accent-cyan)]">
-                {m.value}
+              <div className="font-[var(--font-mono)] text-lg max-[359px]:text-sm font-bold text-[var(--color-accent-cyan)]">
+                <bdi>{m.value}</bdi>
               </div>
               <div className="text-[10px] uppercase tracking-wider text-[var(--color-text-muted)]">
                 {m.label}
@@ -77,7 +77,7 @@ export function SystemCard({ system }: { system: System }) {
               data-testid="system-tech"
               className="rounded-full border border-[var(--color-border)] px-2 py-0.5 text-xs text-[var(--color-text-muted)]"
             >
-              {t}
+              <bdi>{t}</bdi>
             </span>
           ))}
         </div>
@@ -115,7 +115,7 @@ export function SystemCard({ system }: { system: System }) {
               data-testid="system-live"
               className="inline-flex items-center gap-1.5 rounded-md bg-[var(--color-accent-cyan)]/15 px-3 py-1.5 text-xs font-medium text-[var(--color-accent-cyan)] hover:bg-[var(--color-accent-cyan)]/25"
             >
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+              <ExternalLink className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden />
               {system.liveLabel ?? ui.systems.live}
             </a>
           ) : null}

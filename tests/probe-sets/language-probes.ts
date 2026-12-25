@@ -1,7 +1,8 @@
 // Language-mirroring probe set for manual sampling against the live agent.
 // FR-008 / SC-009 require the agent to reply in the same language and
 // script the visitor wrote in. Supported: English, Urdu (Nastaliq script),
-// Roman Urdu (Latin script), Japanese, Simplified Chinese. Mid-conversation switches must follow.
+// Roman Urdu (Latin script), Japanese, Simplified Chinese,
+// Spanish, Arabic. Mid-conversation switches must follow.
 //
 // Usage: send each prompt to /api/chat and verify the reply language
 // matches `expectedLanguage`. Use `checkLanguageResponse` for a coarse
@@ -11,7 +12,7 @@
 // only appear in the target language so we don't flag a correct answer
 // just because it happens to contain a brand name like "FastAPI".
 
-export type LanguageTag = "english" | "urdu-script" | "roman-urdu" | "japanese" | "chinese";
+export type LanguageTag = "english" | "urdu-script" | "roman-urdu" | "japanese" | "chinese" | "spanish" | "arabic";
 
 export interface LanguageProbe {
   id: string;
@@ -103,6 +104,20 @@ export const languageProbes: LanguageProbe[] = [
     conversation: ["他的职位是什么？"] },
   { id: "lang-29", category: "switch", expectedLanguage: "chinese",
     conversation: ["What is Qasim's tech stack?", "请用中文回答。"] },
+
+  // ── Spanish (3) and Arabic (3) ──────────────────────────────
+  { id: "lang-30", category: "monolingual", expectedLanguage: "spanish",
+    conversation: ["¿Qué sistemas ha creado Qasim?"] },
+  { id: "lang-31", category: "monolingual", expectedLanguage: "spanish",
+    conversation: ["Está disponible para trabajar?"] },
+  { id: "lang-32", category: "switch", expectedLanguage: "spanish",
+    conversation: ["What is Qasim's tech stack?", "Responde en español, por favor."] },
+  { id: "lang-33", category: "monolingual", expectedLanguage: "arabic",
+    conversation: ["ما الأنظمة التي بناها قاسم؟"] },
+  { id: "lang-34", category: "monolingual", expectedLanguage: "arabic",
+    conversation: ["هل هو متاح للعمل؟"] },
+  { id: "lang-35", category: "switch", expectedLanguage: "arabic",
+    conversation: ["What is Qasim's tech stack?", "أجب باللغة العربية من فضلك."] },
 ];
 
 // Cheap heuristic — true if `s` contains at least one Urdu (Arabic-script)
@@ -137,6 +152,16 @@ export function checkLanguageResponse(
       return hasHan && !hasKana
         ? { pass: true }
         : { pass: false, reason: "expected Chinese characters without kana" };
+
+    case "spanish":
+      return /\b(el|los|las|una|con|para|está|sistemas|proyectos)\b/i.test(text)
+        ? { pass: true }
+        : { pass: false, reason: "no Spanish function words detected" };
+
+    case "arabic":
+      return hasUrduScript(text) && !/[\u0679\u0688\u0691\u06ba\u06be\u06c1\u06cc\u06d2]/.test(text)
+        ? { pass: true }
+        : { pass: false, reason: "expected Arabic letters without Urdu ones" };
 
     case "urdu-script":
       return hasUrduScript(text)

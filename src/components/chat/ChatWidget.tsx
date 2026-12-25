@@ -47,14 +47,14 @@ export function ChatWidget() {
   }, [isOpen]);
 
   return (
-    <div className="fixed bottom-[calc(1rem+var(--tab-bar-space))] right-4 z-50 flex items-center gap-2 md:bottom-6 md:right-6">
+    <div className="fixed bottom-[calc(1rem+var(--tab-bar-space))] end-4 z-50 flex items-center gap-2 md:bottom-6 md:end-6">
       {/* Pill label — makes the FAB's purpose obvious without a hover. */}
       {!isOpen ? (
         <button
           type="button"
           onClick={open}
           className={cn(
-            "inline-flex h-9 items-center gap-1.5 rounded-full pl-2.5 pr-3 sm:h-10 sm:pl-3 sm:pr-3.5",
+            "inline-flex h-9 items-center gap-1.5 rounded-full ps-2.5 pe-3 sm:h-10 sm:ps-3 sm:pe-3.5",
             "border border-[var(--color-accent-purple)]/40 bg-[var(--color-card)]/90 backdrop-blur",
             "text-[11px] font-semibold text-[var(--color-text)] sm:text-xs shadow-lg shadow-[var(--color-accent-purple)]/15",
             "transition-all hover:border-[var(--color-accent-purple)] hover:text-[var(--color-accent-purple)]",

@@ -58,7 +58,7 @@ function readOrbitTime(box: HTMLElement | null): number {
 }
 
 /**
- * Hero visual: the agent core with one orbiting node per shipped system.
+ * Hero visual: the agent core with one orbiting node per project.
  * Decorative only; the project cards are the accessible way to each system.
  */
 export function AgentCore({ className }: { className?: string }) {

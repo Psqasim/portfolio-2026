@@ -1,4 +1,4 @@
-// Systems (shipped projects shown in the Systems grid)
+// Systems (projects shown in the Systems grid)
 
 export type SystemStatus = "LIVE" | "SHIPPED" | "ACTIVE" | "APPLIED";
 
@@ -51,6 +51,8 @@ export interface EducationEntry {
   credential: string;
   dateRange: string;
   current?: boolean;
+  /** Shows the word "Program:" before the credential. */
+  isProgram?: boolean;
 }
 
 // Socials / Contact

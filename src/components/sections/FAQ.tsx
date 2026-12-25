@@ -38,7 +38,7 @@ export function FAQ() {
                     aria-expanded={open}
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(open ? null : i)}
-                    className="flex w-full items-center justify-between gap-4 rounded-xl px-5 py-4 text-left text-base font-semibold text-[var(--color-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent-pink)]"
+                    className="flex w-full items-center justify-between gap-4 rounded-xl px-5 py-4 text-start text-base font-semibold text-[var(--color-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent-pink)]"
                   >
                     <span>{item.question}</span>
                     <ChevronDown

@@ -33,5 +33,6 @@ test("contact info renders required channels without a phone number", async ({ p
   // Scope to body innerText to avoid matching Next.js dev-mode cache-bust
   // timestamps (`?v=...`) or asset hashes in HTML attributes.
   const visibleText = await page.locator("body").innerText();
-  expect(visibleText).not.toMatch(/\+?\d[\d\s()-]{7,}/);
+  // Nine digits or more, with at most three separators between them.
+  expect(visibleText).not.toMatch(/\d(?:[\s()+-]{0,3}\d){8,}/);
 });

@@ -55,7 +55,8 @@ export function ChatInput({ disabled, onSend }: ChatInputProps) {
           onKeyDown={onKeyDown}
           rows={1}
           maxLength={MAX_LEN + 50}
-          dir="auto"
+          // Empty, it follows the page, so the hint starts on the right side.
+          dir={value ? "auto" : undefined}
           placeholder={text.placeholder}
           aria-label={text.inputLabel}
           disabled={disabled}
@@ -71,14 +72,16 @@ export function ChatInput({ disabled, onSend }: ChatInputProps) {
         {showCounter ? (
           <div
             className={cn(
-              "mt-1 text-right text-[10px]",
+              "mt-1 text-end text-[10px]",
               overCap
                 ? "text-[color-mix(in_oklab,#ef4444_70%,white)]"
                 : "text-[var(--color-text-muted)]",
             )}
             aria-live="polite"
           >
-            {value.length} / {MAX_LEN}
+            <bdi>
+              {value.length} / {MAX_LEN}
+            </bdi>
           </div>
         ) : null}
       </div>
@@ -93,7 +96,7 @@ export function ChatInput({ disabled, onSend }: ChatInputProps) {
             : "bg-[var(--color-border)]/40 text-[var(--color-text-muted)] cursor-not-allowed",
         )}
       >
-        <Send aria-hidden="true" className="h-4 w-4" />
+        <Send aria-hidden="true" className="h-4 w-4 rtl:-scale-x-100" />
       </button>
     </form>
   );

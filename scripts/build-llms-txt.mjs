@@ -20,8 +20,14 @@ const achievementsMod = await import(
 const faqMod = await import(
   pathToFileURL(resolve(repoRoot, "src/data/faq.ts")).href
 );
+const { languages, languagePath } = await import(
+  pathToFileURL(resolve(repoRoot, "src/data/locales/index.ts")).href
+);
+const { CV_PATH, SITE_URL } = await import(
+  pathToFileURL(resolve(repoRoot, "src/lib/site.ts")).href
+);
 const { personal } = personalMod;
-const { systems } = systemsMod;
+const { isShipped, systems } = systemsMod;
 const { achievements } = achievementsMod;
 const { faqs } = faqMod;
 
@@ -30,26 +36,44 @@ const header = [
   "",
   `${personal.location}. ${personal.heroDescription}`,
   "",
+  "## Languages",
+  "",
+  ...languages.map(
+    (language) =>
+      `- ${language.label}: ${SITE_URL}${languagePath(language).replace(/^\/$/, "")}`,
+  ),
+  "",
   "## About",
   "",
   personal.aboutBio,
   "",
-  "## Shipped systems",
-  "",
 ];
 
-const systemLines = systems.map((s) => {
+const describe = (s) => {
   const head = `- ${s.name}${s.roleBadge ? ` (${s.roleBadge})` : ""} — ${s.tagline}`;
   const full = s.description ? `${head}\n  ${s.description}` : head;
   return s.githubUrl ? `${full}\n  ${s.githubUrl}` : full;
-});
+};
+const shipped = systems.filter(isShipped);
+const others = systems.filter((s) => !isShipped(s));
+const systemLines = [
+  `${systems.length} AI projects, ${shipped.length} shipped.`,
+  "",
+  "## Shipped AI systems",
+  "",
+  ...shipped.map(describe),
+  "",
+  "## Not shipped: team project and proposal",
+  "",
+  ...others.map(describe),
+];
 
 const achievementLines = [
   "",
   "## Achievements & certifications",
   "",
   ...achievements.map((a) => {
-    const extra = [a.score && `score ${a.score}`, a.highlight].filter(Boolean);
+    const extra = [a.isResult && "exam result", a.score && `score ${a.score}`, a.highlight].filter(Boolean);
     return [
       `- ${a.title} — ${a.issuer}, ${a.date}${extra.length ? ` (${extra.join("; ")})` : ""}`,
       ...(a.description ? [`  ${a.description}`] : []),
@@ -67,6 +91,7 @@ const contact = [
   "## Contact",
   "",
   `Email: ${personal.email}`,
+  `CV (PDF): ${SITE_URL}${CV_PATH}`,
   ...personal.socials
     .filter((s) => s.href !== "#" && s.platform !== "email")
     .map((s) => `${s.label}: ${s.href}`),

@@ -27,8 +27,8 @@ export default function ChatHost({ isOpen, onClose }: ChatHostProps) {
         // there's always a peek of the page behind, and dvh tracks the
         // visual viewport so the input doesn't get hidden by the keyboard.
         "inset-x-0 bottom-0 top-auto h-[85dvh]",
-        // Desktop: floating card pinned bottom-right above the FAB.
-        "md:inset-auto md:bottom-24 md:right-6 md:h-[600px] md:w-[400px]",
+        // Desktop: floating card pinned to the bottom corner above the FAB.
+        "md:inset-auto md:bottom-24 md:end-6 md:h-[600px] md:w-[400px]",
         "transition-transform duration-200 ease-out motion-reduce:transition-none",
         isOpen
           ? "translate-y-0"

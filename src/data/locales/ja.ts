@@ -15,14 +15,14 @@ export const ja: Messages = {
     meta: {
       title: "Muhammad Qasim — Agentic AI Engineer | MCPアプリ・AIエージェント開発",
       description:
-        "パキスタン・カラチのAgentic AI Engineer。MCPアプリ、マルチエージェントシステム、自律型AIエージェントを開発。リリース済みシステム8件、MCP Appsのスコアは965/1000。",
+        "パキスタン・カラチのAgentic AI Engineer。MCPアプリ、マルチエージェントシステム、自律型AIエージェントを開発。AIプロジェクト8件 · うち6件リリース済み、MCP Appsのスコアは965/1000。",
       ogDescription:
-        "24時間365日稼働する自律型AIシステム。リリース済み8件、200以上のテストに合格、クラウドで稼働中。",
+        "24時間365日稼働する自律型AIシステム。AIプロジェクト8件 · うち6件リリース済み、200以上のテストに合格、クラウドで稼働中。",
       twitterDescription:
-        "24時間365日稼働する自律型AIシステム。リリース済み8件、テスト200以上、クラウドで稼働中。",
+        "24時間365日稼働する自律型AIシステム。AIプロジェクト8件 · うち6件リリース済み、テスト200以上、クラウドで稼働中。",
       siteName: "Muhammad Qasim — ポートフォリオ",
       imageAlt:
-        "Muhammad Qasim — Agentic AI Engineer。MCPアプリ、マルチエージェントシステム、リリース済みシステム8件。",
+        "Muhammad Qasim — Agentic AI Engineer。MCPアプリ、マルチエージェントシステム、AIプロジェクト8件 · うち6件リリース済み。",
     },
     nav: {
       home: "ホーム",
@@ -56,7 +56,7 @@ export const ja: Messages = {
       downloadCv: "英文レジュメをダウンロード",
     },
     systems: {
-      title: "開発したシステム",
+      title: "手がけたAIシステム",
       accent: "実績",
       showEarlier: "以前の制作物を見る",
       hideEarlier: "以前の制作物を隠す",
@@ -77,6 +77,7 @@ export const ja: Messages = {
       accent: "自己紹介",
       portrait: "Muhammad Qasimの写真",
       current: "在籍中",
+      program: "プログラム：",
     },
     achievements: {
       title: "成果・認定",
@@ -85,6 +86,10 @@ export const ja: Messages = {
       certificate: "{title}の証明書",
       preview: "{title}の証明書プレビュー",
       close: "証明書を閉じる",
+      viewResult: "{title}の試験結果を表示",
+      result: "{title}の試験結果",
+      previewResult: "{title}の試験結果プレビュー",
+      closeResult: "試験結果を閉じる",
       previous: "前の実績",
       next: "次の実績",
     },
@@ -173,9 +178,9 @@ export const ja: Messages = {
     heroDescription:
       "24時間365日稼働する自律型AIシステムを開発しています。MCPサーバー、マルチエージェントのオーケストレーション、SaaSの自動化、本番品質のエージェントワークフローまで手がけます。",
     heroMetrics:
-      "リリース済みシステム8件 · 200以上のテストに合格 · クラウドで稼働",
+      "AIプロジェクト8件 · うち6件リリース済み · 200以上のテストに合格 · クラウドで稼働",
     aboutBio:
-      "パキスタン・カラチを拠点とするAgentic AI Engineerです。日中は社会人として働きながら、常にエージェント型AIシステムを開発しています。現在はGIAICに在籍し、Spec-Kit Plus（仕様駆動開発）を用いて、自律型エージェント、MCPサーバー、SaaSの自動化、クラウドネイティブなオーケストレーションなど、本番品質のAIシステムを8件リリースしました。技術は試して終わりではなく、製品として届けます。",
+      "パキスタン・カラチを拠点とするAgentic AI Engineerです。日中は社会人として働きながら、常にエージェント型AIシステムを開発しています。現在はGIAICに在籍し、Spec-Kit Plus（仕様駆動開発）を用いて、自律型エージェント、MCPサーバー、SaaSの自動化、クラウドネイティブなオーケストレーションなど、本番品質のAIシステムを6件リリースしました。技術は試して終わりではなく、製品として届けます。",
     quote: {
       text: "限界を超えろ。今、ここで。",
       attribution: "ヤミ・スケヒロ",
@@ -248,7 +253,7 @@ export const ja: Messages = {
     "factory-de-odoo": {
       tagline:
         "PRDからOdoo ERP全体を生成する、33,200行以上のGSDオーケストレーションフレームワークのアーキテクチャレビューを担当。",
-      roleBadge: "アーキテクチャアドバイザー",
+      roleBadge: "アーキテクチャレビュー・MCPアドバイザー",
       metrics: [
         { label: "コード行数", value: "33,200+" },
         { label: "AIエージェント", value: "28" },
@@ -301,6 +306,10 @@ export const ja: Messages = {
         "PanaversityのMCP Appsブートキャンプで、全21の開発ステップを修了。本番環境で動くマルチテナントのMCPアプリケーションを開発・公開し、The AI Examination Boardの採点を受けました。スコアは公開ランキングで第三者が確認できます。",
       links: ["提出した作品を見る", "公式ランキングを見る"],
     },
+    "Panaversity Certified Associate Foundations (PCAO-F)": {
+      date: "2026年10月",
+      highlight: "816/1000、合格（合格点720）",
+    },
     "AI Hackathon National Finalist": {
       date: "2026年10月",
       highlight: "登録数16,000から上位300に選出",
@@ -328,7 +337,7 @@ export const ja: Messages = {
     {
       question: "どのような開発手法を使っていますか？",
       answer:
-        "Spec-Kit Plus（仕様駆動開発）を使い、constitution → specify → plan → tasks → implementという決まった流れで進めます。すべてのシステムを、充実したテストとともにリリースしています。",
+        "Spec-Kit Plus（仕様駆動開発）を使い、constitution → specify → plan → tasks → implementという決まった流れで進めます。リリースするシステムはすべてテストしています。",
     },
     {
       question: "最大の成果は何ですか？",

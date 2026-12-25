@@ -4,6 +4,7 @@ import {
   type FunctionCall,
   type Part,
 } from "@google/generative-ai";
+import { retryOnce } from "./retry";
 import { replyLanguage } from "./scriptLanguage";
 import { SYSTEM_PROMPT } from "./system-prompt";
 import { functionDeclarations, toolExecutors } from "./tools";
@@ -85,7 +86,9 @@ export async function* runChat(
   const contents = toContents(history, message, pageLanguage);
 
   for (let round = 0; round < MAX_ROUNDS; round++) {
-    const result = await model.generateContentStream({ contents });
+    const result = await retryOnce(() =>
+      model.generateContentStream({ contents }),
+    );
 
     const modelParts: Part[] = [];
     const calls: FunctionCall[] = [];

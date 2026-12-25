@@ -76,7 +76,7 @@ export function LanguageMenu({ section }: LanguageMenuProps) {
       <ul
         id={listId}
         hidden={!open}
-        className="system-text absolute end-0 top-full mt-3 w-44 rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] p-1.5 shadow-xl"
+        className="system-text absolute end-0 top-full mt-3 max-h-[calc(100dvh-5rem-var(--tab-bar-space))] w-44 overflow-y-auto overscroll-contain rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] p-1.5 shadow-xl"
       >
         {languages.map(({ code, htmlLang, label, flag }) => {
           const current = code === language.code;

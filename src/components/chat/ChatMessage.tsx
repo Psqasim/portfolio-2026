@@ -3,7 +3,7 @@
 import { Bot } from "lucide-react";
 import { useContent } from "@/components/i18n/ContentProvider";
 import type { Message } from "@/types/chat";
-import { scriptLanguage } from "@/lib/chat/scriptLanguage";
+import { scriptLanguage, textDirection } from "@/lib/chat/scriptLanguage";
 import { cn } from "@/lib/cn";
 
 interface ChatMessageProps {
@@ -12,12 +12,16 @@ interface ChatMessageProps {
 
 function renderText(content: string): React.ReactNode {
   const lines = content.split("\n");
-  return lines.map((line, i) => (
-    <span key={i}>
-      {line}
-      {i < lines.length - 1 ? <br /> : null}
-    </span>
-  ));
+  return (
+    <div dir={textDirection(content)}>
+      {lines.map((line, i) => (
+        <span key={i}>
+          {line}
+          {i < lines.length - 1 ? <br /> : null}
+        </span>
+      ))}
+    </div>
+  );
 }
 
 export function ChatMessage({ message }: ChatMessageProps) {
@@ -32,9 +36,8 @@ export function ChatMessage({ message }: ChatMessageProps) {
       <div className="flex w-full justify-end">
         <div
           lang={lang}
-          dir="auto"
           className={cn(
-            "system-text max-w-[85%] rounded-2xl rounded-br-sm px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap break-words",
+            "system-text max-w-[85%] rounded-2xl rounded-ee-sm px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap break-words",
             "bg-gradient-to-br from-[var(--color-accent-purple)]/30 to-[var(--color-accent-pink)]/25",
             "border border-[var(--color-accent-purple)]/40 text-[var(--color-text)]",
             isFailed && "border-[color-mix(in_oklab,#ef4444_60%,transparent)]",
@@ -42,7 +45,7 @@ export function ChatMessage({ message }: ChatMessageProps) {
         >
           {renderText(message.content)}
           {isFailed ? (
-            <span className="ml-1 text-[var(--color-text-muted)]">
+            <span className="ms-1 text-[var(--color-text-muted)]">
               {failed}
             </span>
           ) : null}
@@ -61,9 +64,8 @@ export function ChatMessage({ message }: ChatMessageProps) {
       </span>
       <div
         lang={lang}
-        dir="auto"
         className={cn(
-          "system-text max-w-[85%] rounded-2xl rounded-bl-sm px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap break-words",
+          "system-text max-w-[85%] rounded-2xl rounded-es-sm px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap break-words",
           "bg-[var(--color-card)] border border-[var(--color-border)] text-[var(--color-text)]",
           isFailed && "border-[color-mix(in_oklab,#ef4444_60%,transparent)]",
         )}
@@ -75,7 +77,7 @@ export function ChatMessage({ message }: ChatMessageProps) {
           <span className="text-[var(--color-text-muted)]">…</span>
         ) : null}
         {isFailed ? (
-          <span className="ml-1 text-[var(--color-text-muted)]">
+          <span className="ms-1 text-[var(--color-text-muted)]">
             {failed}
           </span>
         ) : null}

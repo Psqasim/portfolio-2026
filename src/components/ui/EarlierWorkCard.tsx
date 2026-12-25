@@ -25,7 +25,7 @@ export function EarlierWorkCard({ project }: { project: EarlierProject }) {
       ) : null}
       <div className="flex items-start justify-between gap-2">
         <h3 className="text-sm font-semibold text-[var(--color-text)]">
-          {project.name}
+          <bdi>{project.name}</bdi>
         </h3>
         <span className="shrink-0 rounded-full border border-[var(--color-accent-purple)]/40 px-2 py-0.5 text-[10px] uppercase tracking-wider text-[var(--color-accent-purple)]">
           {project.category}
@@ -40,7 +40,7 @@ export function EarlierWorkCard({ project }: { project: EarlierProject }) {
             key={t}
             className="rounded-full border border-[var(--color-border)] px-2 py-0.5 text-[10px] text-[var(--color-text-muted)]"
           >
-            {t}
+            <bdi>{t}</bdi>
           </span>
         ))}
       </div>
@@ -72,7 +72,7 @@ export function EarlierWorkCard({ project }: { project: EarlierProject }) {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-md bg-[var(--color-accent-cyan)]/15 px-2.5 py-1 text-[11px] font-medium text-[var(--color-accent-cyan)] hover:bg-[var(--color-accent-cyan)]/25"
           >
-            <ExternalLink className="h-3 w-3" aria-hidden />
+            <ExternalLink className="h-3 w-3 rtl:-scale-x-100" aria-hidden />
             {text.live}
           </a>
         ) : null}

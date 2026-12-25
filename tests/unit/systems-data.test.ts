@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { systems } from "@/data/systems";
+import { isShipped, systems } from "@/data/systems";
 
 describe("systems data module", () => {
   it("exports exactly 8 entries", () => {
@@ -21,10 +21,18 @@ describe("systems data module", () => {
     }
   });
 
-  it("Factory-de-Odoo entry has roleBadge 'Architecture Advisor'", () => {
+  it("Factory-de-Odoo entry has roleBadge 'Architecture Reviewer & MCP Advisor'", () => {
     const entry = systems.find((s) => /factory-de-odoo/i.test(s.slug));
     expect(entry).toBeDefined();
-    expect(entry?.roleBadge).toBe("Architecture Advisor");
+    expect(entry?.roleBadge).toBe("Architecture Reviewer & MCP Advisor");
+  });
+
+  it("counts 6 projects as shipped, without the team project and the proposal", () => {
+    expect(systems.filter(isShipped)).toHaveLength(6);
+    expect(systems.filter((s) => !isShipped(s)).map((s) => s.slug)).toEqual([
+      "factory-de-odoo",
+      "mcp-native-developer-tool",
+    ]);
   });
 
   it("every entry has at least one tech tag", () => {

@@ -9,6 +9,7 @@ import { EmailCard } from "@/components/ui/EmailCard";
 import { GlowCard } from "@/components/ui/GlowCard";
 import { SentAnimation } from "@/components/ui/SentAnimation";
 import { useToast } from "@/components/ui/Toast";
+import { CV_PATH } from "@/lib/site";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_NAME = 100;
@@ -126,7 +127,7 @@ export function Contact() {
               <span>{personal.location}</span>
             </GlowCard>
             <a
-              href="/Muhammad_Qasim_CV_Technical.pdf"
+              href={CV_PATH}
               download
               target="_blank"
               rel="noopener noreferrer"
@@ -173,7 +174,7 @@ export function Contact() {
               tabIndex={-1}
               autoComplete="off"
               aria-hidden="true"
-              className="absolute left-[-9999px] h-0 w-0 opacity-0"
+              className="absolute start-[-9999px] h-0 w-0 opacity-0"
             />
             <Field
               id="contact-name"
@@ -208,7 +209,7 @@ export function Contact() {
               disabled={submitting}
               className="inline-flex items-center justify-center gap-2 self-start rounded-md border border-[var(--color-accent-pink)]/50 bg-[var(--color-accent-pink)]/15 px-4 py-2 text-sm font-medium text-[var(--color-accent-pink)] hover:bg-[var(--color-accent-pink)]/25 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              <Send className="h-4 w-4" aria-hidden />
+              <Send className="h-4 w-4 rtl:-scale-x-100" aria-hidden />
               {submitting ? text.sending : text.send}
             </button>
             {celebrating && <SentAnimation onDone={() => setCelebrating(false)} />}
@@ -233,6 +234,9 @@ type FieldProps = {
 function Field(props: FieldProps) {
   const { id, label, value, onChange, maxLength, error, autoComplete, counter } = props;
   const describedBy = error ? `${id}-error` : undefined;
+  const isEmail = "type" in props && props.type === "email";
+  // Follows what is typed; empty, it follows the page.
+  const dir = isEmail ? "ltr" : value ? "auto" : undefined;
   const base =
     "system-text w-full rounded-md border bg-[var(--color-card)] px-3 py-2 text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent-cyan)] " +
     (error
@@ -247,6 +251,7 @@ function Field(props: FieldProps) {
         <textarea
           id={id}
           name={id}
+          dir={dir}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           maxLength={maxLength}
@@ -260,13 +265,14 @@ function Field(props: FieldProps) {
           id={id}
           name={id}
           type={"type" in props && props.type ? props.type : "text"}
+          dir={dir}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           maxLength={maxLength}
           autoComplete={autoComplete}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
-          className={base}
+          className={isEmail ? `${base} rtl:text-right` : base}
         />
       )}
       <div className="flex items-center justify-between text-[11px]">

@@ -17,10 +17,10 @@ export const jetbrains = localFont({
 });
 
 // Only the characters each translation uses, see scripts/build-fonts.mjs. Not
-// preloaded: every language shares one layout, so every page would load both.
+// preloaded: every language shares one layout, so every page would load all.
 const notoJapanese = localFont({
   src: "../fonts/NotoSansJP-subset.woff2",
-  variable: "--font-cjk",
+  variable: "--font-script",
   display: "swap",
   weight: "400 700",
   preload: false,
@@ -29,7 +29,16 @@ const notoJapanese = localFont({
 
 const notoChinese = localFont({
   src: "../fonts/NotoSansSC-subset.woff2",
-  variable: "--font-cjk",
+  variable: "--font-script",
+  display: "swap",
+  weight: "400 700",
+  preload: false,
+  adjustFontFallback: false,
+});
+
+const notoArabic = localFont({
+  src: "../fonts/NotoSansArabic-subset.woff2",
+  variable: "--font-script",
   display: "swap",
   weight: "400 700",
   preload: false,
@@ -40,4 +49,5 @@ const notoChinese = localFont({
 export const languageFonts: Partial<Record<string, string>> = {
   ja: notoJapanese.variable,
   zh: notoChinese.variable,
+  ar: notoArabic.variable,
 };

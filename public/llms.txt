@@ -2,11 +2,21 @@
 
 Karachi, Pakistan. I build autonomous AI systems that run 24/7 — MCP servers, multi-agent orchestration, SaaS automation, and production-grade agent workflows.
 
+## Languages
+
+- English: https://psqasim-dev.vercel.app
+- Español: https://psqasim-dev.vercel.app/es
+- العربية: https://psqasim-dev.vercel.app/ar
+- 简体中文: https://psqasim-dev.vercel.app/zh
+- 日本語: https://psqasim-dev.vercel.app/ja
+
 ## About
 
-Agentic AI Engineer based in Karachi, Pakistan. Working professional by day, agentic AI systems builder around the clock. Currently enrolled in GIAIC, where I've shipped 8 production-grade AI systems — autonomous agents, MCP servers, SaaS automation, and cloud-native orchestration — using Spec-Kit Plus (Spec-Driven Development). I don't explore technologies. I ship them.
+Agentic AI Engineer based in Karachi, Pakistan. Working professional by day, agentic AI systems builder around the clock. Currently enrolled in GIAIC, where I've shipped 6 production-grade AI systems — autonomous agents, MCP servers, SaaS automation, and cloud-native orchestration — using Spec-Kit Plus (Spec-Driven Development). I don't explore technologies. I ship them.
 
-## Shipped systems
+8 AI projects, 6 shipped.
+
+## Shipped AI systems
 
 - Stockroom Inventory — Multi-company inventory and purchasing MCP app for Claude and ChatGPT
   Production-grade Model Context Protocol application with multi-tenant architecture. Companies manage products, suppliers, purchase orders, and stock movements through natural language via any MCP-compatible AI assistant. Features row-level security, role-based access, approval workflows, and Stripe billing (test mode) integration.
@@ -21,8 +31,11 @@ Agentic AI Engineer based in Karachi, Pakistan. Working professional by day, age
   https://github.com/Psqasim/physical-ai-humanoid-textbook
 - TaskFlow — 5-phase evolution from console app to Kubernetes-deployed system with event-driven architecture.
   https://github.com/Psqasim/hackathon-todo
-- Factory-de-Odoo (Architecture Advisor) — Architecture reviewer for a 33,200+ line GSD orchestration framework generating full Odoo ERPs from a PRD.
-  https://github.com/Inshal5Rauf1/Odoo-Development-Automation
+
+## Not shipped: team project and proposal
+
+- Factory-de-Odoo (Architecture Reviewer & MCP Advisor) — Architecture reviewer for a 33,200+ line GSD orchestration framework generating full Odoo ERPs from a PRD.
+  https://github.com/TIFAQM/Factory-de-Odoo
 - MCP-Native Developer Tool — Multi-MCP orchestration for automated PR reviews, test generation, and project scaffolding — extending Claude Code.
 
 ## Achievements & certifications
@@ -31,6 +44,7 @@ Agentic AI Engineer based in Karachi, Pakistan. Working professional by day, age
   Completed all 21 build steps of Panaversity's MCP Apps bootcamp. Built and deployed a production multi-tenant MCP application graded by The AI Examination Board. Score is independently verified on the public ranking.
   View Submitted Work: https://github.com/Psqasim/learn-mcp
   View Official Ranking: https://github.com/panaversity/learn-mcp/blob/main/RANKING.md
+- Panaversity Certified Associate Foundations (PCAO-F) — Panaversity, October 2026 (exam result; 816/1000, passed (passing score 720))
 - AI Hackathon National Finalist — Alibaba Cloud × Cognix × Bano Qabil Pakistan, October 2026 (Top 300 from 16,000 registrations)
 - OpenClaw with General Agents — Panaversity — Academic Council, July 2026
 - Prompt & Context Engineering: Level 1 Developer — The Presidential Initiative for Artificial Intelligence & Computing, January 2026
@@ -47,7 +61,7 @@ Q: Are you available for hire or freelance?
 A: I'm open to AI engineering opportunities and collaborations. Reach out via the contact form or connect on LinkedIn.
 
 Q: What is your development methodology?
-A: I use Spec-Kit Plus (Spec-Driven Development) — a structured cycle of constitution → specify → plan → tasks → implement. Every system ships with comprehensive tests.
+A: I use Spec-Kit Plus (Spec-Driven Development) — a structured cycle of constitution → specify → plan → tasks → implement. I test every system I ship.
 
 Q: What was your biggest achievement?
 A: Reaching the National Final of the Alibaba Cloud AI Hackathon Pakistan 2026 with Xyron — selected from 16,000 registrations as one of the top 300 finalists, presenting at Pakistan-China Friendship Center, Islamabad.
@@ -59,6 +73,7 @@ A: Xyron is a voice-first, offline-capable AI PC assistant for Windows with 100+
 ## Contact
 
 Email: muhammadqasim0326@gmail.com
+CV (PDF): https://psqasim-dev.vercel.app/Muhammad_Qasim_CV.pdf
 GitHub: https://github.com/Psqasim
 LinkedIn: https://linkedin.com/in/muhammadqasim-dev
 X: https://x.com/psqasim0
