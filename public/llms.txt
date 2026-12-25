@@ -4,7 +4,7 @@ Karachi, Pakistan. I build autonomous AI systems that run 24/7 — MCP servers, 
 
 ## About
 
-Software developer based in Karachi, Pakistan. Working professional by day, agentic AI systems builder around the clock. Currently enrolled in GIAIC, where I've shipped 8 production-grade AI systems — autonomous agents, MCP servers, SaaS automation, and cloud-native orchestration — using Spec-Kit Plus (Spec-Driven Development). I don't explore technologies. I ship them.
+Agentic AI Engineer based in Karachi, Pakistan. Working professional by day, agentic AI systems builder around the clock. Currently enrolled in GIAIC, where I've shipped 8 production-grade AI systems — autonomous agents, MCP servers, SaaS automation, and cloud-native orchestration — using Spec-Kit Plus (Spec-Driven Development). I don't explore technologies. I ship them.
 
 ## Shipped systems
 
