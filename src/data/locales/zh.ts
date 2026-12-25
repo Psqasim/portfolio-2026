@@ -202,6 +202,7 @@ export const zh: Messages = {
       tagline:
         "会说乌尔都语的 AI 电脑操作助手。以语音为主、可离线使用的桌面助手，提供 100+ 个系统工具并支持双语。Alibaba Cloud Hackathon 全国决赛入围者。",
       roleBadge: "共同开发者",
+      liveLabel: "演示",
       metrics: [
         { label: "系统工具", value: "100+" },
         { label: "AI 智能体", value: "9" },

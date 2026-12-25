@@ -55,8 +55,9 @@ export const systems: System[] = [
       "Ollama",
       "ChromaDB",
     ],
-    githubUrl: "https://github.com/TayyabAziz11/Xyron",
-    instagramUrl: "https://www.instagram.com/xyron_ai",
+    // The repository is private, so there is no code link.
+    liveUrl: "https://www.instagram.com/xyron_ai",
+    liveLabel: "Demo",
     image: "/projects/xyronAi.jpg",
   },
   {

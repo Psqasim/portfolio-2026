@@ -47,3 +47,13 @@ for (const { language, ui, achievements } of locales) {
     ).toBeVisible();
   });
 }
+
+for (const { language, systems } of locales) {
+  test(`${language.code}: Xyron has a demo link and no code link`, async ({ page }) => {
+    await page.goto(`${languagePath(language)}?core=static`);
+    const links = page.locator("#system-xyron a");
+    await expect(links).toHaveCount(1);
+    await expect(links).toHaveText(systems.xyron!.liveLabel!);
+    await expect(links).toHaveAttribute("href", "https://www.instagram.com/xyron_ai");
+  });
+}

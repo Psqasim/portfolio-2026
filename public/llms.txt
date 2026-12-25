@@ -22,7 +22,7 @@ Agentic AI Engineer based in Karachi, Pakistan. Working professional by day, age
   Production-grade Model Context Protocol application with multi-tenant architecture. Companies manage products, suppliers, purchase orders, and stock movements through natural language via any MCP-compatible AI assistant. Features row-level security, role-based access, approval workflows, and Stripe billing (test mode) integration.
   https://github.com/Psqasim/learn-mcp/tree/main/step-21-capstone-mcp-app
 - Xyron (Co-Builder) — Urdu-speaking AI PC operator — voice-first, offline-capable desktop assistant with 100+ system tools and bilingual support. Alibaba Cloud Hackathon National Finalist.
-  https://github.com/TayyabAziz11/Xyron
+  Demo: https://www.instagram.com/xyron_ai
 - CRM Digital FTE — Autonomous agent handling support tickets across Gmail, WhatsApp, and Web — with cross-channel identity resolution.
   https://github.com/Psqasim/crm-digital-fte
 - Personal AI Employee — 24/7 task execution with Claude Code + Obsidian. WhatsApp auto-reply, natural language commands, Odoo accounting integration.

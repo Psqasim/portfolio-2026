@@ -211,6 +211,7 @@ export const es: Messages = {
       tagline:
         "Operador de PC con IA que habla urdu: asistente de escritorio controlado por voz, capaz de funcionar sin conexión, con más de 100 herramientas del sistema y soporte bilingüe. Finalista nacional del Alibaba Cloud Hackathon.",
       roleBadge: "Cocreador",
+      liveLabel: "Demostración",
       metrics: [
         { label: "Herramientas del sistema", value: "100+" },
         { label: "Agentes de IA", value: "9" },

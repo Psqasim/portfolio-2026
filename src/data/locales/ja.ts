@@ -205,6 +205,7 @@ export const ja: Messages = {
       tagline:
         "ウルドゥー語を話すAI PCオペレーター。音声操作を中心とし、オフラインでも使えるデスクトップアシスタントで、100以上のシステムツールと2言語に対応。Alibaba Cloud Hackathon全国大会ファイナリスト。",
       roleBadge: "共同開発者",
+      liveLabel: "デモ",
       metrics: [
         { label: "システムツール", value: "100+" },
         { label: "AIエージェント", value: "9" },
