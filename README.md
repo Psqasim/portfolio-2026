@@ -19,16 +19,25 @@ elements, and AI circuit-board motifs.
 
 ## Features
 
+- Interactive 3D "Agent Core" in the hero, built with three.js. It loads after the
+  page, and falls back to a static drawing on weak devices or without WebGL
+- Three languages: English (`/`), Japanese (`/ja`) and Simplified Chinese (`/zh`),
+  with a language menu, translated metadata and `hreflang` links
 - 8 shipped AI system showcases with real metrics and live links
 - Embedded AI chatbot powered by **Google Gemini** (`gemini-3.5-flash-lite`) with
-  tool-calling for grounded answers
+  tool-calling for grounded answers; it replies in the language of the visitor's
+  latest message
 - "Earlier Work" expandable section for older projects
-- Achievements & Certifications section with a click-to-zoom certificate lightbox
+- Achievements & Certifications as a moving row with arrows and a click-to-zoom
+  certificate lightbox
 - FAQ accordion (one answer open at a time) with `FAQPage` JSON-LD
 - Dark / Light theme with polished design for both modes
-- Mobile-first responsive design
+- Mobile-first responsive design with an app-style bottom tab bar on phones
+- Animated hero text, portrait, timeline and tilting cards; all animation respects
+  `prefers-reduced-motion`
+- Downloadable CV (PDF, English)
 - Japanese kanji section accents and anime-inspired aesthetics
-- Contact form via Web3Forms
+- Contact form via Web3Forms with a "sent" animation, and a one-click email copy card
 - JSON-LD structured data (Person + FAQPage), `sitemap.xml` and a generated `llms.txt` for AI-friendly SEO (LLMO)
 - Session-scoped preloader with kanji animation
 
@@ -37,10 +46,12 @@ elements, and AI circuit-board motifs.
 - **Framework:** Next.js 15 + App Router + TypeScript (strict)
 - **Styling:** Tailwind CSS 4 + CSS custom properties
 - **Animation:** Framer Motion (LazyMotion / `domAnimation`)
+- **3D:** three.js (loaded on demand)
 - **AI Chatbot:** Google Gemini (`gemini-3.5-flash-lite`) via `@google/generative-ai`
 - **Theme:** `next-themes` (dark / light)
 - **Icons:** Lucide React
 - **Contact:** Web3Forms
+- **Testing:** Vitest, Playwright and axe (accessibility), run by GitHub Actions
 - **Deployment:** Vercel
 - **Methodology:** Spec-Kit Plus (Spec-Driven Development)
 
@@ -48,14 +59,21 @@ elements, and AI circuit-board motifs.
 
 ```text
 src/
-├── app/             # Next.js App Router pages + API routes
+├── app/
+│   ├── [lang]/      # The page, once per language
 │   └── api/chat/    # AI chatbot streaming endpoint (SSE)
 ├── components/
 │   ├── chat/        # AI chatbot widget
-│   ├── layout/      # Navbar, Footer, Preloader
+│   ├── hero/        # 3D Agent Core and its static fallback
+│   ├── i18n/        # Language menu and content provider
+│   ├── layout/      # Navbar, MobileTabBar, Footer, Preloader
+│   ├── motion/      # Shared animation wrappers
 │   ├── sections/    # Hero, Systems, TechStack, About, Achievements, FAQ, Contact
+│   ├── theme/       # Dark / light theme provider
 │   └── ui/          # Reusable components
 ├── data/            # TypeScript data files (systems, skills, personal, achievements, faq)
+│   └── locales/     # English, Japanese and Chinese texts
+├── fonts/           # Self-hosted font subsets
 ├── lib/             # Utilities, chat agent, rate limiter
 └── types/           # TypeScript interfaces
 ```
@@ -86,6 +104,10 @@ pnpm dev
 | `pnpm build` | Regenerate `public/llms.txt` (prebuild) and create a production build |
 | `pnpm typecheck` | Run `tsc --noEmit` (TypeScript strict) |
 | `pnpm lint` | Run ESLint (zero warnings expected) |
+| `pnpm test` | Run the unit tests (Vitest) |
+| `pnpm test:e2e` | Run the browser and accessibility tests (Playwright) |
+| `pnpm build:fonts` | Rebuild the font subsets after changing a translation |
+| `pnpm build:review` | Write all texts side by side to `review/translations.html` |
 | `pnpm check:forbidden` | Fail if any forbidden identity term appears in source or build output |
 | `pnpm check:bundle` | Verify client JS stays within the bundle budget (run after `build`) |
 
@@ -106,6 +128,9 @@ Create `.env.local` (never commit it). A template lives in `.env.local.example`.
 | --- | --- | --- |
 | `GOOGLE_GEMINI_API_KEY` | Server-only | Powers the AI chatbot (`/api/chat`). Never prefix with `NEXT_PUBLIC_`. |
 | `NEXT_PUBLIC_WEB3FORMS_KEY` | Public | Web3Forms access key for the contact form (designed to be public). |
+
+On Vercel, set both for **Production** and **Preview**: the build fails without
+`GOOGLE_GEMINI_API_KEY`.
 
 ```env
 NEXT_PUBLIC_WEB3FORMS_KEY=your-key
