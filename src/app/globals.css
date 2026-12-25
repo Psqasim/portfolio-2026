@@ -300,15 +300,20 @@ html[data-visit="return"] .hero-text {
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    animation:
-      hero-rise 800ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--hero-start) + 70ms) backwards,
-      hero-gleam 1.6s ease-in-out calc(var(--hero-start) + 700ms) backwards;
+    --rise: hero-rise 800ms cubic-bezier(0.2, 0.8, 0.2, 1)
+      calc(var(--hero-start) + 70ms) backwards;
+    --gleam: hero-gleam 1.6s ease-in-out calc(var(--hero-start) + 700ms) backwards;
+    animation: var(--rise), var(--gleam);
   }
   .hero-text > .hero-gleam-late {
-    animation-delay: calc(var(--hero-start) + 140ms), calc(var(--hero-start) + 1100ms);
+    --rise: hero-rise 800ms cubic-bezier(0.2, 0.8, 0.2, 1)
+      calc(var(--hero-start) + 140ms) backwards;
+    --gleam: hero-gleam 1.6s ease-in-out calc(var(--hero-start) + 1100ms) backwards;
   }
+  /* The first two stay in the list: left out, they would start over, and drop
+     the line, when the pointer leaves. */
   .hero-text > .hero-gleam:hover {
-    animation: hero-gleam-again 1.2s ease-in-out;
+    animation: var(--rise), var(--gleam), hero-gleam-again 1.2s ease-in-out;
   }
 
   .hero-button:hover {
