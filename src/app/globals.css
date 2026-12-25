@@ -307,3 +307,19 @@ html:has(.more-sheet[open]) {
     transition: none;
   }
 }
+
+/* Slow orbit of the static hero version. The keyframes come from
+   AgentCoreStatic; here it only pauses behind the 3D or stops altogether. */
+.agent-orbit-paused .agent-orbit {
+  animation-play-state: paused !important;
+}
+
+.agent-orbit-still .agent-orbit {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agent-orbit {
+    animation: none !important;
+  }
+}

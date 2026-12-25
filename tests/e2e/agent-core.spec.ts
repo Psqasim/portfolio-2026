@@ -96,3 +96,50 @@ test("reduced motion hydrates cleanly, without rebuilding the page", async ({
   await expect(page.getByText(/Resolution time/)).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+const orbitTransform = (page: Page) =>
+  page
+    .getByTestId("agent-core-static-node")
+    .first()
+    .evaluate((el) => getComputedStyle(el).transform);
+
+test("static version keeps a slow orbit, but not with reduced motion", async ({
+  page,
+}) => {
+  await page.goto("/?core=static");
+  await expect(core(page)).toHaveAttribute("data-reason", "forced-static");
+  const first = await orbitTransform(page);
+  await expect.poll(() => orbitTransform(page)).not.toBe(first);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const still = await orbitTransform(page);
+  await page.waitForTimeout(700);
+  expect(await orbitTransform(page)).toBe(still);
+});
+
+test("reduced motion is reported as the reason for a still scene", async ({
+  page,
+}) => {
+  test.slow();
+  await page.goto("/?core=reduced");
+  await expect(core(page)).toHaveAttribute("data-reason", "reduced-motion", {
+    timeout: 30_000,
+  });
+});
+
+test("3D comes back after the phone takes the graphics context away", async ({
+  page,
+}) => {
+  test.slow();
+  await page.goto("/?core=3d");
+  await expect(core(page)).toHaveAttribute("data-mode", "3d", { timeout: 30_000 });
+  await page.evaluate(() =>
+    document
+      .querySelector("canvas")
+      ?.getContext("webgl2")
+      ?.getExtension("WEBGL_lose_context")
+      ?.loseContext(),
+  );
+  await expect(core(page)).toHaveAttribute("data-reason", "context-lost");
+  await expect(core(page)).toHaveAttribute("data-mode", "3d", { timeout: 30_000 });
+});

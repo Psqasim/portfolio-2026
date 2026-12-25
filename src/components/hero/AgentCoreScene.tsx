@@ -39,6 +39,8 @@ import {
   nodePosition,
   ringPoint,
 } from "@/components/hero/agentCoreLayout";
+import type { FailReason } from "@/components/hero/agentCoreMode";
+import { createQualityMonitor } from "@/components/hero/agentCoreQuality";
 import {
   placeLabel,
   type Circle,
@@ -73,8 +75,10 @@ export type AgentCoreSceneProps = {
   compact: boolean;
   /** Local testing: lower the quality if needed, but never give up. */
   forced: boolean;
+  /** Seconds into the orbit, so the scene starts where the static one is. */
+  getOrbitTime: () => number;
   onReady: () => void;
-  onFail: () => void;
+  onFail: (reason: FailReason) => void;
   onSelect: (slug: string) => void;
 };
 
@@ -94,10 +98,6 @@ const HOVER_SCALE = 1.5;
 const SHELL_RADIUS = 0.8;
 const PULSE_SECONDS = 3.4;
 const MAX_LEAN = { x: 0.14, y: 0.24 };
-/** Sampling window and limits for the automatic quality steps. */
-const SAMPLE_FRAMES = 45;
-const LOW_FPS = 42;
-const UNUSABLE_FPS = 22;
 
 type Palette = {
   pink: string;
@@ -204,7 +204,7 @@ function damp(current: number, target: number, speed: number, delta: number) {
 
 type CoreProps = Pick<
   AgentCoreSceneProps,
-  "nodes" | "still" | "compact" | "forced" | "onReady" | "onFail"
+  "nodes" | "still" | "compact" | "forced" | "getOrbitTime" | "onReady" | "onFail"
 > & {
   host: HTMLDivElement;
   interaction: RefObject<Interaction>;
@@ -216,6 +216,7 @@ function Core({
   still,
   compact,
   forced,
+  getOrbitTime,
   onReady,
   onFail,
   host,
@@ -273,9 +274,7 @@ function Core({
     pxPerUnit: 1,
     labelSpot: null as LabelSpot | null,
     drawn: false,
-    frames: 0,
-    sampled: 0,
-    quality: 0,
+    monitor: createQualityMonitor(),
     projected: new Vector3(),
   });
 
@@ -298,31 +297,14 @@ function Core({
     invalidate();
   }, [palette, invalidate]);
 
-  function lowerQuality(fps: number) {
-    const state = live.current;
-    state.quality += 1;
-    if (state.quality === 1) setDpr(1);
-    else if (state.quality === 2) setShowParticles(false);
-    else if (state.quality === 3) setDpr(0.75);
-    else if (fps < UNUSABLE_FPS && !forced) onFail();
-  }
-
-  function sampleFrameRate(rawDelta: number) {
-    const state = live.current;
-    // A long gap means the scene was paused, not that it was slow.
-    if (rawDelta > 1) {
-      state.frames = 0;
-      state.sampled = 0;
-      return;
-    }
-    state.frames += 1;
-    if (state.frames <= 10) return; // warm-up: shaders compile here
-    state.sampled += rawDelta;
-    if (state.frames < 10 + SAMPLE_FRAMES) return;
-    const fps = SAMPLE_FRAMES / state.sampled;
-    state.frames = 0;
-    state.sampled = 0;
-    if (fps < LOW_FPS) lowerQuality(fps);
+  function checkFrameRate(rawDelta: number) {
+    const { monitor } = live.current;
+    const change = monitor.sample(rawDelta);
+    if (change === "give-up" && !forced) onFail("low-fps");
+    if (change !== "lower") return;
+    if (monitor.quality === 1) setDpr(1);
+    else if (monitor.quality === 2) setShowParticles(false);
+    else setDpr(0.75);
   }
 
   function drawFrame(rawDelta: number) {
@@ -331,9 +313,10 @@ function Core({
     const input = interaction.current;
     if (!group || !lines.current || !activeLine.current) return;
     const delta = Math.min(rawDelta, 0.05);
+    if (!state.drawn && !still) state.orbit = getOrbitTime();
 
     if (!still) {
-      sampleFrameRate(rawDelta);
+      checkFrameRate(rawDelta);
       // Orbits ease to a stop while a node is hovered, so it can be clicked.
       state.orbitSpeed = damp(
         state.orbitSpeed,
@@ -443,7 +426,7 @@ function Core({
     try {
       drawFrame(delta);
     } catch {
-      onFail();
+      onFail("error");
     }
   });
 
@@ -597,6 +580,7 @@ export default function AgentCoreScene({
   still,
   compact,
   forced,
+  getOrbitTime,
   onReady,
   onFail,
   onSelect,
@@ -616,9 +600,11 @@ export default function AgentCoreScene({
     const input = interaction.current;
 
     let disposed = false;
-    const fail = () => {
-      if (!disposed) onFail();
+    const fail = (reason: FailReason = "error") => {
+      if (!disposed) onFail(reason);
     };
+    const handleLost = () => fail("context-lost");
+    const handleError = () => fail("error");
     const ready = () => {
       if (!disposed) onReady();
     };
@@ -626,7 +612,7 @@ export default function AgentCoreScene({
     // A fresh canvas per mount: a released WebGL context cannot be reused.
     const canvas = document.createElement("canvas");
     canvas.className = "block h-full w-full";
-    canvas.addEventListener("webglcontextlost", fail);
+    canvas.addEventListener("webglcontextlost", handleLost);
     host.prepend(canvas);
 
     const activeLoop = still ? "demand" : "always";
@@ -649,14 +635,15 @@ export default function AgentCoreScene({
           gl: { alpha: true, antialias: true, powerPreference: "default" },
           camera: { position: [0, 0, CAMERA_Z], near: 0.1, far: 50 },
         }),
-      ).catch(fail);
+      ).catch(handleError);
       store = root.render(
-        <RootBoundary onFail={fail}>
+        <RootBoundary onFail={handleError}>
           <Core
             nodes={nodes}
             still={still}
             compact={compact}
             forced={forced}
+            getOrbitTime={getOrbitTime}
             onReady={ready}
             onFail={fail}
             host={host}
@@ -728,7 +715,7 @@ export default function AgentCoreScene({
 
     return () => {
       disposed = true;
-      canvas.removeEventListener("webglcontextlost", fail);
+      canvas.removeEventListener("webglcontextlost", handleLost);
       visibility.disconnect();
       resize.disconnect();
       document.removeEventListener("visibilitychange", updateLoop);
@@ -739,7 +726,7 @@ export default function AgentCoreScene({
       root.unmount();
       canvas.remove();
     };
-  }, [nodes, still, compact, forced, onReady, onFail, onSelect]);
+  }, [nodes, still, compact, forced, getOrbitTime, onReady, onFail, onSelect]);
 
   return (
     <div ref={hostRef} className="relative h-full w-full">
