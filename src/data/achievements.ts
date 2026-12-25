@@ -3,6 +3,8 @@ export interface Achievement {
   issuer: string;
   date: string;
   image: string;
+  /** The picture is an exam result, not a certificate. */
+  isResult?: boolean;
   highlight?: string;
   score?: string;
   description?: string;
@@ -28,6 +30,14 @@ export const achievements: Achievement[] = [
         href: "https://github.com/panaversity/learn-mcp/blob/main/RANKING.md",
       },
     ],
+  },
+  {
+    title: "Panaversity Certified Associate Foundations (PCAO-F)",
+    issuer: "Panaversity",
+    date: "October 2026",
+    image: "/certificates/pcao-f-result.webp",
+    isResult: true,
+    highlight: "816/1000, passed (passing score 720)",
   },
   {
     title: "AI Hackathon National Finalist",

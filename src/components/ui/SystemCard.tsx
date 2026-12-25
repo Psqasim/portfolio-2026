@@ -58,9 +58,9 @@ export function SystemCard({ system }: { system: System }) {
             <div
               key={m.label}
               data-testid="system-metric"
-              className="metric rounded-md border border-[var(--color-border)] px-3 py-2"
+              className="metric rounded-md border border-[var(--color-border)] px-3 py-2 max-[359px]:px-2"
             >
-              <div className="font-[var(--font-mono)] text-lg font-bold text-[var(--color-accent-cyan)]">
+              <div className="font-[var(--font-mono)] text-lg max-[359px]:text-sm font-bold text-[var(--color-accent-cyan)]">
                 <bdi>{m.value}</bdi>
               </div>
               <div className="text-[10px] uppercase tracking-wider text-[var(--color-text-muted)]">

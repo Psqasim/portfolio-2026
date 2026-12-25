@@ -15,14 +15,14 @@ export const zh: Messages = {
     meta: {
       title: "Muhammad Qasim — Agentic AI Engineer | MCP 应用与 AI 智能体开发",
       description:
-        "来自巴基斯坦卡拉奇的 Agentic AI Engineer，开发 MCP 应用、多智能体系统和自主 AI 智能体。已交付 8 个系统，MCP Apps 得分 965/1000。",
+        "来自巴基斯坦卡拉奇的 Agentic AI Engineer，开发 MCP 应用、多智能体系统和自主 AI 智能体。8 个 AI 项目 · 已交付 6 个，MCP Apps 得分 965/1000。",
       ogDescription:
-        "7×24 小时运行的自主 AI 系统。已交付 8 个系统，通过 200+ 项测试，部署在云端。",
+        "7×24 小时运行的自主 AI 系统。8 个 AI 项目 · 已交付 6 个，通过 200+ 项测试，部署在云端。",
       twitterDescription:
-        "7×24 小时运行的自主 AI 系统。已交付 8 个，200+ 项测试，部署在云端。",
+        "7×24 小时运行的自主 AI 系统。8 个 AI 项目 · 已交付 6 个，200+ 项测试，部署在云端。",
       siteName: "Muhammad Qasim — 作品集",
       imageAlt:
-        "Muhammad Qasim — Agentic AI Engineer。MCP 应用、多智能体系统，已交付 8 个系统。",
+        "Muhammad Qasim — Agentic AI Engineer。MCP 应用、多智能体系统，8 个 AI 项目 · 已交付 6 个。",
     },
     nav: {
       home: "首页",
@@ -56,7 +56,7 @@ export const zh: Messages = {
       downloadCv: "下载简历（英文）",
     },
     systems: {
-      title: "我交付的系统",
+      title: "我的 AI 系统",
       accent: "成果",
       showEarlier: "查看早期作品",
       hideEarlier: "收起早期作品",
@@ -77,6 +77,7 @@ export const zh: Messages = {
       accent: "简介",
       portrait: "Muhammad Qasim 的照片",
       current: "在读",
+      program: "课程：",
     },
     achievements: {
       title: "成就与证书",
@@ -85,6 +86,10 @@ export const zh: Messages = {
       certificate: "{title} 证书",
       preview: "{title} 证书预览图",
       close: "关闭证书",
+      viewResult: "查看 {title} 考试成绩",
+      result: "{title} 考试成绩",
+      previewResult: "{title} 考试成绩预览图",
+      closeResult: "关闭考试成绩",
       previous: "上一项成就",
       next: "下一项成就",
     },
@@ -170,9 +175,9 @@ export const zh: Messages = {
     location: "巴基斯坦卡拉奇",
     heroDescription:
       "我开发 7×24 小时运行的自主 AI 系统，包括 MCP 服务器、多智能体编排、SaaS 自动化，以及生产级智能体工作流。",
-    heroMetrics: "已交付 8 个系统 · 通过 200+ 项测试 · 部署在云端",
+    heroMetrics: "8 个 AI 项目 · 已交付 6 个 · 通过 200+ 项测试 · 部署在云端",
     aboutBio:
-      "我是一名 Agentic AI Engineer，常驻巴基斯坦卡拉奇。白天上班，其余时间持续构建智能体 AI 系统。目前就读于 GIAIC，并使用 Spec-Kit Plus（规范驱动开发）交付了 8 个生产级 AI 系统，涵盖自主智能体、MCP 服务器、SaaS 自动化和云原生编排。对于技术，我不止于尝试，而是真正交付。",
+      "我是一名 Agentic AI Engineer，常驻巴基斯坦卡拉奇。白天上班，其余时间持续构建智能体 AI 系统。目前就读于 GIAIC，并使用 Spec-Kit Plus（规范驱动开发）交付了 6 个生产级 AI 系统，涵盖自主智能体、MCP 服务器、SaaS 自动化和云原生编排。对于技术，我不止于尝试，而是真正交付。",
     quote: {
       text: "突破极限，就在此时，就在此地。",
       attribution: "夜见介大",
@@ -245,7 +250,7 @@ export const zh: Messages = {
     "factory-de-odoo": {
       tagline:
         "为一个超过 33,200 行代码的 GSD 编排框架担任架构评审，该框架可根据 PRD 生成完整的 Odoo ERP。",
-      roleBadge: "架构顾问",
+      roleBadge: "架构评审与 MCP 顾问",
       metrics: [
         { label: "代码行数", value: "33,200+" },
         { label: "AI 智能体", value: "28" },
@@ -296,6 +301,10 @@ export const zh: Messages = {
         "完成 Panaversity 的 MCP Apps 训练营全部 21 个构建步骤。开发并部署了一个生产级多租户 MCP 应用，由 The AI Examination Board 评分。得分可在公开排名中独立查证。",
       links: ["查看提交的作品", "查看官方排名"],
     },
+    "Panaversity Certified Associate Foundations (PCAO-F)": {
+      date: "2026 年 10 月",
+      highlight: "816/1000，已通过（及格分数 720）",
+    },
     "AI Hackathon National Finalist": {
       date: "2026 年 10 月",
       highlight: "从 16,000 份报名中进入前 300",
@@ -325,7 +334,7 @@ export const zh: Messages = {
     {
       question: "你采用什么开发方法？",
       answer:
-        "我使用 Spec-Kit Plus（规范驱动开发），按照 constitution → specify → plan → tasks → implement 的结构化流程推进。每个系统交付时都附带全面的测试。",
+        "我使用 Spec-Kit Plus（规范驱动开发），按照 constitution → specify → plan → tasks → implement 的结构化流程推进。我交付的每个系统都经过测试。",
     },
     {
       question: "你最大的成就是什么？",

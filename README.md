@@ -19,28 +19,15 @@ elements, and AI circuit-board motifs.
 
 ## Features
 
-- Interactive 3D "Agent Core" in the hero, built with three.js. It loads after the
-  page, and falls back to a static drawing on weak devices or without WebGL
-- Five languages: English (`/`), Spanish (`/es`), Arabic (`/ar`, right to left),
-  Simplified Chinese (`/zh`) and Japanese (`/ja`),
-  with a language menu, translated metadata and `hreflang` links
-- 8 shipped AI system showcases with real metrics and live links
-- Embedded AI chatbot powered by **Google Gemini** (`gemini-3.5-flash-lite`) with
-  tool-calling for grounded answers; it replies in the language of the visitor's
-  latest message
-- "Earlier Work" expandable section for older projects
-- Achievements & Certifications as a moving row with arrows and a click-to-zoom
-  certificate lightbox
-- FAQ accordion (one answer open at a time) with `FAQPage` JSON-LD
-- Dark / Light theme with polished design for both modes
-- Mobile-first responsive design with an app-style bottom tab bar on phones
-- Animated hero text, portrait, timeline and tilting cards; all animation respects
-  `prefers-reduced-motion`
-- Downloadable CV (PDF, English)
-- Japanese kanji section accents and anime-inspired aesthetics
-- Contact form via Web3Forms with a "sent" animation, and a one-click email copy card
-- JSON-LD structured data (Person + FAQPage), `sitemap.xml` and a generated `llms.txt` for AI-friendly SEO (LLMO)
-- Session-scoped preloader with kanji animation
+- **Five languages:** English (`/`), Spanish (`/es`), Arabic (`/ar`, right to left),
+  Simplified Chinese (`/zh`) and Japanese (`/ja`)
+- **AI chatbot** on Google Gemini that answers from the site's own data, in the
+  language of the visitor's message
+- **Interactive 3D "Agent Core"** in the hero (three.js), with a static drawing for
+  devices without WebGL
+- **8 AI projects · 6 shipped**, with real metrics, code and live links
+- **Accessible and fast:** dark and light themes, mobile-first, respects
+  `prefers-reduced-motion`, tested with Playwright and axe
 
 ## Tech Stack
 
@@ -79,7 +66,9 @@ src/
 └── types/           # TypeScript interfaces
 ```
 
-## Systems Showcased
+## AI Projects
+
+### Shipped
 
 1. **Stockroom Inventory** — Multi-company inventory and purchasing MCP app for Claude and ChatGPT (275 tests, manager-approved purchase orders)
 2. **Xyron** — Voice-first, offline-capable AI PC assistant (100+ system tools, 9 agents, Alibaba Cloud Hackathon National Finalist, co-built)
@@ -87,15 +76,24 @@ src/
 4. **Personal AI Employee** — Autonomous task execution, Platinum tier (122 commits, 97% coverage)
 5. **Physical AI Humanoid Textbook** — Open source AI education platform
 6. **TaskFlow** — Cloud-native AI task manager on Kubernetes
-7. **Factory-de-Odoo** — Architecture advisor for ERP generation framework (33,200+ lines)
-8. **MCP-Native Developer Tool** — Multi-MCP orchestration (Cerebral Valley hackathon)
 
-## Development
+### Not shipped
+
+- **[Factory-de-Odoo](https://github.com/TIFAQM/Factory-de-Odoo)** — Team project in progress: ERP generation framework (33,200+ lines). My role: Architecture Reviewer & MCP Advisor
+- **MCP-Native Developer Tool** — My proposal (Cerebral Valley hackathon): multi-MCP orchestration for PR reviews, tests and scaffolding
+
+## Setup
 
 ```bash
+git clone https://github.com/Psqasim/portfolio-2026.git
+cd portfolio-2026
+cp .env.local.example .env.local
 pnpm install
 pnpm dev
 ```
+
+Put your own keys in `.env.local` before the last step (see
+[Environment variables](#environment-variables)), then open <http://localhost:3000>.
 
 ### Scripts
 
@@ -124,7 +122,7 @@ font in `src/lib/fonts.ts` only if its letters are not Latin.
 
 ### Environment variables
 
-Create `.env.local` (never commit it). A template lives in `.env.local.example`.
+They go in `.env.local`, which is never committed.
 
 | Variable | Scope | Purpose |
 | --- | --- | --- |
@@ -150,3 +148,4 @@ GOOGLE_GEMINI_API_KEY=your-key
 - GitHub: <https://github.com/Psqasim>
 - LinkedIn: <https://linkedin.com/in/muhammadqasim-dev>
 - X: <https://x.com/psqasim0>
+- CV (PDF): <https://psqasim-dev.vercel.app/Muhammad_Qasim_CV.pdf>

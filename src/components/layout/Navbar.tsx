@@ -56,7 +56,7 @@ export function Navbar() {
               href="#home"
               onClick={(e) => onNavClick(e, "home")}
               aria-label={nav.homeLink}
-              className="flex items-center gap-2.5 font-[var(--font-mono)] text-sm text-[var(--color-text)] hover:text-[var(--color-accent-pink)]"
+              className="flex items-center gap-2.5 font-[var(--font-mono)] text-sm max-[359px]:gap-1.5 max-[359px]:text-xs text-[var(--color-text)] hover:text-[var(--color-accent-pink)]"
             >
               <Image
                 src="/icon-192.png"

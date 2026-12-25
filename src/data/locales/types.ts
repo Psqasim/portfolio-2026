@@ -74,7 +74,7 @@ export interface UiText {
   };
   status: { LIVE: string; SHIPPED: string; ACTIVE: string; APPLIED: string };
   skills: { title: string; accent: string };
-  about: { title: string; accent: string; portrait: string; current: string };
+  about: { title: string; accent: string; portrait: string; current: string; program: string };
   achievements: {
     title: string;
     accent: string;
@@ -82,6 +82,11 @@ export interface UiText {
     certificate: string;
     preview: string;
     close: string;
+    /** The same four for the picture of an exam result. */
+    viewResult: string;
+    result: string;
+    previewResult: string;
+    closeResult: string;
     previous: string;
     next: string;
   };

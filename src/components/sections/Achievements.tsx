@@ -10,6 +10,7 @@ import { FadeInSection } from "@/components/motion/FadeInSection";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { GlowCard } from "@/components/ui/GlowCard";
 import { InfiniteMarquee } from "@/components/ui/InfiniteMarquee";
+import { cn } from "@/lib/cn";
 import { fill } from "@/lib/fill";
 
 function Lightbox({
@@ -21,6 +22,9 @@ function Lightbox({
 }) {
   const text = useContent().ui.achievements;
   const closeRef = useRef<HTMLButtonElement>(null);
+  const name = fill(item.isResult ? text.result : text.certificate, {
+    title: item.title,
+  });
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -40,7 +44,7 @@ function Lightbox({
     <m.div
       role="dialog"
       aria-modal="true"
-      aria-label={fill(text.certificate, { title: item.title })}
+      aria-label={name}
       data-testid="certificate-lightbox"
       className="fixed inset-0 z-[60] flex items-center justify-center bg-black/85 p-0 md:p-8"
       initial={{ opacity: 0 }}
@@ -53,7 +57,7 @@ function Lightbox({
         ref={closeRef}
         type="button"
         onClick={onClose}
-        aria-label={text.close}
+        aria-label={item.isResult ? text.closeResult : text.close}
         className="absolute end-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-black/60 text-white transition hover:border-[var(--color-accent-pink)] hover:text-[var(--color-accent-pink)]"
       >
         <X className="h-5 w-5" aria-hidden />
@@ -68,7 +72,7 @@ function Lightbox({
       >
         <Image
           src={item.image}
-          alt={`${item.title} — ${item.issuer}`}
+          alt={`${item.isResult ? name : item.title} — ${item.issuer}`}
           width={1600}
           height={1100}
           sizes="100vw"
@@ -117,16 +121,24 @@ export function Achievements() {
                   setActive(item);
                 }}
                 aria-haspopup="dialog"
-                aria-label={fill(text.view, { title: item.title })}
+                aria-label={fill(item.isResult ? text.viewResult : text.view, {
+                  title: item.title,
+                })}
                 className="flex w-full flex-1 cursor-zoom-in flex-col gap-4 p-6 text-start focus-visible:outline-none"
               >
                 <div className="relative -mx-6 -mt-6 aspect-[16/11] overflow-hidden rounded-t-xl border-b border-[var(--color-border)] bg-[var(--color-bg-navy)]">
                   <Image
                     src={item.image}
-                    alt={fill(text.preview, { title: item.title })}
+                    alt={fill(
+                      item.isResult ? text.previewResult : text.preview,
+                      { title: item.title },
+                    )}
                     fill
                     sizes="(max-width: 480px) 74vw, 352px"
-                    className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    className={cn(
+                      "transition-transform duration-300 group-hover:scale-[1.03]",
+                      item.isResult ? "object-contain p-3" : "object-cover",
+                    )}
                   />
                 </div>
                 <div className="flex flex-1 flex-col gap-2">

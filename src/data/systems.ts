@@ -153,7 +153,7 @@ export const systems: System[] = [
     status: "ACTIVE",
     tagline:
       "Architecture reviewer for a 33,200+ line GSD orchestration framework generating full Odoo ERPs from a PRD.",
-    roleBadge: "Architecture Advisor",
+    roleBadge: "Architecture Reviewer & MCP Advisor",
     metrics: [
       { label: "lines of code", value: "33,200+" },
       { label: "AI agents", value: "28" },
@@ -161,7 +161,7 @@ export const systems: System[] = [
       { label: "tests", value: "4,048" },
     ],
     tech: ["Python", "Jinja2", "AI Agents", "Odoo"],
-    githubUrl: "https://github.com/Inshal5Rauf1/Odoo-Development-Automation",
+    githubUrl: "https://github.com/TIFAQM/Factory-de-Odoo",
     image: "/projects/factory-de-odoo.png",
   },
   {
@@ -177,6 +177,11 @@ export const systems: System[] = [
     tech: ["Claude Code", "MCP", "TypeScript"],
   },
 ];
+
+/** Team projects in progress and proposals are not counted as shipped. */
+export function isShipped({ status }: System): boolean {
+  return status === "LIVE" || status === "SHIPPED";
+}
 
 export interface EarlierProject {
   name: string;

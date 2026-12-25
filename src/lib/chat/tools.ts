@@ -1,5 +1,5 @@
 import type { FunctionDeclaration } from "@google/generative-ai";
-import { systems } from "@/data/systems";
+import { isShipped, systems } from "@/data/systems";
 import { skillCategories } from "@/data/skills";
 import type { System, SkillCategory } from "@/types";
 
@@ -10,6 +10,7 @@ export interface GroundedSystem {
   slug: string;
   name: string;
   status: System["status"];
+  shipped: boolean;
   tagline: string;
   tech: string[];
   githubUrl?: string;
@@ -31,6 +32,7 @@ export function projectSystems(source: System[]): GroundedSystem[] {
       slug: s.slug,
       name: s.name,
       status: s.status,
+      shipped: isShipped(s),
       tagline: s.tagline,
       tech: s.tech,
       metricsSummary: summary,
@@ -56,7 +58,7 @@ export const functionDeclarations: FunctionDeclaration[] = [
   {
     name: "getSystems",
     description:
-      "Returns the full list of systems Qasim has shipped or is actively building, with status, tagline, tech stack, and links. Call this whenever the user asks about Qasim's projects, work, or what he has built.",
+      "Returns the full list of Qasim's 8 AI projects, with whether each one is shipped (6 are), status, tagline, tech stack, and links. Call this whenever the user asks about Qasim's projects, work, or what he has built.",
   },
   {
     name: "getSkills",

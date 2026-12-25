@@ -20,14 +20,14 @@ export const es: Messages = {
     meta: {
       title: "Muhammad Qasim — Agentic AI Engineer | Apps MCP y agentes de IA",
       description:
-        "Agentic AI Engineer en Karachi, Pakistán. Desarrolla apps MCP, sistemas multiagente y agentes de IA autónomos. 8 sistemas entregados. 965/1000 en MCP Apps.",
+        "Agentic AI Engineer en Karachi, Pakistán. Desarrolla apps MCP, sistemas multiagente y agentes de IA autónomos. 8 proyectos de IA · 6 entregados. 965/1000 en MCP Apps.",
       ogDescription:
-        "Sistemas de IA autónomos que funcionan 24/7. 8 sistemas entregados, más de 200 pruebas superadas, desplegados en la nube.",
+        "Sistemas de IA autónomos que funcionan 24/7. 8 proyectos de IA · 6 entregados, más de 200 pruebas superadas, desplegados en la nube.",
       twitterDescription:
-        "Sistemas de IA autónomos que funcionan 24/7. 8 entregados, más de 200 pruebas, desplegados en la nube.",
+        "Sistemas de IA autónomos que funcionan 24/7. 8 proyectos de IA · 6 entregados, más de 200 pruebas, desplegados en la nube.",
       siteName: "Muhammad Qasim — Portafolio",
       imageAlt:
-        "Muhammad Qasim — Agentic AI Engineer. Apps MCP, sistemas multiagente, 8 sistemas entregados.",
+        "Muhammad Qasim — Agentic AI Engineer. Apps MCP, sistemas multiagente, 8 proyectos de IA · 6 entregados.",
     },
     nav: {
       home: "Inicio",
@@ -61,7 +61,7 @@ export const es: Messages = {
       downloadCv: "Descargar CV (en inglés)",
     },
     systems: {
-      title: "Sistemas que he entregado",
+      title: "Mis sistemas de IA",
       accent: "実績",
       showEarlier: "Ver trabajos anteriores",
       hideEarlier: "Ocultar trabajos anteriores",
@@ -82,6 +82,7 @@ export const es: Messages = {
       accent: "自己紹介",
       portrait: "Retrato de Muhammad Qasim",
       current: "En curso",
+      program: "Programa:",
     },
     achievements: {
       title: "Logros",
@@ -90,6 +91,10 @@ export const es: Messages = {
       certificate: "Certificado de {title}",
       preview: "Vista previa del certificado de {title}",
       close: "Cerrar certificado",
+      viewResult: "Ver el resultado de {title}",
+      result: "Resultado de {title}",
+      previewResult: "Vista previa del resultado de {title}",
+      closeResult: "Cerrar resultado",
       previous: "Logro anterior",
       next: "Logro siguiente",
     },
@@ -178,9 +183,9 @@ export const es: Messages = {
     heroDescription:
       "Desarrollo sistemas de IA autónomos que funcionan 24/7: servidores MCP, orquestación multiagente, automatización SaaS y flujos de trabajo con agentes listos para producción.",
     heroMetrics:
-      "8 sistemas entregados · Más de 200 pruebas superadas · Desplegados en la nube",
+      "8 proyectos de IA · 6 entregados · Más de 200 pruebas superadas · Desplegados en la nube",
     aboutBio:
-      "Soy Agentic AI Engineer y trabajo desde Karachi, Pakistán. De día ejerzo mi profesión; a todas horas creo sistemas de IA basados en agentes. Actualmente estudio en GIAIC, donde he entregado 8 sistemas de IA listos para producción (agentes autónomos, servidores MCP, automatización SaaS y orquestación nativa de la nube) con Spec-Kit Plus (desarrollo guiado por especificaciones). No me limito a probar tecnologías: entrego productos con ellas.",
+      "Soy Agentic AI Engineer y trabajo desde Karachi, Pakistán. De día ejerzo mi profesión; a todas horas creo sistemas de IA basados en agentes. Actualmente estudio en GIAIC, donde he entregado 6 sistemas de IA listos para producción (agentes autónomos, servidores MCP, automatización SaaS y orquestación nativa de la nube) con Spec-Kit Plus (desarrollo guiado por especificaciones). No me limito a probar tecnologías: entrego productos con ellas.",
     quote: {
       text: "Supera tus límites. Aquí y ahora.",
       attribution: "Yami Sukehiro",
@@ -254,7 +259,7 @@ export const es: Messages = {
     "factory-de-odoo": {
       tagline:
         "Revisor de arquitectura de un framework de orquestación GSD de más de 33\u00a0200 líneas que genera ERP completos de Odoo a partir de un PRD.",
-      roleBadge: "Asesor de arquitectura",
+      roleBadge: "Revisor de arquitectura y asesor de MCP",
       metrics: [
         { label: "líneas de código", value: "33\u00a0200+" },
         { label: "agentes de IA", value: "28" },
@@ -307,6 +312,10 @@ export const es: Messages = {
         "Completé los 21 pasos del bootcamp MCP Apps de Panaversity. Desarrollé y desplegué una aplicación MCP multiinquilino en producción, calificada por The AI Examination Board. La puntuación se puede verificar de forma independiente en la clasificación pública.",
       links: ["Ver el trabajo presentado", "Ver la clasificación oficial"],
     },
+    "Panaversity Certified Associate Foundations (PCAO-F)": {
+      date: "Octubre de 2026",
+      highlight: "816/1000, aprobado (mínimo para aprobar: 720)",
+    },
     "AI Hackathon National Finalist": {
       date: "Octubre de 2026",
       highlight: "Entre los 300 mejores de 16\u00a0000 inscripciones",
@@ -336,7 +345,7 @@ export const es: Messages = {
     {
       question: "¿Cuál es tu metodología de desarrollo?",
       answer:
-        "Uso Spec-Kit Plus (desarrollo guiado por especificaciones), un ciclo estructurado: constitution → specify → plan → tasks → implement. Cada sistema se entrega con pruebas exhaustivas.",
+        "Uso Spec-Kit Plus (desarrollo guiado por especificaciones), un ciclo estructurado: constitution → specify → plan → tasks → implement. Pruebo cada sistema que entrego.",
     },
     {
       question: "¿Cuál ha sido tu mayor logro?",

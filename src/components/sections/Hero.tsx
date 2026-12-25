@@ -7,6 +7,7 @@ import { AgentCore } from "@/components/hero/AgentCore";
 import { CircuitGrid } from "@/components/ui/CircuitGrid";
 import { TerminalCard } from "@/components/ui/TerminalCard";
 import { smoothScrollTo } from "@/lib/scroll";
+import { CV_PATH } from "@/lib/site";
 
 export function Hero() {
   const { personal, ui } = useContent();
@@ -58,7 +59,7 @@ export function Hero() {
               {ui.hero.askAgent}
             </button>
             <a
-              href="/Muhammad_Qasim_CV_Technical.pdf"
+              href={CV_PATH}
               download
               target="_blank"
               rel="noopener noreferrer"

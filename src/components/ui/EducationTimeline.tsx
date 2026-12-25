@@ -4,7 +4,7 @@ import type { EducationEntry } from "@/types";
 
 export function EducationTimeline({ entries }: { entries: EducationEntry[] }) {
   const { language, ui } = useContent();
-  const { current } = ui.about;
+  const { current, program } = ui.about;
 
   return (
     <ol className="relative flex flex-col gap-6 ps-8">
@@ -45,6 +45,7 @@ export function EducationTimeline({ entries }: { entries: EducationEntry[] }) {
               <bdi>{entry.institution}</bdi>
             </h3>
             <p className="text-sm text-[var(--color-text-muted)]">
+              {entry.isProgram ? `${program} ` : ""}
               <bdi>{entry.credential}</bdi>
             </p>
           </div>

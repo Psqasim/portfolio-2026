@@ -9,6 +9,7 @@ import { EmailCard } from "@/components/ui/EmailCard";
 import { GlowCard } from "@/components/ui/GlowCard";
 import { SentAnimation } from "@/components/ui/SentAnimation";
 import { useToast } from "@/components/ui/Toast";
+import { CV_PATH } from "@/lib/site";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_NAME = 100;
@@ -126,7 +127,7 @@ export function Contact() {
               <span>{personal.location}</span>
             </GlowCard>
             <a
-              href="/Muhammad_Qasim_CV_Technical.pdf"
+              href={CV_PATH}
               download
               target="_blank"
               rel="noopener noreferrer"

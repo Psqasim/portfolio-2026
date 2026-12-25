@@ -24,14 +24,14 @@ export const en: Messages = {
     meta: {
       title: "Muhammad Qasim — Agentic AI Engineer | MCP Apps & AI Agents",
       description:
-        "Agentic AI Engineer in Karachi, Pakistan building MCP apps, multi-agent systems and autonomous AI agents. 8 shipped systems. 965/1000 in MCP Apps.",
+        "Agentic AI Engineer in Karachi, Pakistan building MCP apps, multi-agent systems and autonomous AI agents. 8 AI projects · 6 shipped. 965/1000 in MCP Apps.",
       ogDescription:
-        "Autonomous AI systems that run 24/7. 8 shipped systems, 200+ tests passing, deployed on cloud.",
+        "Autonomous AI systems that run 24/7. 8 AI projects · 6 shipped, 200+ tests passing, deployed on cloud.",
       twitterDescription:
-        "Autonomous AI systems that run 24/7. 8 shipped, 200+ tests, deployed on cloud.",
+        "Autonomous AI systems that run 24/7. 8 AI projects · 6 shipped, 200+ tests, deployed on cloud.",
       siteName: "Muhammad Qasim — Portfolio",
       imageAlt:
-        "Muhammad Qasim — Agentic AI Engineer. MCP apps, multi-agent systems, 8 shipped systems.",
+        "Muhammad Qasim — Agentic AI Engineer. MCP apps, multi-agent systems, 8 AI projects · 6 shipped.",
     },
     nav: {
       home: "Home",
@@ -65,7 +65,7 @@ export const en: Messages = {
       downloadCv: "Download CV",
     },
     systems: {
-      title: "Systems I've Shipped",
+      title: "My AI Systems",
       accent: "実績",
       showEarlier: "View Earlier Work",
       hideEarlier: "Hide Earlier Work",
@@ -86,6 +86,7 @@ export const en: Messages = {
       accent: "自己紹介",
       portrait: "Portrait of Muhammad Qasim",
       current: "Current",
+      program: "Program:",
     },
     achievements: {
       title: "Achievements",
@@ -94,6 +95,10 @@ export const en: Messages = {
       certificate: "{title} certificate",
       preview: "{title} certificate preview",
       close: "Close certificate",
+      viewResult: "View {title} result",
+      result: "{title} result",
+      previewResult: "{title} result preview",
+      closeResult: "Close result",
       previous: "Previous achievement",
       next: "Next achievement",
     },

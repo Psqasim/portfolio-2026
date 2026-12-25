@@ -28,6 +28,14 @@ describe("SYSTEM_PROMPT", () => {
     expect(SYSTEM_PROMPT.toLowerCase()).not.toContain(term.toLowerCase());
   });
 
+  it("has the current facts", () => {
+    expect(SYSTEM_PROMPT).toContain("8 AI projects, 6 shipped");
+    expect(SYSTEM_PROMPT).toContain("PCAO-F");
+    expect(SYSTEM_PROMPT).toContain("816/1000, passed (passing score 720)");
+    expect(SYSTEM_PROMPT).toContain("/Muhammad_Qasim_CV.pdf");
+    expect(SYSTEM_PROMPT).not.toMatch(/\+\d{2}|\d{9}/);
+  });
+
   it("instructs the model to mirror the visitor's language", () => {
     expect(SYSTEM_PROMPT).toContain("SAME language");
     expect(SYSTEM_PROMPT).toContain("whatever language that is");

@@ -22,7 +22,7 @@ export const faqs: FAQ[] = [
   {
     question: "What is your development methodology?",
     answer:
-      "I use Spec-Kit Plus (Spec-Driven Development) — a structured cycle of constitution → specify → plan → tasks → implement. Every system ships with comprehensive tests.",
+      "I use Spec-Kit Plus (Spec-Driven Development) — a structured cycle of constitution → specify → plan → tasks → implement. I test every system I ship.",
   },
   {
     question: "What was your biggest achievement?",

@@ -23,9 +23,9 @@ const URDU_LETTERS = /[\u0679\u067e\u0686\u0688\u0691\u06a9\u06af\u06ba\u06be\u0
 const JAPANESE = "Japanese, written in kana and kanji";
 const CHINESE =
   "Chinese, written in Chinese characters and never in pinyin (Simplified, unless the message uses Traditional ones)";
-// The knowledge base says "shipped"; translated word for word that is cargo.
+// Translated word for word, "shipped" is cargo and "bootcamp" a military camp.
 const ARABIC =
-  "Arabic. For \"shipped\" write أنجز or منجز and never شحن; write each status in Arabic; leave \"Agentic AI Engineer\" in English without a translation";
+  "Arabic. For \"shipped\" write أنجز or منجز and never شحن; for \"bootcamp\" write برنامج تدريبي مكثف and never معسكر; for \"Architecture Reviewer & MCP Advisor\" write مراجع البنية البرمجية ومستشار MCP; write each status in Arabic; leave \"Agentic AI Engineer\" in English without a translation";
 const PAGE_LANGUAGES: Record<string, string> = {
   Japanese: JAPANESE,
   "Simplified Chinese": CHINESE,
