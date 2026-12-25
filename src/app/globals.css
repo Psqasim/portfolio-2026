@@ -186,3 +186,30 @@ body {
     animation: none;
   }
 }
+
+/* Project card tilt and cursor light. TiltCard sets the variables; everything
+   here is off for touch devices and for reduced motion. */
+.tilt-light {
+  opacity: 0;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tilt-card {
+    transition: transform 200ms ease-out;
+  }
+  .tilt-card[data-tilting] {
+    transform: perspective(1400px) rotateX(var(--tilt-x, 0deg))
+      rotateY(var(--tilt-y, 0deg));
+  }
+  .tilt-light {
+    background: radial-gradient(
+      320px circle at var(--light-x, 50%) var(--light-y, 50%),
+      color-mix(in oklab, var(--color-accent-cyan) 16%, transparent),
+      transparent 70%
+    );
+    transition: opacity 300ms ease-out;
+  }
+  .tilt-card[data-tilting] .tilt-light {
+    opacity: 1;
+  }
+}
