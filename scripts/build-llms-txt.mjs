@@ -52,7 +52,8 @@ const header = [
 const describe = (s) => {
   const head = `- ${s.name}${s.roleBadge ? ` (${s.roleBadge})` : ""} — ${s.tagline}`;
   const full = s.description ? `${head}\n  ${s.description}` : head;
-  return s.githubUrl ? `${full}\n  ${s.githubUrl}` : full;
+  if (s.githubUrl) return `${full}\n  ${s.githubUrl}`;
+  return s.liveUrl ? `${full}\n  ${s.liveLabel ?? "Live"}: ${s.liveUrl}` : full;
 };
 const shipped = systems.filter(isShipped);
 const others = systems.filter((s) => !isShipped(s));

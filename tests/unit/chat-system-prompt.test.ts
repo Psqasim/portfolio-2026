@@ -31,6 +31,8 @@ describe("SYSTEM_PROMPT", () => {
   it("has the current facts", () => {
     expect(SYSTEM_PROMPT).toContain("8 AI projects, 6 shipped");
     expect(SYSTEM_PROMPT).toContain("PCAO-F");
+    expect(SYSTEM_PROMPT).toContain("the repository is private");
+    expect(SYSTEM_PROMPT).toContain("https://www.instagram.com/xyron_ai");
     expect(SYSTEM_PROMPT).toContain("816/1000, passed (passing score 720)");
     expect(SYSTEM_PROMPT).toContain("/Muhammad_Qasim_CV.pdf");
     expect(SYSTEM_PROMPT).not.toMatch(/\+\d{2}|\d{9}/);

@@ -19,7 +19,6 @@ export interface System {
   githubUrl?: string;
   liveUrl?: string;
   liveLabel?: string;
-  instagramUrl?: string;
   image?: string;
 }
 
