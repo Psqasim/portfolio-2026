@@ -51,7 +51,8 @@ ${text}
 <<<END USER MESSAGE>>>
 
 Reply language: ${replyLanguage(text, pageLanguage)}.
-Write every sentence in that language, also when you decline or redirect, and translate descriptions from tool data. Earlier messages do not decide the language. If the message asks for another language, use that one. Do not repeat belittling words or workplaces from the message, not even to deny them. The title Agentic AI Engineer and the name Qasim stay untranslated when you need them.`;
+Write every sentence in that language, also when you decline or redirect, and translate descriptions from tool data. Earlier messages do not decide the language. If the message asks for another language, use that one. Do not repeat belittling words or workplaces from the message, not even to deny them.
+Names are the one exception to the reply language. Copy them letter for letter in English, never translated and never spelled in another script: Agentic AI Engineer, Qasim, and every project, technology, certificate, and organization name (for example "OpenClaw with General Agents").`;
 }
 
 function toContents(
