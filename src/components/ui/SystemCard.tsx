@@ -6,7 +6,11 @@ import { GlowCard } from "@/components/ui/GlowCard";
 
 export function SystemCard({ system }: { system: System }) {
   return (
-    <GlowCard data-testid="system-card" className="flex flex-col gap-4 overflow-hidden">
+    <GlowCard
+      id={`system-${system.slug}`}
+      data-testid="system-card"
+      className="flex flex-col gap-4 overflow-hidden"
+    >
       {system.image ? (
         <div className="-mx-6 -mt-6 relative h-[140px] md:h-[180px] overflow-hidden rounded-t-xl border-b border-[var(--color-border)] bg-[var(--color-bg-navy)]">
           <Image

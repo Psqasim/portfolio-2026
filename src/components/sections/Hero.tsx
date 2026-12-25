@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Download } from "lucide-react";
 import { personal } from "@/data/personal";
+import { AgentCore } from "@/components/hero/AgentCore";
 import { CircuitGrid } from "@/components/ui/CircuitGrid";
 import { TerminalCard } from "@/components/ui/TerminalCard";
 import { smoothScrollTo } from "@/lib/scroll";
@@ -65,7 +66,8 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="relative">
+        <div className="relative flex min-w-0 flex-col gap-6">
+          <AgentCore className="h-[190px] md:h-[clamp(240px,38vh,400px)]" />
           <TerminalCard />
         </div>
       </div>
