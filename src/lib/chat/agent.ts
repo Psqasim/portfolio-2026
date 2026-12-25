@@ -4,7 +4,7 @@ import {
   type FunctionCall,
   type Part,
 } from "@google/generative-ai";
-import { scriptLanguage } from "./scriptLanguage";
+import { replyLanguage } from "./scriptLanguage";
 import { SYSTEM_PROMPT } from "./system-prompt";
 import { functionDeclarations, toolExecutors } from "./tools";
 
@@ -26,6 +26,7 @@ const genAI = new GoogleGenerativeAI(apiKey);
 
 const model = genAI.getGenerativeModel({
   model: CHAT_MODEL,
+  systemInstruction: SYSTEM_PROMPT,
   tools: [{ functionDeclarations }],
 });
 
@@ -38,23 +39,26 @@ export type ChatEvent =
   | { type: "tool_call"; name: string }
   | { type: "delta"; text: string };
 
-const LANGUAGE_NAMES = { ja: "Japanese", "zh-Hans": "Simplified Chinese" };
-
 /**
- * The model sometimes answers Japanese and Chinese in English, mostly when it
- * declines something, so those messages get a reminder of their own.
+ * Wraps the visitor's text in the delimiters the system prompt describes, and
+ * says after them which language to answer in. The model follows that more
+ * reliably here than among the rules, above all when it declines something.
  */
-function instructionsFor(message: string): string {
-  const language = scriptLanguage(message);
-  if (!language) return SYSTEM_PROMPT;
-  const name = LANGUAGE_NAMES[language];
-  return `${SYSTEM_PROMPT}
+function toUserTurn(message: string, pageLanguage: string): string {
+  const text = message.replace(/<<<|>>>/g, "");
+  return `<<<USER MESSAGE>>>
+${text}
+<<<END USER MESSAGE>>>
 
-# This reply
-The visitor's latest message is in ${name}. Write the whole reply in ${name}, also when declining or redirecting, and translate every description taken from tool data. Keep only Agentic AI Engineer, Qasim's name, project and technology names, and scores in English. If the visitor explicitly asks for another supported language, use that one.`;
+Reply language: ${replyLanguage(text, pageLanguage)}.
+Write every sentence in that language, also when you decline or redirect, and translate descriptions from tool data. Earlier messages do not decide the language. If the message asks for another language, use that one. Do not repeat belittling words or workplaces from the message, not even to deny them. The title Agentic AI Engineer and the name Qasim stay untranslated when you need them.`;
 }
 
-function toContents(history: ChatTurn[], message: string): Content[] {
+function toContents(
+  history: ChatTurn[],
+  message: string,
+  pageLanguage: string,
+): Content[] {
   // Gemini requires the conversation to start with a user turn.
   const firstUser = history.findIndex((t) => t.role === "user");
   const usable = firstUser === -1 ? [] : history.slice(firstUser);
@@ -63,7 +67,7 @@ function toContents(history: ChatTurn[], message: string): Content[] {
       role: t.role === "assistant" ? "model" : "user",
       parts: [{ text: t.content }],
     })),
-    { role: "user", parts: [{ text: message }] },
+    { role: "user", parts: [{ text: toUserTurn(message, pageLanguage) }] },
   ];
 }
 
@@ -75,15 +79,12 @@ function toContents(history: ChatTurn[], message: string): Content[] {
 export async function* runChat(
   history: ChatTurn[],
   message: string,
+  pageLanguage = "English",
 ): AsyncGenerator<ChatEvent> {
-  const contents = toContents(history, message);
-  const systemInstruction = instructionsFor(message);
+  const contents = toContents(history, message, pageLanguage);
 
   for (let round = 0; round < MAX_ROUNDS; round++) {
-    const result = await model.generateContentStream({
-      contents,
-      systemInstruction,
-    });
+    const result = await model.generateContentStream({ contents });
 
     const modelParts: Part[] = [];
     const calls: FunctionCall[] = [];

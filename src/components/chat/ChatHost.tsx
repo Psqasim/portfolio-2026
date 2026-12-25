@@ -5,6 +5,7 @@
 // homepage's eager First Load JS stays at the Sprint 1 baseline; once
 // loaded, the host stays mounted for the rest of the page lifetime.
 
+import { useContent } from "@/components/i18n/ContentProvider";
 import { cn } from "@/lib/cn";
 import ChatPanel from "./ChatPanel";
 import { useChatSession } from "./useChatSession";
@@ -15,7 +16,8 @@ interface ChatHostProps {
 }
 
 export default function ChatHost({ isOpen, onClose }: ChatHostProps) {
-  const { session, send, newChat, retry } = useChatSession();
+  const { language } = useContent();
+  const { session, send, newChat, retry } = useChatSession(language.code);
 
   return (
     <div

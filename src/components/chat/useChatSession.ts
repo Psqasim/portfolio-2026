@@ -58,7 +58,7 @@ export interface UseChatSessionResult {
   retry: () => void;
 }
 
-export function useChatSession(): UseChatSessionResult {
+export function useChatSession(language: string): UseChatSessionResult {
   const [session, setSession] = useState<ChatSession>(() => freshSession(false));
   const abortRef = useRef<AbortController | null>(null);
 
@@ -112,7 +112,7 @@ export function useChatSession(): UseChatSessionResult {
       response = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: trimmed, history }),
+        body: JSON.stringify({ message: trimmed, history, language }),
         signal: controller.signal,
       });
     } catch {
@@ -244,7 +244,7 @@ export function useChatSession(): UseChatSessionResult {
       ),
       status: { kind: "idle" },
     }));
-  }, []);
+  }, [language]);
 
   const retry = useCallback(() => {
     // Capture the last user text via a functional read, then strip the failed

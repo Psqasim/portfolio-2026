@@ -55,6 +55,7 @@ export function ChatInput({ disabled, onSend }: ChatInputProps) {
           onKeyDown={onKeyDown}
           rows={1}
           maxLength={MAX_LEN + 50}
+          dir="auto"
           placeholder={text.placeholder}
           aria-label={text.inputLabel}
           disabled={disabled}

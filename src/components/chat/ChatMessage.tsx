@@ -32,6 +32,7 @@ export function ChatMessage({ message }: ChatMessageProps) {
       <div className="flex w-full justify-end">
         <div
           lang={lang}
+          dir="auto"
           className={cn(
             "system-text max-w-[85%] rounded-2xl rounded-br-sm px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap break-words",
             "bg-gradient-to-br from-[var(--color-accent-purple)]/30 to-[var(--color-accent-pink)]/25",
@@ -60,6 +61,7 @@ export function ChatMessage({ message }: ChatMessageProps) {
       </span>
       <div
         lang={lang}
+        dir="auto"
         className={cn(
           "system-text max-w-[85%] rounded-2xl rounded-bl-sm px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap break-words",
           "bg-[var(--color-card)] border border-[var(--color-border)] text-[var(--color-text)]",
