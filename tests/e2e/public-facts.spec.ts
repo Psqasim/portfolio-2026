@@ -23,7 +23,7 @@ test("the CV opens, also from its old addresses", async ({ request }) => {
 });
 
 for (const { language, ui, achievements } of locales) {
-  test(`${language.code}: CV buttons and the exam result`, async ({ page }) => {
+  test(`${language.code}: CV buttons, Spec-Kit Plus link and the exam result`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(`${languagePath(language)}?core=static`);
     const buttons = page.getByRole("link", { name: ui.hero.downloadCv });
@@ -31,6 +31,13 @@ for (const { language, ui, achievements } of locales) {
     for (const button of await buttons.all()) {
       await expect(button).toHaveAttribute("href", CV_PATH);
     }
+
+    await expect(
+      page.locator("#about").getByRole("link", { name: "Spec-Kit Plus" }),
+    ).toHaveAttribute(
+      "href",
+      "https://github.com/panaversity/spec-kit-plus/tree/4eea6aeca52814cd2f08a89e6351f9a6b4223ebb",
+    );
 
     const { viewResult, result, previewResult } = ui.achievements;
     const open = page

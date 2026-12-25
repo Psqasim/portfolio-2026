@@ -9,8 +9,8 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { EducationTimeline } from "@/components/ui/EducationTimeline";
 
-const SDD_URL =
-  "https://agentfactory.panaversity.org/docs/General-Agents-Foundations/spec-driven-development";
+const SPEC_KIT_URL =
+  "https://github.com/panaversity/spec-kit-plus/tree/4eea6aeca52814cd2f08a89e6351f9a6b4223ebb";
 
 export function About() {
   const { personal, ui } = useContent();
@@ -61,7 +61,7 @@ export function About() {
                   {part}
                   {i < bioParts.length - 1 ? (
                     <a
-                      href={SDD_URL}
+                      href={SPEC_KIT_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-[var(--color-accent-purple)] underline-offset-4 hover:underline hover:text-[var(--color-accent-pink)]"
